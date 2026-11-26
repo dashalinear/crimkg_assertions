@@ -8,6 +8,9 @@ runs/
 results/private/
 annotation/private/
 
+# Thesis chapter drafts stay local until the originality check
+thesis/
+
 # Models and indexes
 models/
 *.safetensors
