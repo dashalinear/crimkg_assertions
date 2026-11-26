@@ -1,5 +1,5 @@
-import courtgraph_status
+import crimkg_assertions
 
 
 def test_version_is_defined():
-    assert courtgraph_status.__version__
+    assert crimkg_assertions.__version__

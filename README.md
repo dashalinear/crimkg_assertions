@@ -14,7 +14,7 @@ below mark every component as **done**, **in progress** or **planned**.
 
 ## Problem
 
-CourtGraph-RU is a Neo4j knowledge graph built from a corpus of Russian criminal court
+CrimKG-RU is a Neo4j knowledge graph built from a corpus of Russian criminal court
 decisions. Its extraction pipeline turns textual mentions of case outcomes and penalties into
 graph assertions without checking the context in which they occur. A penalty quoted from the
 first-instance verdict inside an appellate ruling, a penalty requested by the prosecutor, a
@@ -51,7 +51,7 @@ All methods are designed to run on a CPU-only laptop (8 cores, 16 GB RAM).
 ## Repository layout
 
 ```
-src/courtgraph_status/   Python package (methods, evaluation, graph access)    in progress
+src/crimkg_assertions/   Python package (methods, evaluation, graph access)    in progress
 tests/                   Unit tests on synthetic texts                         in progress
 configs/                 Experiment configurations                             planned
 scripts/                 Command-line entry points for experiments             planned
@@ -77,7 +77,7 @@ Expected local inputs (paths are configured, never hard-coded):
 
 | Input | Description |
 |---|---|
-| Neo4j database | CourtGraph-RU snapshot, served read-only |
+| Neo4j database | CrimKG-RU snapshot, served read-only |
 | Document corpus | JSON Lines file, one document per line with `text` and metadata (`region`, `court`, `case_types`, `provisions`, `outcomes`, `penalty_types`) |
 | Annotation files | CSV files with assertion identifiers, offsets and status labels |
 
@@ -118,8 +118,13 @@ This repository continues the author's earlier research project on building a kn
 from Russian criminal court decisions:
 [dashalinear/Legal-Knowledge-Graph](https://github.com/dashalinear/Legal-Knowledge-Graph).
 That repository contains the first prototype of the extraction pipeline (rule-based
-extraction of Criminal Code articles and procedural roles), a Streamlit demo and the source of
-the accompanying paper. The present repository covers the thesis work only: assertion status
+extraction of Criminal Code articles and procedural roles) and a Streamlit demo.
+
+The evaluation of the graph that precedes this thesis is described in the paper *Evaluating
+Semantic Validity in Legal Knowledge Graph Construction: Evidence from CrimKG-RU*, accepted at
+the 2026 IEEE International Multi-Conference on Engineering, Computer and Information Sciences
+(SIBIRCON 2026). The bibliographic reference will be added when the proceedings are
+published. The present repository covers the thesis work only: assertion status
 resolution for case-outcome and penalty assertions, its evaluation and its application to the
 graph.
 

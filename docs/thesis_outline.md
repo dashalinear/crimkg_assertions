@@ -54,7 +54,7 @@ Conclusions of Chapter 1
 
 ## 2 TYPOLOGY OF ASSERTION STATUSES AND GOLD STANDARD DATASET (10–12 pages)
 
-2.1 Sources of erroneous assertions in CourtGraph-RU (corpus composition by act type,
+2.1 Sources of erroneous assertions in CrimKG-RU (corpus composition by act type,
     position of assertions relative to the operative part)
 2.2 Typology of assertion statuses and its justification (CPC RF structure, ConText,
     FactBank, PARC)
@@ -92,7 +92,7 @@ Conclusions of Chapter 4
 
 ## 5 KNOWLEDGE GRAPH APPLICATION AND SCENARIO-BASED EVALUATION (8–10 pages)
 
-5.1 Application of the selected method to CourtGraph-RU
+5.1 Application of the selected method to CrimKG-RU
 5.2 Internal metrics before and after status resolution (RQ3)
 5.3 Domain scenarios:
     (1) penalties for an article in a region;

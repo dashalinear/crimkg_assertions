@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "courtgraph-status"
+name = "crimkg-assertions"
 version = "0.0.1"
 description = "Contextual resolution of extracted outcome and penalty assertions in a court-decision knowledge graph"
 readme = "README.md"

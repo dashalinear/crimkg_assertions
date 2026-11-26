@@ -4,7 +4,7 @@
 
 | Resource | Size (snapshot of 2026-11-03) | Published here |
 |---|---|---|
-| CourtGraph-RU graph (Neo4j) | 591,069 nodes, 1,510,163 relationships; 104,388 `Case` nodes, of which 53,760 have text | no |
+| CrimKG-RU graph (Neo4j) | 591,069 nodes, 1,510,163 relationships; 104,388 `Case` nodes, of which 53,760 have text | no |
 | Document corpus | 53,760 documents from 27 regions and 64 courts | no |
 | Annotated assertions (pilot, gold standard) | planned | labels and identifiers only, if anonymisation allows; no text |
 

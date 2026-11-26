@@ -47,8 +47,8 @@ the typology is fixed at Stage 1.
 | Term | Definition |
 |---|---|
 | knowledge graph | Labelled property graph whose nodes represent cases, persons, participations, legal provisions, outcomes and penalties, and whose relationships connect them. |
-| CourtGraph-RU | The knowledge graph built from the corpus; snapshot of 2026-11-03 is used throughout. |
-| baseline pipeline | The existing extraction pipeline that populated CourtGraph-RU (rule-based patterns and named entity recognition), used without changes as the reference method. |
+| CrimKG-RU | The knowledge graph built from the corpus; snapshot of 2026-11-03 is used throughout. Earlier working materials and source code comments call it LegalGraph-RU or CourtGraph-RU; these names denote the same graph and are not used in the text. |
+| baseline pipeline | The existing extraction pipeline that populated CrimKG-RU (rule-based patterns and named entity recognition), used without changes as the reference method. |
 | assertion | A statement stored in the knowledge graph that a case has a given outcome or penalty, together with its evidence span. In this thesis "assertion" always refers to an outcome assertion or a penalty assertion. |
 | outcome assertion | Assertion linking a case to a case outcome (graph relationship `HAS_OUTCOME`). |
 | penalty assertion | Assertion linking a case to a penalty (graph relationship `HAS_SENTENCE`). |
