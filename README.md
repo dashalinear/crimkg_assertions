@@ -112,6 +112,17 @@ Planned. Each experiment will have a configuration file in `configs/`, an entry 
 `scripts/` and an output folder in `results/` named by date and version. This section will
 list the exact commands once the first experiment is in place.
 
+## Related work by the author
+
+This repository continues the author's earlier research project on building a knowledge graph
+from Russian criminal court decisions:
+[dashalinear/Legal-Knowledge-Graph](https://github.com/dashalinear/Legal-Knowledge-Graph).
+That repository contains the first prototype of the extraction pipeline (rule-based
+extraction of Criminal Code articles and procedural roles), a Streamlit demo and the source of
+the accompanying paper. The present repository covers the thesis work only: assertion status
+resolution for case-outcome and penalty assertions, its evaluation and its application to the
+graph.
+
 ## License
 
 No open-source license is granted at this stage; all rights are reserved by the author.
