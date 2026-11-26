@@ -36,12 +36,12 @@ party position, prior conviction, statutory norm). Terms are defined in [docs/gl
 - **RQ4.** Do answers to domain scenarios computed from the graph move closer to the gold
   standard after contextual resolution?
 
-### Methods under comparison (planned)
+### Methods under comparison
 
 | Method | Idea | Status |
 |---|---|---|
-| Baseline pipeline | Assertions as produced by the existing extractor | planned |
-| Operative-part rule | Keep assertions located in the operative part of the act | planned |
+| Baseline pipeline | Assertions as produced by the existing extractor | done: reproduced in `baseline/pipeline.py`, regression tests |
+| Operative-part rule | Keep assertions located in the operative part of the decision | planned |
 | Contextual rules | Trigger phrases and scopes in the style of ConText | planned |
 | Trainable classifier | Fine-tuned compact Russian encoder (`cointegrated/rubert-tiny2`) | planned |
 | Local LLM | Open-weight model run locally without fine-tuning | planned |
@@ -51,13 +51,21 @@ All methods are designed to run on a CPU-only laptop (8 cores, 16 GB RAM).
 ## Repository layout
 
 ```
-src/crimkg_assertions/   Python package (methods, evaluation, graph access)    in progress
-tests/                   Unit tests on synthetic texts                         in progress
-configs/                 Experiment configurations                             planned
-scripts/                 Command-line entry points for experiments             planned
-annotation/              Annotation guidelines and synthetic examples          planned
-results/                 Aggregated, anonymised experiment results             planned
-docs/                    Glossary, thesis outline, data access notes           in progress
+src/crimkg_assertions/
+  baseline/pipeline.py   Outcome and penalty extraction of the baseline pipeline   done
+  graph/readonly.py      Read-only Neo4j access with a write guard                 done
+  graph/metrics.py       Internal metrics of outcome and penalty assertions        done
+  sampling.py            Deterministic stratified sampling of assertions           done
+  evaluation/agreement.py  Inter-annotator agreement (Cohen's kappa)               done
+  offsets.py             UTF-16 / code-point offsets, context windows              done
+  io_utils.py            CSV, JSON and JSON Lines helpers                          done
+  methods/               Status resolution methods                                 planned
+tests/                   Unit tests on synthetic texts                             in progress
+scripts/db_snapshot.ps1  Offline snapshot of the graph into a read-only instance   done
+configs/                 Experiment configurations                                 planned
+annotation/              Annotation guidelines and synthetic examples              planned
+results/                 Aggregated, anonymised experiment results                 planned
+docs/                    Glossary, thesis outline, data access notes               done
 ```
 
 ## Data and access restrictions
@@ -81,15 +89,16 @@ Expected local inputs (paths are configured, never hard-coded):
 | Document corpus | JSON Lines file, one document per line with `text` and metadata (`region`, `court`, `case_types`, `provisions`, `outcomes`, `penalty_types`) |
 | Annotation files | CSV files with assertion identifiers, offsets and status labels |
 
-See [docs/data_access.md](docs/data_access.md) for the data schema and for how a researcher
-can obtain comparable data.
+See [docs/data_access.md](docs/data_access.md) for the data schema and the reasons the data
+are not published.
 
 ## Environment
 
 - Python 3.13 (tested on Windows 10, CPU only)
 - Neo4j 2026.01 for graph access (read-only)
-- Main dependencies: `neo4j`, `numpy`, `pandas`, `scipy`, `scikit-learn`, `torch` (CPU),
-  `transformers`. Exact versions are pinned in `pyproject.toml` as components are added.
+- Dependencies are pinned in `pyproject.toml` as components are added; currently
+  `neo4j==6.1.0`, and `pytest` and `ruff` for development. Planned: `numpy`, `scipy`,
+  `scikit-learn`, `torch` (CPU) and `transformers` for the trainable classifier.
 
 ## Installation
 
@@ -104,13 +113,30 @@ python -m pip install -e ".[dev]"
 
 ```powershell
 python -m pytest
+python -m ruff check .
 ```
+
+All tests use synthetic texts and run without the corpus or a database.
 
 ## Reproducing the experiments
 
-Planned. Each experiment will have a configuration file in `configs/`, an entry point in
-`scripts/` and an output folder in `results/` named by date and version. This section will
-list the exact commands once the first experiment is in place.
+The graph is never queried in place. A stopped Neo4j Desktop database is dumped offline and
+loaded into an isolated local instance with authentication disabled and access limited to
+`127.0.0.1`:
+
+```powershell
+.\scripts\db_snapshot.ps1 -RunId <run-id> -Step All -DbmsHome <neo4j-dbms-folder> -JavaHome <jdk-folder>
+```
+
+Internal metrics of outcome and penalty assertions are then computed with fixed read-only
+queries:
+
+```powershell
+python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --database casesv42test --out results/<date>_graph_metrics_v1.csv
+```
+
+Planned: each further experiment will have a configuration file in `configs/`, an entry point
+and an output file in `results/` named by date and version.
 
 ## Related work by the author
 
