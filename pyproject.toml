@@ -24,3 +24,10 @@ addopts = "-q"
 [tool.ruff]
 line-length = 100
 target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Copied verbatim from the graph loader to reproduce the baseline; not restyled on purpose.
+"src/crimkg_assertions/baseline/pipeline.py" = ["UP", "E501"]
