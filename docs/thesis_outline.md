@@ -1,6 +1,6 @@
 # Thesis outline
 
-Version 0.2 (2026-11-27), draft for approval. Page counts are targets for the main text
+Version 1.0 (2026-11-27), approved. Page counts are targets for the main text
 (60–80 pages without appendices, ITMO requirements v4.0). Each chapter opens with a short
 introduction and closes with conclusions that the next chapter builds on.
 

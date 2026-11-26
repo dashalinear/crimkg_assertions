@@ -5,7 +5,7 @@ denotes one concept; a term is not replaced by a synonym anywhere in the text. R
 equivalents are given for terms of Russian criminal procedure; article references are to the
 current edition of the CPC RF and the CC RF.
 
-Version 0.2 (2026-11-27), draft for approval. Status labels in Section 4 are working names;
+Version 1.0 (2026-11-27), approved. Status labels in Section 4 are working names;
 the typology is fixed at Stage 1.
 
 ## 1. Court decisions and their structure
