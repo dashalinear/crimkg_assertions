@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "courtgraph-status"
+version = "0.0.1"
+description = "Contextual resolution of extracted outcome and penalty assertions in a court-decision knowledge graph"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Daria Ryzhikova" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

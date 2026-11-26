@@ -1,0 +1,29 @@
+# Court texts and any private data must never be committed
+data/
+private/
+runs/
+*.jsonl
+*.dump
+*.zip
+results/private/
+annotation/private/
+
+# Models and indexes
+models/
+*.safetensors
+*.bin
+*.pt
+*.onnx
+*.gguf
+
+# Environment and caches
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+~$*

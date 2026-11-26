@@ -1,0 +1,123 @@
+# Contextual Resolution of Extracted Assertions in a Court-Decision Knowledge Graph
+
+Code and documentation for the master's thesis *Investigation of Methods for Contextual
+Resolution of Extracted Assertions and Evaluation of Their Effectiveness Based on a Knowledge
+Graph for Structuring a Corpus of Court Decisions* (ITMO University, programme "Big Data and
+Machine Learning", 2027).
+
+Author: Daria Ryzhikova. Supervisor: Sergey V. Kovalchuk.
+
+## Status
+
+Stage 0 (repository scaffolding). No experimental results are published yet. The sections
+below mark every component as **done**, **in progress** or **planned**.
+
+## Problem
+
+CourtGraph-RU is a Neo4j knowledge graph built from a corpus of Russian criminal court
+decisions. Its extraction pipeline turns textual mentions of case outcomes and penalties into
+graph assertions without checking the context in which they occur. A penalty quoted from the
+first-instance verdict inside an appellate ruling, a penalty requested by the prosecutor, a
+prior conviction of the defendant, or the sanction of a Criminal Code article are all stored
+as if the court had imposed them in the current decision.
+
+The thesis studies **assertion status resolution**: assigning each extracted outcome or
+penalty assertion a status that describes its relation to the current judicial act (for
+example, imposed by this court, upheld on appeal, modified or reversed, party position, prior
+conviction, statutory norm). Terms are defined in [docs/glossary.md](docs/glossary.md).
+
+### Research questions
+
+- **RQ1.** How much does contextual status resolution improve the precision of assertions of
+  the class "imposed by this court" compared with the current pipeline?
+- **RQ2.** How well do the methods transfer to court regions and instance levels not seen
+  during development?
+- **RQ3.** How do internal graph metrics change after status resolution?
+- **RQ4.** Do answers to domain scenarios computed from the graph move closer to the gold
+  standard after status resolution?
+
+### Methods under comparison (planned)
+
+| Method | Idea | Status |
+|---|---|---|
+| Baseline pipeline | Assertions as produced by the existing extractor | planned |
+| Operative-part rule | Keep assertions located in the operative part of the act | planned |
+| Contextual rules | Trigger phrases and scopes in the style of ConText | planned |
+| Trainable classifier | Fine-tuned compact Russian encoder (`cointegrated/rubert-tiny2`) | planned |
+| Local LLM | Open-weight model run locally without fine-tuning | planned |
+
+All methods are designed to run on a CPU-only laptop (8 cores, 16 GB RAM).
+
+## Repository layout
+
+```
+src/courtgraph_status/   Python package (methods, evaluation, graph access)    in progress
+tests/                   Unit tests on synthetic texts                         in progress
+configs/                 Experiment configurations                             planned
+scripts/                 Command-line entry points for experiments             planned
+annotation/              Annotation guidelines and synthetic examples          planned
+results/                 Aggregated, anonymised experiment results             planned
+docs/                    Glossary, thesis outline, data access notes           in progress
+```
+
+## Data and access restrictions
+
+The corpus consists of Russian court decisions and contains personal data. **Court texts,
+extracted spans, graph dumps and annotation files with text fragments are not part of this
+repository and will not be published.** Processing of the texts is performed locally only.
+
+What the repository does contain:
+
+- source code and configuration needed to rerun the experiments on a local copy of the data;
+- synthetic texts written for unit tests;
+- anonymised illustrative examples (no names, addresses, dates of birth or case numbers);
+- aggregated results (counts and metrics) without text fragments.
+
+Expected local inputs (paths are configured, never hard-coded):
+
+| Input | Description |
+|---|---|
+| Neo4j database | CourtGraph-RU snapshot, served read-only |
+| Document corpus | JSON Lines file, one document per line with `text` and metadata (`region`, `court`, `case_types`, `provisions`, `outcomes`, `penalty_types`) |
+| Annotation files | CSV files with assertion identifiers, offsets and status labels |
+
+See [docs/data_access.md](docs/data_access.md) for the data schema and for how a researcher
+can obtain comparable data.
+
+## Environment
+
+- Python 3.13 (tested on Windows 10, CPU only)
+- Neo4j 2026.01 for graph access (read-only)
+- Main dependencies: `neo4j`, `numpy`, `pandas`, `scipy`, `scikit-learn`, `torch` (CPU),
+  `transformers`. Exact versions are pinned in `pyproject.toml` as components are added.
+
+## Installation
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+## Running the tests
+
+```powershell
+python -m pytest
+```
+
+## Reproducing the experiments
+
+Planned. Each experiment will have a configuration file in `configs/`, an entry point in
+`scripts/` and an output folder in `results/` named by date and version. This section will
+list the exact commands once the first experiment is in place.
+
+## License
+
+No open-source license is granted at this stage; all rights are reserved by the author.
+The code may be viewed for review and evaluation of the thesis. For any other use, please
+contact the author.
+
+## Citation
+
+To be added after publication of the accompanying paper.
