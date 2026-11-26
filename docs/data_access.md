@@ -33,11 +33,11 @@ One JSON object per line:
 | `penalty_types` | list of string | Penalty types extracted by the baseline pipeline |
 | `max_term_months` | integer or null | Longest extracted imprisonment term, months |
 | `max_fine_rub` | integer or null | Largest extracted fine, roubles |
-| `any_suspended` | integer (0/1) | Whether a suspended sentence was extracted |
+| `any_suspended` | integer (0/1) | Whether a conditional conviction was extracted |
 | `locations` | list of string | Locations extracted from the text |
 | `text_sha256` | string | SHA-256 of the text |
 | `text_len` | integer | Text length in characters |
-| `text` | string | Full text of the judicial act |
+| `text` | string | Full text of the court decision |
 
 ## Offsets
 
@@ -48,4 +48,4 @@ extracts the context of an assertion.
 ## Synthetic data
 
 Unit tests use short synthetic texts written for this repository. They imitate the structure
-of judicial acts and contain no real names or case details.
+of court decisions and contain no real names or case details.

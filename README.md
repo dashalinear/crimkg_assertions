@@ -17,24 +17,24 @@ below mark every component as **done**, **in progress** or **planned**.
 CrimKG-RU is a Neo4j knowledge graph built from a corpus of Russian criminal court
 decisions. Its extraction pipeline turns textual mentions of case outcomes and penalties into
 graph assertions without checking the context in which they occur. A penalty quoted from the
-first-instance verdict inside an appellate ruling, a penalty requested by the prosecutor, a
+first-instance verdict inside an appellate decision, a penalty requested by the prosecutor, a
 prior conviction of the defendant, or the sanction of a Criminal Code article are all stored
 as if the court had imposed them in the current decision.
 
-The thesis studies **assertion status resolution**: assigning each extracted outcome or
-penalty assertion a status that describes its relation to the current judicial act (for
-example, imposed by this court, upheld on appeal, modified or reversed, party position, prior
-conviction, statutory norm). Terms are defined in [docs/glossary.md](docs/glossary.md).
+The thesis studies **contextual resolution** of assertions: assigning each extracted outcome
+or penalty assertion a status that describes its relation to the court decision it was
+extracted from (for example, imposed by this court, upheld on review, modified or reversed,
+party position, prior conviction, statutory norm). Terms are defined in [docs/glossary.md](docs/glossary.md).
 
 ### Research questions
 
-- **RQ1.** How much does contextual status resolution improve the precision of assertions of
-  the class "imposed by this court" compared with the current pipeline?
+- **RQ1.** How much does contextual resolution improve the precision of assertions with
+  the status "imposed by this court" compared with the baseline pipeline?
 - **RQ2.** How well do the methods transfer to court regions and instance levels not seen
   during development?
-- **RQ3.** How do internal graph metrics change after status resolution?
+- **RQ3.** How do internal graph metrics change after contextual resolution?
 - **RQ4.** Do answers to domain scenarios computed from the graph move closer to the gold
-  standard after status resolution?
+  standard after contextual resolution?
 
 ### Methods under comparison (planned)
 
