@@ -5,7 +5,7 @@ denotes one concept; a term is not replaced by a synonym anywhere in the text. R
 equivalents are given for terms of Russian criminal procedure; article references are to the
 current edition of the CPC RF and the CC RF.
 
-Version 1.0 (2026-11-27), approved. Status labels in Section 4 are working names;
+Version 1.1 (2026-11-27). Version 1.0 was approved by the author; 1.1 replaces the working status labels of Section 4 with typology 0.2-pilot and adds Section 4a;
 the typology is fixed at Stage 1.
 
 ## 1. Court decisions and their structure
@@ -64,18 +64,36 @@ the typology is fixed at Stage 1.
 | contextual resolution | Assignment of an assertion status to an extracted assertion on the basis of its textual and structural context. |
 | main assertion | Assertion with the status `IMPOSED`; after contextual resolution only main assertions are counted by scenario queries. |
 
-## 4. Assertion statuses (working names, fixed at Stage 1)
+## 4. Assertion statuses (typology version 0.2-pilot, fixed as 1.0 after the pilot)
 
-| Label | Working name | Short definition |
+Full definitions, marker phrases and the decision tree: [typology.md](typology.md).
+
+| Label | Name | Short definition |
 |---|---|---|
-| `IMPOSED` | imposed by this court | The court that issued the decision decides the outcome or imposes the penalty, including a new penalty imposed by an appellate court when it modifies the lower-court decision. |
-| `UPHELD` | upheld on review | The decision leaves a lower-court decision unchanged; the assertion repeats the outcome or penalty of that decision. |
-| `MODIFIED_OR_REVERSED` | modified or reversed | The decision changes or cancels a lower-court decision; the assertion describes the outcome or penalty that was changed or cancelled. |
-| `PARTY_POSITION` | party position | The outcome or penalty is requested or argued by a party. |
-| `PRIOR_CONVICTION` | prior conviction | The assertion describes an earlier conviction of the defendant. |
-| `STATUTORY_NORM` | statutory norm | The assertion repeats the sanction of an article or another legal norm. |
-| `OTHER_PERSON` | other person | The outcome or penalty concerns a person who is not a defendant in the current court decision, for example an accomplice convicted in a separate case. Co-defendants tried in the same decision are not other persons. |
-| `EXTRACTION_ERROR` | extraction error | The span does not express an outcome or penalty, or the type or size is extracted incorrectly. |
+| `IMPOSED` | imposed by this court | The court that issued the decision decides the outcome or imposes the penalty, including a new penalty imposed on review. |
+| `UPHELD` | upheld on review | The outcome or penalty of the decision under review, which stays in force. |
+| `MODIFIED_OR_REVERSED` | modified or reversed | The outcome or penalty of the decision under review, which is changed, excluded or reversed. |
+| `EXECUTED_SENTENCE` | executed sentence | The outcome or penalty of the verdict whose execution the current decision deals with. |
+| `PRIOR_CONVICTION` | prior conviction | An earlier conviction of the same person in another case, mentioned as part of the criminal record. |
+| `PARTY_POSITION` | party position | The outcome or penalty is requested, proposed or argued by a participant of the proceedings. |
+| `STATUTORY_NORM` | statutory norm | The penalty or outcome is named as part of a legal norm or an explanation of the law. |
+| `OTHER_PERSON` | other person | The outcome or penalty concerns a person who is not a defendant or convicted person in the current decision. Co-defendants tried in the same decision are not other persons. |
+| `NEGATED` | negated | The text states that the penalty is not imposed or that the outcome does not take place. |
+| `EXTRACTION_ERROR` | extraction error | The span does not denote a criminal penalty or a case outcome. A wrong type or size of a correctly identified penalty is recorded separately (`value_correct`). |
+| `UNCLEAR` | unclear | Annotator label only, resolved at adjudication. |
+
+## 4a. Types of penalties and outcomes (Art. 44 CC RF)
+
+| Code identifier | Term | Russian |
+|---|---|---|
+| `IMPRISONMENT` | imprisonment (deprivation of liberty for a fixed term) | лишение свободы на определённый срок |
+| `FINE` | fine | штраф |
+| `CORRECTIONAL_LABOR` | correctional labour | исправительные работы |
+| `COMPULSORY_LABOR` | compulsory labour | обязательные работы |
+| `RESTRICTION_OF_FREEDOM` | restriction of freedom | ограничение свободы |
+| — | forced labour (not extracted by the baseline) | принудительные работы |
+| — | court fine (a measure under criminal law, not a penalty, Art. 104.4 CC RF) | судебный штраф |
+| `CONVICTION`, `ACQUITTAL`, `TERMINATION`, `RETURN_TO_PROSECUTOR` | conviction, acquittal, termination, return to the prosecutor | see Section 2 |
 
 ## 5. Methods
 
