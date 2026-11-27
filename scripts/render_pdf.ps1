@@ -1,6 +1,6 @@
-# Update the table of contents and fields of build/thesis.docx in Microsoft Word, save the
-# document, export build/thesis.pdf and write build/pages.json with the page of every
-# first-level heading (used to check the volume of the main text).
+# Update the table of contents of build/thesis.docx in Microsoft Word, save the document,
+# write build/toc.txt (the updated table of contents: heading and page number per line) and
+# export build/thesis.pdf. Progress is logged to build/render.log.
 #
 # Usage: powershell -ExecutionPolicy Bypass -File scripts/render_pdf.ps1
 
@@ -8,34 +8,35 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $docx = Join-Path $root "build\thesis.docx"
 $pdf = Join-Path $root "build\thesis.pdf"
-$pages = Join-Path $root "build\pages.json"
+$toc = Join-Path $root "build\toc.txt"
+$log = Join-Path $root "build\render.log"
 
+function Write-Step($text) { "$(Get-Date -Format HH:mm:ss) $text" | Out-File -FilePath $log -Append -Encoding utf8 }
+
+"" | Out-File -FilePath $log -Encoding utf8
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
 $word.DisplayAlerts = 0
+$word.Options.CheckSpellingAsYouType = $false
+$word.Options.CheckGrammarAsYouType = $false
 try {
+    Write-Step "open"
+    # Open(FileName, ConfirmConversions, ReadOnly, AddToRecentFiles)
     $doc = $word.Documents.Open($docx, $false, $false, $false)
-    $doc.Fields.Update() | Out-Null
-    foreach ($toc in $doc.TablesOfContents) { $toc.Update() }
-    $doc.Repaginate()
-    foreach ($toc in $doc.TablesOfContents) { $toc.UpdatePageNumbers() }
-    $headings = @()
-    foreach ($p in $doc.Paragraphs) {
-        $style = $p.Style.NameLocal
-        if ($style -eq "Heading 1" -or $style -eq "Заголовок 1") {
-            $headings += [pscustomobject]@{
-                text = $p.Range.Text.Trim()
-                page = $p.Range.Information(3)
-            }
-        }
-    }
-    $total = $doc.ComputeStatistics(2)
+    $doc.ShowSpellingErrors = $false
+    $doc.ShowGrammaticalErrors = $false
+    Write-Step "update table of contents"
+    foreach ($t in $doc.TablesOfContents) { $t.Update() }
+    Write-Step "save"
     $doc.Save()
+    Write-Step "read table of contents"
+    $doc.TablesOfContents.Item(1).Range.Text | Out-File -FilePath $toc -Encoding utf8
+    Write-Step "export pdf"
+    # ExportAsFixedFormat(OutputFileName, ExportFormat = 17 (PDF))
     $doc.ExportAsFixedFormat($pdf, 17)
+    Write-Step "close"
     $doc.Close($false)
-    [pscustomobject]@{ total_pages = $total; headings = $headings } |
-        ConvertTo-Json -Depth 4 | Out-File -FilePath $pages -Encoding utf8
-    Write-Output "pages: $total"
+    Write-Step "done"
 }
 finally {
     $word.Quit()
