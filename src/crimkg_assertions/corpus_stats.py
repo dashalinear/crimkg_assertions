@@ -30,7 +30,7 @@ from crimkg_assertions import __version__, structure
 from crimkg_assertions.assertions import OUTCOME, PENALTY, extract_assertions, negation_cue
 from crimkg_assertions.baseline.pipeline import SOURCE_SHA256
 from crimkg_assertions.corpus import iter_documents
-from crimkg_assertions.io_utils import console_utf8, utc_now, write_json
+from crimkg_assertions.io_utils import code_revision, console_utf8, utc_now, write_json
 
 # Counts in the CrimKG-RU snapshot of 2026-11-03 (graph statistics of the same snapshot).
 GRAPH_REFERENCE = {
@@ -98,6 +98,8 @@ def compute(corpus: Path) -> dict:
                   "reviewed_decision", "markers")
     }
     docs_by_type_instance: Counter = Counter()
+    docs_by_region_instance: Counter = Counter()
+    courts: set[str] = set()
     review_by_group: Counter = Counter()
     by_kind_type: Counter = Counter()
     by_kind_group: Counter = Counter()
@@ -124,6 +126,8 @@ def compute(corpus: Path) -> dict:
         s = structure.analyze(text, doc.court)
         group = structure.stratum_group(s)
         docs_by["region"][doc.region] += 1
+        docs_by_region_instance[(doc.region, s.instance)] += 1
+        courts.add(doc.court.strip())
         docs_by["court_level"][s.court_level] += 1
         docs_by["group"][group] += 1
         docs_by["instance"][s.instance] += 1
@@ -188,6 +192,7 @@ def compute(corpus: Path) -> dict:
     return {
         "created_at": utc_now(),
         "code_version": __version__,
+        "code_revision": code_revision(),
         "baseline_source_sha256": SOURCE_SHA256,
         "documents": docs,
         "text_length_chars": _quantiles(lengths),
@@ -196,7 +201,9 @@ def compute(corpus: Path) -> dict:
             "graph_reference": GRAPH_REFERENCE,
             "identical": reproduced == GRAPH_REFERENCE,
         },
+        "courts": len(courts),
         "documents_by_region": dict(docs_by["region"].most_common()),
+        "documents_by_region_and_instance": _nested(docs_by_region_instance),
         "heuristic_structure": {
             "note": "decision type, instance, part and review outcome are heuristics, "
             "not manual annotation",
