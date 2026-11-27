@@ -78,6 +78,67 @@ def validate(labels: list[dict], key: list[dict]) -> Validation:
     return result
 
 
+REVIEW_INSTANCES = ("APPELLATE", "CASSATION", "SUPERVISORY")
+
+
+def consistency(labels: list[dict], key: list[dict]) -> dict[str, list[str]]:
+    """Sample ids whose labels break a rule of the guidelines, grouped by rule.
+
+    Only labelled rows are checked. The rules restate sections 3-6 of the guidelines:
+    the auxiliary columns must be filled, `final_penalty` is YES or NO only for imposed
+    penalties, `value_correct` is NA for extraction errors, `review_outcome` is NA exactly
+    for first-instance decisions, a review status needs a review decision, and UNCLEAR
+    needs a comment.
+    """
+    kind = {k["sample_id"]: k.get("kind", "") for k in key}
+    out: dict[str, list[str]] = {}
+
+    def flag(rule: str, sample_id: str) -> None:
+        out.setdefault(rule, []).append(sample_id)
+
+    for r in labels:
+        status, sid = r["status"], r["sample_id"]
+        if not status:
+            continue
+        for column in ANNOTATION_FIELDS:
+            if column != "status" and not r[column]:
+                flag(f"empty_{column}", sid)
+        imposed_penalty = status == "IMPOSED" and kind.get(sid) == "PENALTY"
+        if imposed_penalty and r["final_penalty"] not in ("YES", "NO"):
+            flag("final_penalty_must_be_yes_or_no", sid)
+        if not imposed_penalty and r["final_penalty"] in ("YES", "NO"):
+            flag("final_penalty_must_be_na", sid)
+        if status == "EXTRACTION_ERROR" and r["value_correct"] not in ("", "NA"):
+            flag("value_correct_must_be_na", sid)
+        if status != "EXTRACTION_ERROR" and r["value_correct"] == "NA":
+            flag("value_correct_must_be_yes_or_no", sid)
+        if r["instance"] == "FIRST" and r["review_outcome"] not in ("", "NA"):
+            flag("review_outcome_must_be_na_for_first_instance", sid)
+        if r["instance"] in REVIEW_INSTANCES and r["review_outcome"] == "NA":
+            flag("review_outcome_missing_for_review_decision", sid)
+        if status in ("UPHELD", "MODIFIED_OR_REVERSED") and r["instance"] == "FIRST":
+            flag("review_status_in_first_instance", sid)
+        if status == UNCLEAR and not r["comment"]:
+            flag("unclear_without_comment", sid)
+    return out
+
+
+def check_folder(folder: Path, labels_file: str = "annotation.csv") -> dict:
+    """Counts and sample ids of a filled annotation file; no text is read or returned."""
+    key = read_csv(folder / "key.csv")
+    labels = load_labels(folder / labels_file)
+    validation = validate(labels, key)
+    rules = consistency(labels, key)
+    return {
+        **validation.as_dict(),
+        "status_counts": dict(Counter(r["status"] for r in labels if r["status"])),
+        "missing_status_ids": validation.missing,
+        "invalid_value_ids": validation.invalid,
+        "rule_violations": rules,
+        "clean": validation.ok and not rules,
+    }
+
+
 def join(labels: list[dict], key: list[dict]) -> list[dict]:
     """Key records extended with the labels of the annotator (gold_* columns)."""
     by_id = {r["sample_id"]: r for r in labels}
@@ -144,3 +205,21 @@ def adjudicate(
         else:
             final[sample_id] = label
     return final, sorted(unresolved)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Check a filled annotation file: python -m crimkg_assertions.evaluation.gold <folder>."""
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Check a filled annotation file.")
+    parser.add_argument("folder", type=Path, help="sample folder with key.csv")
+    parser.add_argument("--labels-file", default="annotation.csv")
+    args = parser.parse_args(argv)
+    report = check_folder(args.folder, args.labels_file)
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+    return 0 if report["clean"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
