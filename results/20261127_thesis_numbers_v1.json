@@ -1,0 +1,2327 @@
+{
+ "documents": {
+  "value": 53760,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents"
+ },
+ "regions": {
+  "value": 27,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "len(documents_by_region)"
+ },
+ "courts": {
+  "value": 58,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "courts"
+ },
+ "penalty_assertions": {
+  "value": 56198,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "baseline_reproduction"
+ },
+ "outcome_assertions": {
+  "value": 11615,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "baseline_reproduction"
+ },
+ "documents_with_penalty": {
+  "value": 19159,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "baseline_reproduction"
+ },
+ "assertions_total": {
+  "value": 67813,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalty_assertions + outcome_assertions"
+ },
+ "reproduction_identical": {
+  "value": true,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "identical"
+ },
+ "penalties_fine": {
+  "value": 4543,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_type.FINE"
+ },
+ "penalties_restriction_of_freedom": {
+  "value": 29981,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_type.RESTRICTION_OF_FREEDOM"
+ },
+ "penalties_correctional_labor": {
+  "value": 6663,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_type.CORRECTIONAL_LABOR"
+ },
+ "penalties_imprisonment": {
+  "value": 12225,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_type.IMPRISONMENT"
+ },
+ "penalties_compulsory_labor": {
+  "value": 2786,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_type.COMPULSORY_LABOR"
+ },
+ "outcomes_conviction": {
+  "value": 7597,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_type.CONVICTION"
+ },
+ "outcomes_acquittal": {
+  "value": 2532,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_type.ACQUITTAL"
+ },
+ "outcomes_termination": {
+  "value": 1467,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_type.TERMINATION"
+ },
+ "outcomes_return_to_prosecutor": {
+  "value": 19,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_type.RETURN_TO_PROSECUTOR"
+ },
+ "acquittal_share_of_outcomes_pct": {
+  "value": 21.8,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * ACQUITTAL / outcome_assertions"
+ },
+ "text_length_median": {
+  "value": 6882,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "text_length_chars.median"
+ },
+ "text_length_p90": {
+  "value": 14662,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "text_length_chars.p90"
+ },
+ "docs_group_appellate_order": {
+  "value": 21313,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_group.APPELLATE_ORDER"
+ },
+ "docs_group_appellate_ruling": {
+  "value": 11244,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_group.APPELLATE_RULING"
+ },
+ "docs_group_cassation": {
+  "value": 9961,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_group.CASSATION"
+ },
+ "docs_group_first_verdict": {
+  "value": 8057,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_group.FIRST_VERDICT"
+ },
+ "docs_group_other": {
+  "value": 3185,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_group.OTHER"
+ },
+ "docs_court_district": {
+  "value": 9634,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_court_level.district"
+ },
+ "docs_court_regional": {
+  "value": 44126,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_court_level.regional"
+ },
+ "docs_instance_appellate": {
+  "value": 32968,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_instance.APPELLATE"
+ },
+ "docs_instance_cassation": {
+  "value": 9961,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_instance.CASSATION"
+ },
+ "docs_instance_first": {
+  "value": 10831,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_instance.FIRST"
+ },
+ "docs_without_operative_marker": {
+  "value": 1942,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_markers no_operative*"
+ },
+ "docs_without_operative_marker_pct": {
+  "value": 3.6,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * docs_without_operative_marker / documents"
+ },
+ "review_docs_modified": {
+  "value": 7976,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "review_decisions_by_outcome.MODIFIED"
+ },
+ "review_docs_other": {
+  "value": 3457,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "review_decisions_by_outcome.OTHER"
+ },
+ "review_docs_reversed": {
+  "value": 4174,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "review_decisions_by_outcome.REVERSED"
+ },
+ "review_docs_upheld": {
+  "value": 28917,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "review_decisions_by_outcome.UPHELD"
+ },
+ "review_docs_total": {
+  "value": 44524,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(review_decisions_by_outcome)"
+ },
+ "review_docs_reviewing_na": {
+  "value": 3457,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "review_decisions_by_reviewed_decision.NA"
+ },
+ "review_docs_reviewing_order": {
+  "value": 18249,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "review_decisions_by_reviewed_decision.ORDER"
+ },
+ "review_docs_reviewing_verdict": {
+  "value": 22818,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "review_decisions_by_reviewed_decision.VERDICT"
+ },
+ "penalties_appellate_total": {
+  "value": 31871,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(penalties_by_instance_and_part.APPELLATE)"
+ },
+ "penalties_appellate_descriptive": {
+  "value": 9580,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.APPELLATE.DESCRIPTIVE"
+ },
+ "penalties_appellate_descriptive_pct": {
+  "value": 30.1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * DESCRIPTIVE / total of APPELLATE"
+ },
+ "penalties_appellate_introductory": {
+  "value": 18724,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.APPELLATE.INTRODUCTORY"
+ },
+ "penalties_appellate_introductory_pct": {
+  "value": 58.7,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * INTRODUCTORY / total of APPELLATE"
+ },
+ "penalties_appellate_operative": {
+  "value": 3397,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.APPELLATE.OPERATIVE"
+ },
+ "penalties_appellate_operative_pct": {
+  "value": 10.7,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * OPERATIVE / total of APPELLATE"
+ },
+ "penalties_appellate_unknown": {
+  "value": 170,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.APPELLATE.UNKNOWN"
+ },
+ "penalties_appellate_unknown_pct": {
+  "value": 0.5,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * UNKNOWN / total of APPELLATE"
+ },
+ "penalties_cassation_total": {
+  "value": 8040,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(penalties_by_instance_and_part.CASSATION)"
+ },
+ "penalties_cassation_descriptive": {
+  "value": 3210,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.CASSATION.DESCRIPTIVE"
+ },
+ "penalties_cassation_descriptive_pct": {
+  "value": 39.9,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * DESCRIPTIVE / total of CASSATION"
+ },
+ "penalties_cassation_introductory": {
+  "value": 4053,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.CASSATION.INTRODUCTORY"
+ },
+ "penalties_cassation_introductory_pct": {
+  "value": 50.4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * INTRODUCTORY / total of CASSATION"
+ },
+ "penalties_cassation_operative": {
+  "value": 712,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.CASSATION.OPERATIVE"
+ },
+ "penalties_cassation_operative_pct": {
+  "value": 8.9,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * OPERATIVE / total of CASSATION"
+ },
+ "penalties_cassation_unknown": {
+  "value": 65,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.CASSATION.UNKNOWN"
+ },
+ "penalties_cassation_unknown_pct": {
+  "value": 0.8,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * UNKNOWN / total of CASSATION"
+ },
+ "penalties_first_total": {
+  "value": 16287,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(penalties_by_instance_and_part.FIRST)"
+ },
+ "penalties_first_descriptive": {
+  "value": 4400,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.FIRST.DESCRIPTIVE"
+ },
+ "penalties_first_descriptive_pct": {
+  "value": 27.0,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * DESCRIPTIVE / total of FIRST"
+ },
+ "penalties_first_introductory": {
+  "value": 1140,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.FIRST.INTRODUCTORY"
+ },
+ "penalties_first_introductory_pct": {
+  "value": 7.0,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * INTRODUCTORY / total of FIRST"
+ },
+ "penalties_first_operative": {
+  "value": 10646,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.FIRST.OPERATIVE"
+ },
+ "penalties_first_operative_pct": {
+  "value": 65.4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * OPERATIVE / total of FIRST"
+ },
+ "penalties_first_unknown": {
+  "value": 101,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "penalties_by_instance_and_part.FIRST.UNKNOWN"
+ },
+ "penalties_first_unknown_pct": {
+  "value": 0.6,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * UNKNOWN / total of FIRST"
+ },
+ "outcomes_appellate_total": {
+  "value": 5158,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(outcomes_by_instance_and_part.APPELLATE)"
+ },
+ "outcomes_appellate_descriptive": {
+  "value": 4923,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.APPELLATE.DESCRIPTIVE"
+ },
+ "outcomes_appellate_descriptive_pct": {
+  "value": 95.4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * DESCRIPTIVE / total of APPELLATE"
+ },
+ "outcomes_appellate_introductory": {
+  "value": 80,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.APPELLATE.INTRODUCTORY"
+ },
+ "outcomes_appellate_introductory_pct": {
+  "value": 1.6,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * INTRODUCTORY / total of APPELLATE"
+ },
+ "outcomes_appellate_operative": {
+  "value": 81,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.APPELLATE.OPERATIVE"
+ },
+ "outcomes_appellate_operative_pct": {
+  "value": 1.6,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * OPERATIVE / total of APPELLATE"
+ },
+ "outcomes_appellate_unknown": {
+  "value": 74,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.APPELLATE.UNKNOWN"
+ },
+ "outcomes_appellate_unknown_pct": {
+  "value": 1.4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * UNKNOWN / total of APPELLATE"
+ },
+ "outcomes_cassation_total": {
+  "value": 1038,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(outcomes_by_instance_and_part.CASSATION)"
+ },
+ "outcomes_cassation_descriptive": {
+  "value": 997,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.CASSATION.DESCRIPTIVE"
+ },
+ "outcomes_cassation_descriptive_pct": {
+  "value": 96.1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * DESCRIPTIVE / total of CASSATION"
+ },
+ "outcomes_cassation_introductory": {
+  "value": 24,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.CASSATION.INTRODUCTORY"
+ },
+ "outcomes_cassation_introductory_pct": {
+  "value": 2.3,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * INTRODUCTORY / total of CASSATION"
+ },
+ "outcomes_cassation_operative": {
+  "value": 4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.CASSATION.OPERATIVE"
+ },
+ "outcomes_cassation_operative_pct": {
+  "value": 0.4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * OPERATIVE / total of CASSATION"
+ },
+ "outcomes_cassation_unknown": {
+  "value": 13,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.CASSATION.UNKNOWN"
+ },
+ "outcomes_cassation_unknown_pct": {
+  "value": 1.3,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * UNKNOWN / total of CASSATION"
+ },
+ "outcomes_first_total": {
+  "value": 5419,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(outcomes_by_instance_and_part.FIRST)"
+ },
+ "outcomes_first_descriptive": {
+  "value": 2636,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.FIRST.DESCRIPTIVE"
+ },
+ "outcomes_first_descriptive_pct": {
+  "value": 48.6,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * DESCRIPTIVE / total of FIRST"
+ },
+ "outcomes_first_operative": {
+  "value": 2736,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.FIRST.OPERATIVE"
+ },
+ "outcomes_first_operative_pct": {
+  "value": 50.5,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * OPERATIVE / total of FIRST"
+ },
+ "outcomes_first_unknown": {
+  "value": 47,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_instance_and_part.FIRST.UNKNOWN"
+ },
+ "outcomes_first_unknown_pct": {
+  "value": 0.9,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * UNKNOWN / total of FIRST"
+ },
+ "acquittals_first_verdict": {
+  "value": 51,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_type_and_group.ACQUITTAL.FIRST_VERDICT"
+ },
+ "outcomes_first_verdict_total": {
+  "value": 4483,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum over types, FIRST_VERDICT"
+ },
+ "acquittals_first_verdict_pct": {
+  "value": 1.1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * acquittals_first_verdict / outcomes_first_verdict_total"
+ },
+ "acquittals_appellate_ruling": {
+  "value": 1519,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_type_and_group.ACQUITTAL.APPELLATE_RULING"
+ },
+ "acquittals_outside_first_verdict": {
+  "value": 2481,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "ACQUITTAL - acquittals_first_verdict"
+ },
+ "convictions_first_verdict": {
+  "value": 4424,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "outcomes_by_type_and_group.CONVICTION.FIRST_VERDICT"
+ },
+ "penalties_per_document_mean": {
+  "value": 2.93,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "mean"
+ },
+ "docs_more_than_one_penalty": {
+  "value": 11189,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(distribution) - distribution['1']"
+ },
+ "docs_more_than_one_penalty_pct": {
+  "value": 58.4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * docs_more_than_one_penalty / documents_with_penalty"
+ },
+ "docs_ten_or_more_penalties": {
+  "value": 750,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "distribution['10']"
+ },
+ "negation_cue_total": {
+  "value": 17681,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "negation_cue.total"
+ },
+ "negation_cue_pct_of_penalties": {
+  "value": 31.5,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * negation_cue.total / penalty_assertions"
+ },
+ "negation_cue_pct_of_restriction": {
+  "value": 59.0,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "100 * negation_cue.total / RESTRICTION_OF_FREEDOM"
+ },
+ "months_read_as_years": {
+  "value": 864,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "baseline_value_indicator.assertions"
+ },
+ "srok_mentions": {
+  "value": 3860,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "baseline_recall_indicator.mentions"
+ },
+ "srok_documents": {
+  "value": 2247,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "baseline_recall_indicator.documents"
+ },
+ "scenario_158-2_docs_with_penalty": {
+  "value": 3370,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(scenario_cells.documents_with_penalty.158-2)"
+ },
+ "scenario_158-2_docs_with_penalty_r16": {
+  "value": 53,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.16 Республика Татарстан"
+ },
+ "scenario_158-2_docs_with_penalty_r18": {
+  "value": 4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.18 Удмуртская Республика"
+ },
+ "scenario_158-2_docs_with_penalty_r22": {
+  "value": 81,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.22 Алтайский край"
+ },
+ "scenario_158-2_docs_with_penalty_r23": {
+  "value": 551,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.23 Краснодарский край"
+ },
+ "scenario_158-2_docs_with_penalty_r24": {
+  "value": 455,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.24 Красноярский край"
+ },
+ "scenario_158-2_docs_with_penalty_r25": {
+  "value": 4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.25 Приморский край"
+ },
+ "scenario_158-2_docs_with_penalty_r26": {
+  "value": 299,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.26 Ставропольский край"
+ },
+ "scenario_158-2_docs_with_penalty_r27": {
+  "value": 229,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.27 Хабаровский край"
+ },
+ "scenario_158-2_docs_with_penalty_r29": {
+  "value": 53,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.29 Архангельская область"
+ },
+ "scenario_158-2_docs_with_penalty_r30": {
+  "value": 130,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.30 Астраханская область"
+ },
+ "scenario_158-2_docs_with_penalty_r31": {
+  "value": 350,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.31 Белгородская область"
+ },
+ "scenario_158-2_docs_with_penalty_r32": {
+  "value": 31,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.32 Брянская область"
+ },
+ "scenario_158-2_docs_with_penalty_r46": {
+  "value": 1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.46 Курская область"
+ },
+ "scenario_158-2_docs_with_penalty_r72": {
+  "value": 1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.72 Тюменская область"
+ },
+ "scenario_158-2_docs_with_penalty_r74": {
+  "value": 75,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.74 Челябинская область"
+ },
+ "scenario_158-2_docs_with_penalty_r76": {
+  "value": 110,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.76 Ярославская область"
+ },
+ "scenario_158-2_docs_with_penalty_r78": {
+  "value": 458,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.78 город Санкт-Петербург"
+ },
+ "scenario_158-2_docs_with_penalty_r79": {
+  "value": 254,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.79 Еврейская автономная область"
+ },
+ "scenario_158-2_docs_with_penalty_r81": {
+  "value": 12,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.81 Пермский край"
+ },
+ "scenario_158-2_docs_with_penalty_r82": {
+  "value": 18,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.82 Камчатский край"
+ },
+ "scenario_158-2_docs_with_penalty_r83": {
+  "value": 5,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.83 Ненецкий автономный округ"
+ },
+ "scenario_158-2_docs_with_penalty_r85": {
+  "value": 104,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.85 Иркутская область"
+ },
+ "scenario_158-2_docs_with_penalty_r86": {
+  "value": 92,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.158-2.86 Ханты-Мансийский АО-Югра"
+ },
+ "scenario_228-2_docs_with_penalty": {
+  "value": 1699,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "sum(scenario_cells.documents_with_penalty.228-2)"
+ },
+ "scenario_228-2_docs_with_penalty_r16": {
+  "value": 12,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.16 Республика Татарстан"
+ },
+ "scenario_228-2_docs_with_penalty_r22": {
+  "value": 17,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.22 Алтайский край"
+ },
+ "scenario_228-2_docs_with_penalty_r23": {
+  "value": 321,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.23 Краснодарский край"
+ },
+ "scenario_228-2_docs_with_penalty_r24": {
+  "value": 102,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.24 Красноярский край"
+ },
+ "scenario_228-2_docs_with_penalty_r25": {
+  "value": 4,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.25 Приморский край"
+ },
+ "scenario_228-2_docs_with_penalty_r26": {
+  "value": 81,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.26 Ставропольский край"
+ },
+ "scenario_228-2_docs_with_penalty_r27": {
+  "value": 10,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.27 Хабаровский край"
+ },
+ "scenario_228-2_docs_with_penalty_r29": {
+  "value": 15,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.29 Архангельская область"
+ },
+ "scenario_228-2_docs_with_penalty_r30": {
+  "value": 48,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.30 Астраханская область"
+ },
+ "scenario_228-2_docs_with_penalty_r31": {
+  "value": 55,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.31 Белгородская область"
+ },
+ "scenario_228-2_docs_with_penalty_r32": {
+  "value": 9,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.32 Брянская область"
+ },
+ "scenario_228-2_docs_with_penalty_r72": {
+  "value": 6,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.72 Тюменская область"
+ },
+ "scenario_228-2_docs_with_penalty_r74": {
+  "value": 16,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.74 Челябинская область"
+ },
+ "scenario_228-2_docs_with_penalty_r76": {
+  "value": 12,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.76 Ярославская область"
+ },
+ "scenario_228-2_docs_with_penalty_r78": {
+  "value": 608,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.78 город Санкт-Петербург"
+ },
+ "scenario_228-2_docs_with_penalty_r79": {
+  "value": 260,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.79 Еврейская автономная область"
+ },
+ "scenario_228-2_docs_with_penalty_r81": {
+  "value": 1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.81 Пермский край"
+ },
+ "scenario_228-2_docs_with_penalty_r82": {
+  "value": 1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.82 Камчатский край"
+ },
+ "scenario_228-2_docs_with_penalty_r83": {
+  "value": 3,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.83 Ненецкий автономный округ"
+ },
+ "scenario_228-2_docs_with_penalty_r85": {
+  "value": 34,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.85 Иркутская область"
+ },
+ "scenario_228-2_docs_with_penalty_r86": {
+  "value": 84,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "scenario_cells.documents_with_penalty.228-2.86 Ханты-Мансийский АО-Югра"
+ },
+ "docs_region_23": {
+  "value": 10467,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.23 Краснодарский край"
+ },
+ "docs_region_24": {
+  "value": 8854,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.24 Красноярский край"
+ },
+ "docs_region_31": {
+  "value": 6301,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.31 Белгородская область"
+ },
+ "docs_region_30": {
+  "value": 5891,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.30 Астраханская область"
+ },
+ "docs_region_26": {
+  "value": 5174,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.26 Ставропольский край"
+ },
+ "docs_region_78": {
+  "value": 4940,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.78 город Санкт-Петербург"
+ },
+ "docs_region_27": {
+  "value": 3216,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.27 Хабаровский край"
+ },
+ "docs_region_79": {
+  "value": 1461,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.79 Еврейская автономная область"
+ },
+ "docs_region_22": {
+  "value": 1390,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.22 Алтайский край"
+ },
+ "docs_region_86": {
+  "value": 1023,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.86 Ханты-Мансийский АО-Югра"
+ },
+ "docs_region_29": {
+  "value": 930,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.29 Архангельская область"
+ },
+ "docs_region_85": {
+  "value": 808,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.85 Иркутская область"
+ },
+ "docs_region_16": {
+  "value": 681,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.16 Республика Татарстан"
+ },
+ "docs_region_76": {
+  "value": 630,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.76 Ярославская область"
+ },
+ "docs_region_32": {
+  "value": 582,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.32 Брянская область"
+ },
+ "docs_region_74": {
+  "value": 382,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.74 Челябинская область"
+ },
+ "docs_region_25": {
+  "value": 322,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.25 Приморский край"
+ },
+ "docs_region_46": {
+  "value": 226,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.46 Курская область"
+ },
+ "docs_region_82": {
+  "value": 195,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.82 Камчатский край"
+ },
+ "docs_region_83": {
+  "value": 116,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.83 Ненецкий автономный округ"
+ },
+ "docs_region_18": {
+  "value": 64,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.18 Удмуртская Республика"
+ },
+ "docs_region_72": {
+  "value": 42,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.72 Тюменская область"
+ },
+ "docs_region_81": {
+  "value": 31,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.81 Пермский край"
+ },
+ "docs_region_36": {
+  "value": 20,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.36 Воронежская область"
+ },
+ "docs_region_77": {
+  "value": 12,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.77 город Москва"
+ },
+ "docs_region_17": {
+  "value": 1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.17 Республика Тыва"
+ },
+ "docs_region_19": {
+  "value": 1,
+  "source": "20261127_corpus_stats_v1.json",
+  "formula": "documents_by_region.19 Республика Хакасия"
+ },
+ "pilot_selected": {
+  "value": 150,
+  "source": "20261127_pilot_v2_manifest.json",
+  "formula": "selected"
+ },
+ "pilot_documents": {
+  "value": 150,
+  "source": "20261127_pilot_v2_manifest.json",
+  "formula": "documents_selected"
+ },
+ "pilot_strata": {
+  "value": 15,
+  "source": "20261127_pilot_v2_manifest.json",
+  "formula": "len(strata)"
+ },
+ "pilot_frame": {
+  "value": 67813,
+  "source": "20261127_pilot_v2_manifest.json",
+  "formula": "assertions_in_frame"
+ },
+ "pilot_dev_frame": {
+  "value": 37448,
+  "source": "20261127_pilot_v2_manifest.json",
+  "formula": "sum(frame_size) of pool dev"
+ },
+ "pilot_dev_selected": {
+  "value": 150,
+  "source": "20261127_pilot_v2_manifest.json",
+  "formula": "sum(selected) of pool dev"
+ },
+ "gold_selected": {
+  "value": 800,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "selected"
+ },
+ "gold_documents": {
+  "value": 761,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "documents_selected"
+ },
+ "gold_strata": {
+  "value": 75,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "len(strata)"
+ },
+ "gold_frame": {
+  "value": 67813,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "assertions_in_frame"
+ },
+ "gold_dev_frame": {
+  "value": 37298,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "sum(frame_size) of pool dev"
+ },
+ "gold_dev_selected": {
+  "value": 400,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "sum(selected) of pool dev"
+ },
+ "gold_test_frame": {
+  "value": 18164,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "sum(frame_size) of pool test"
+ },
+ "gold_test_selected": {
+  "value": 200,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "sum(selected) of pool test"
+ },
+ "gold_heldout_frame": {
+  "value": 12201,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "sum(frame_size) of pool heldout"
+ },
+ "gold_heldout_selected": {
+  "value": 200,
+  "source": "20261127_gold_v1_manifest.json",
+  "formula": "sum(selected) of pool heldout"
+ },
+ "second_selected": {
+  "value": 150,
+  "source": "20261127_gold_v1_second_manifest.json",
+  "formula": "selected"
+ },
+ "second_test": {
+  "value": 50,
+  "source": "20261127_gold_v1_second_manifest.json",
+  "formula": "by_pool.test"
+ },
+ "second_dev": {
+  "value": 50,
+  "source": "20261127_gold_v1_second_manifest.json",
+  "formula": "by_pool.dev"
+ },
+ "second_heldout": {
+  "value": 50,
+  "source": "20261127_gold_v1_second_manifest.json",
+  "formula": "by_pool.heldout"
+ },
+ "config_context_before": {
+  "value": 700,
+  "source": "../configs/gold_v1.json",
+  "formula": "context_before"
+ },
+ "config_context_after": {
+  "value": 400,
+  "source": "../configs/gold_v1.json",
+  "formula": "context_after"
+ },
+ "config_max_per_document": {
+  "value": 2,
+  "source": "../configs/gold_v1.json",
+  "formula": "max_per_document"
+ },
+ "config_small_region_threshold": {
+  "value": 400,
+  "source": "../configs/gold_v1.json",
+  "formula": "split.small_region_threshold"
+ },
+ "config_heldout_regions": {
+  "value": 15,
+  "source": "../configs/gold_v1.json",
+  "formula": "len(split.heldout_regions)"
+ },
+ "encoder_params_m": {
+  "value": 29.2,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "parameters_total / 1e6"
+ },
+ "encoder_hidden_size": {
+  "value": 312,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "hidden_size"
+ },
+ "encoder_layers": {
+  "value": 3,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "layers"
+ },
+ "encoder_attention_heads": {
+  "value": 12,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "attention_heads"
+ },
+ "encoder_max_position_embeddings": {
+  "value": 2048,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "max_position_embeddings"
+ },
+ "encoder_left": {
+  "value": 600,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "input.left"
+ },
+ "encoder_right": {
+  "value": 300,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "input.right"
+ },
+ "encoder_max_length": {
+  "value": 512,
+  "source": "20261127_encoder_model_v1.json",
+  "formula": "input.max_length"
+ },
+ "lexicon_triggers": {
+  "value": 32,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows"
+ },
+ "lexicon_statuses": {
+  "value": 9,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "distinct status"
+ },
+ "lexicon_extraction_error": {
+  "value": 6,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status EXTRACTION_ERROR"
+ },
+ "lexicon_negated": {
+  "value": 4,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status NEGATED"
+ },
+ "lexicon_statutory_norm": {
+  "value": 6,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status STATUTORY_NORM"
+ },
+ "lexicon_other_person": {
+  "value": 2,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status OTHER_PERSON"
+ },
+ "lexicon_party_position": {
+  "value": 7,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status PARTY_POSITION"
+ },
+ "lexicon_prior_conviction": {
+  "value": 4,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status PRIOR_CONVICTION"
+ },
+ "lexicon_modified_or_reversed": {
+  "value": 1,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status MODIFIED_OR_REVERSED"
+ },
+ "lexicon_upheld": {
+  "value": 1,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status UPHELD"
+ },
+ "lexicon_reviewed": {
+  "value": 1,
+  "source": "20261127_trigger_lexicon_v1.csv",
+  "formula": "rows with status _REVIEWED"
+ },
+ "refs_sources_total": {
+  "value": 143,
+  "source": "../references/summary.json",
+  "formula": "sources_total"
+ },
+ "refs_recent_scientific_2022_2027": {
+  "value": 99,
+  "source": "../references/summary.json",
+  "formula": "recent_scientific_2022_2027"
+ },
+ "refs_vak_confirmed": {
+  "value": 51,
+  "source": "../references/summary.json",
+  "formula": "vak_confirmed"
+ },
+ "refs_scopus_wos_confirmed": {
+  "value": 37,
+  "source": "../references/summary.json",
+  "formula": "scopus_wos_confirmed"
+ },
+ "refs_legal_and_policy": {
+  "value": 14,
+  "source": "../references/summary.json",
+  "formula": "legal_and_policy"
+ },
+ "refs_classics_tools_own": {
+  "value": 30,
+  "source": "../references/summary.json",
+  "formula": "classics_tools_own"
+ },
+ "refs_vak_pct": {
+  "value": 51.5,
+  "source": "../references/summary.json",
+  "formula": "100 * vak_share"
+ },
+ "refs_scopus_pct": {
+  "value": 37.4,
+  "source": "../references/summary.json",
+  "formula": "100 * scopus_wos_share"
+ },
+ "ppd_baseline_mean": {
+  "value": 2.93,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "baseline.all.mean"
+ },
+ "ppd_baseline_docs": {
+  "value": 19159,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "baseline.all.documents"
+ },
+ "ppd_baseline_assertions": {
+  "value": 56198,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "baseline.all.assertions"
+ },
+ "ppd_baseline_multi_pct": {
+  "value": 58.4,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * baseline.all.share_with_more_than_one"
+ },
+ "ppd_baseline_docs_without_main": {
+  "value": 0,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "baseline.documents_with_penalty_and_no_main_penalty"
+ },
+ "ppd_operative_rule_mean": {
+  "value": 2.18,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "operative_rule.all.mean"
+ },
+ "ppd_operative_rule_docs": {
+  "value": 6769,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "operative_rule.all.documents"
+ },
+ "ppd_operative_rule_assertions": {
+  "value": 14755,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "operative_rule.all.assertions"
+ },
+ "ppd_operative_rule_multi_pct": {
+  "value": 45.5,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * operative_rule.all.share_with_more_than_one"
+ },
+ "ppd_operative_rule_docs_without_main": {
+  "value": 12390,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "operative_rule.documents_with_penalty_and_no_main_penalty"
+ },
+ "ppd_context_rules_mean": {
+  "value": 1.73,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules.all.mean"
+ },
+ "ppd_context_rules_docs": {
+  "value": 4372,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules.all.documents"
+ },
+ "ppd_context_rules_assertions": {
+  "value": 7561,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules.all.assertions"
+ },
+ "ppd_context_rules_multi_pct": {
+  "value": 32.5,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * context_rules.all.share_with_more_than_one"
+ },
+ "ppd_context_rules_docs_without_main": {
+  "value": 14787,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules.documents_with_penalty_and_no_main_penalty"
+ },
+ "ppd_context_rules_final_mean": {
+  "value": 1.31,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_final.all.mean"
+ },
+ "ppd_context_rules_final_docs": {
+  "value": 4372,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_final.all.documents"
+ },
+ "ppd_context_rules_final_assertions": {
+  "value": 5725,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_final.all.assertions"
+ },
+ "ppd_context_rules_final_multi_pct": {
+  "value": 18.8,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * context_rules_final.all.share_with_more_than_one"
+ },
+ "ppd_context_rules_final_docs_without_main": {
+  "value": 14787,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_final.documents_with_penalty_and_no_main_penalty"
+ },
+ "status_baseline_imposed": {
+  "value": 67813,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of IMPOSED"
+ },
+ "status_baseline_imposed_pct": {
+  "value": 100.0,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * IMPOSED / all"
+ },
+ "status_context_rules_executed_sentence": {
+  "value": 4459,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of EXECUTED_SENTENCE"
+ },
+ "status_context_rules_executed_sentence_pct": {
+  "value": 6.6,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * EXECUTED_SENTENCE / all"
+ },
+ "status_context_rules_extraction_error": {
+  "value": 98,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of EXTRACTION_ERROR"
+ },
+ "status_context_rules_extraction_error_pct": {
+  "value": 0.1,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * EXTRACTION_ERROR / all"
+ },
+ "status_context_rules_imposed": {
+  "value": 10355,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of IMPOSED"
+ },
+ "status_context_rules_imposed_pct": {
+  "value": 15.3,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * IMPOSED / all"
+ },
+ "status_context_rules_modified_or_reversed": {
+  "value": 2898,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of MODIFIED_OR_REVERSED"
+ },
+ "status_context_rules_modified_or_reversed_pct": {
+  "value": 4.3,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * MODIFIED_OR_REVERSED / all"
+ },
+ "status_context_rules_negated": {
+  "value": 23777,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of NEGATED"
+ },
+ "status_context_rules_negated_pct": {
+  "value": 35.1,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * NEGATED / all"
+ },
+ "status_context_rules_other_person": {
+  "value": 16,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of OTHER_PERSON"
+ },
+ "status_context_rules_other_person_pct": {
+  "value": 0.0,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * OTHER_PERSON / all"
+ },
+ "status_context_rules_party_position": {
+  "value": 5182,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of PARTY_POSITION"
+ },
+ "status_context_rules_party_position_pct": {
+  "value": 7.6,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * PARTY_POSITION / all"
+ },
+ "status_context_rules_prior_conviction": {
+  "value": 3453,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of PRIOR_CONVICTION"
+ },
+ "status_context_rules_prior_conviction_pct": {
+  "value": 5.1,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * PRIOR_CONVICTION / all"
+ },
+ "status_context_rules_statutory_norm": {
+  "value": 5553,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of STATUTORY_NORM"
+ },
+ "status_context_rules_statutory_norm_pct": {
+  "value": 8.2,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * STATUTORY_NORM / all"
+ },
+ "status_context_rules_upheld": {
+  "value": 12022,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of UPHELD"
+ },
+ "status_context_rules_upheld_pct": {
+  "value": 17.7,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * UPHELD / all"
+ },
+ "status_operative_rule_imposed": {
+  "value": 17576,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of IMPOSED"
+ },
+ "status_operative_rule_imposed_pct": {
+  "value": 25.9,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * IMPOSED / all"
+ },
+ "status_operative_rule_not_main": {
+  "value": 50237,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum over groups of NOT_MAIN"
+ },
+ "status_operative_rule_not_main_pct": {
+  "value": 74.1,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * NOT_MAIN / all"
+ },
+ "status_assertions": {
+  "value": 67813,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "assertions"
+ },
+ "rules_default_fired": {
+  "value": 31514,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "sum of default:* rules"
+ },
+ "rules_trigger_fired": {
+  "value": 36299,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "assertions - defaults"
+ },
+ "rules_trigger_pct": {
+  "value": 53.5,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "100 * rules_trigger_fired / assertions"
+ },
+ "rules_distinct_fired": {
+  "value": 42,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "len(context_rules_fired)"
+ },
+ "rule_without": {
+  "value": 21736,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_fired.without"
+ },
+ "rule_asks": {
+  "value": 3682,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_fired.asks"
+ },
+ "rule_criminal_record": {
+  "value": 1949,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_fired.criminal_record"
+ },
+ "rule_provides": {
+  "value": 1794,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_fired.provides"
+ },
+ "rule_previous_verdict": {
+  "value": 1135,
+  "source": "20261127_status_distribution_v1.json",
+  "formula": "context_rules_fired.previous_verdict"
+ },
+ "s1_before_all_assertions_n": {
+  "value": 5252,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_all_assertions.assertions"
+ },
+ "s1_before_all_assertions_docs": {
+  "value": 1464,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_all_assertions.documents"
+ },
+ "s1_before_all_assertions_tv": {
+  "value": 0.619,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_all_assertions.total_variation_to_official"
+ },
+ "s1_before_all_assertions_imprisonment_pct": {
+  "value": 19.7,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_all_assertions.shares.imprisonment"
+ },
+ "s1_before_all_assertions_conditional_imprisonment_pct": {
+  "value": 1.5,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_all_assertions.shares.conditional_imprisonment"
+ },
+ "s1_before_all_assertions_correctional_labor_pct": {
+  "value": 13.2,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_all_assertions.shares.correctional_labor"
+ },
+ "s1_before_all_assertions_compulsory_labor_pct": {
+  "value": 4.2,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_all_assertions.shares.compulsory_labor"
+ },
+ "s1_before_all_assertions_fine_pct": {
+  "value": 2.8,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_all_assertions.shares.fine"
+ },
+ "s1_before_all_assertions_restriction_of_freedom_pct": {
+  "value": 58.6,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_all_assertions.shares.restriction_of_freedom"
+ },
+ "s1_after_imposed_final_n": {
+  "value": 464,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_imposed_final.assertions"
+ },
+ "s1_after_imposed_final_docs": {
+  "value": 323,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_imposed_final.documents"
+ },
+ "s1_after_imposed_final_tv": {
+  "value": 0.453,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_imposed_final.total_variation_to_official"
+ },
+ "s1_after_imposed_final_imprisonment_pct": {
+  "value": 64.7,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final.shares.imprisonment"
+ },
+ "s1_after_imposed_final_conditional_imprisonment_pct": {
+  "value": 7.1,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final.shares.conditional_imprisonment"
+ },
+ "s1_after_imposed_final_correctional_labor_pct": {
+  "value": 14.7,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final.shares.correctional_labor"
+ },
+ "s1_after_imposed_final_compulsory_labor_pct": {
+  "value": 4.3,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final.shares.compulsory_labor"
+ },
+ "s1_after_imposed_final_fine_pct": {
+  "value": 2.8,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final.shares.fine"
+ },
+ "s1_after_imposed_final_restriction_of_freedom_pct": {
+  "value": 6.5,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final.shares.restriction_of_freedom"
+ },
+ "s1_after_imposed_final_or_upheld_n": {
+  "value": 928,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_imposed_final_or_upheld.assertions"
+ },
+ "s1_after_imposed_final_or_upheld_docs": {
+  "value": 587,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_imposed_final_or_upheld.documents"
+ },
+ "s1_after_imposed_final_or_upheld_tv": {
+  "value": 0.413,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_imposed_final_or_upheld.total_variation_to_official"
+ },
+ "s1_after_imposed_final_or_upheld_imprisonment_pct": {
+  "value": 52.8,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final_or_upheld.shares.imprisonment"
+ },
+ "s1_after_imposed_final_or_upheld_conditional_imprisonment_pct": {
+  "value": 5.0,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final_or_upheld.shares.conditional_imprisonment"
+ },
+ "s1_after_imposed_final_or_upheld_correctional_labor_pct": {
+  "value": 16.6,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final_or_upheld.shares.correctional_labor"
+ },
+ "s1_after_imposed_final_or_upheld_compulsory_labor_pct": {
+  "value": 7.2,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final_or_upheld.shares.compulsory_labor"
+ },
+ "s1_after_imposed_final_or_upheld_fine_pct": {
+  "value": 6.0,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final_or_upheld.shares.fine"
+ },
+ "s1_after_imposed_final_or_upheld_restriction_of_freedom_pct": {
+  "value": 12.4,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_imposed_final_or_upheld.shares.restriction_of_freedom"
+ },
+ "s1_official_imprisonment_pct": {
+  "value": 30.5,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official shares.imprisonment"
+ },
+ "s1_official_conditional_imprisonment_pct": {
+  "value": 22.6,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official shares.conditional_imprisonment"
+ },
+ "s1_official_correctional_labor_pct": {
+  "value": 9.8,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official shares.correctional_labor"
+ },
+ "s1_official_compulsory_labor_pct": {
+  "value": 21.3,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official shares.compulsory_labor"
+ },
+ "s1_official_fine_pct": {
+  "value": 15.6,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official shares.fine"
+ },
+ "s1_official_restriction_of_freedom_pct": {
+  "value": 0.2,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official shares.restriction_of_freedom"
+ },
+ "s2_docs": {
+  "value": 17860,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "appellate_decisions_on_verdicts"
+ },
+ "s2_modified_pct": {
+  "value": 30.2,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * shares.MODIFIED"
+ },
+ "s2_reversed_pct": {
+  "value": 4.1,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * shares.REVERSED"
+ },
+ "s2_upheld_pct": {
+  "value": 65.7,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * shares.UPHELD"
+ },
+ "s2_official_2022_reversed_share_pct": {
+  "value": 7.5,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2022.reversed_share"
+ },
+ "s2_official_2022_modified_share_pct": {
+  "value": 13.6,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2022.modified_share"
+ },
+ "s2_official_2022_remainder_share_author_derivation_pct": {
+  "value": 78.9,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2022.remainder_share_author_derivation"
+ },
+ "s2_official_2023_reversed_share_pct": {
+  "value": 7.4,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2023.reversed_share"
+ },
+ "s2_official_2023_modified_share_pct": {
+  "value": 14.6,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2023.modified_share"
+ },
+ "s2_official_2023_remainder_share_author_derivation_pct": {
+  "value": 78.1,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2023.remainder_share_author_derivation"
+ },
+ "s2_official_2024_reversed_share_pct": {
+  "value": 6.7,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2024.reversed_share"
+ },
+ "s2_official_2024_modified_share_pct": {
+  "value": 14.3,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2024.modified_share"
+ },
+ "s2_official_2024_remainder_share_author_derivation_pct": {
+  "value": 79.0,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2024.remainder_share_author_derivation"
+ },
+ "s2_official_2025_reversed_share_pct": {
+  "value": 6.2,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2025.reversed_share"
+ },
+ "s2_official_2025_modified_share_pct": {
+  "value": 13.8,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2025.modified_share"
+ },
+ "s2_official_2025_remainder_share_author_derivation_pct": {
+  "value": 79.9,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_6.2025.remainder_share_author_derivation"
+ },
+ "s3_before_all_documents_acq": {
+  "value": 2532,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_all_documents.acquittal"
+ },
+ "s3_before_all_documents_conv": {
+  "value": 7597,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_all_documents.conviction"
+ },
+ "s3_before_all_documents_pct": {
+  "value": 25.0,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_all_documents.share"
+ },
+ "s3_before_first_instance_documents_acq": {
+  "value": 55,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_first_instance_documents.acquittal"
+ },
+ "s3_before_first_instance_documents_conv": {
+  "value": 4441,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_first_instance_documents.conviction"
+ },
+ "s3_before_first_instance_documents_pct": {
+  "value": 1.22,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * before_first_instance_documents.share"
+ },
+ "s3_after_first_instance_imposed_acq": {
+  "value": 22,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_first_instance_imposed.acquittal"
+ },
+ "s3_after_first_instance_imposed_conv": {
+  "value": 2517,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after_first_instance_imposed.conviction"
+ },
+ "s3_after_first_instance_imposed_pct": {
+  "value": 0.87,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * after_first_instance_imposed.share"
+ },
+ "s3_official_2022_pct": {
+  "value": 0.188,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_10_1.2022.share"
+ },
+ "s3_official_2023_pct": {
+  "value": 0.186,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_10_1.2023.share"
+ },
+ "s3_official_2024_pct": {
+  "value": 0.193,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_10_1.2024.share"
+ },
+ "s3_official_2025_pct": {
+  "value": 0.234,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * official_form_10_1.2025.share"
+ },
+ "s4_docs": {
+  "value": 3360,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "appellate_decisions_that_modify_with_penalty_assertions"
+ },
+ "s4_before_1": {
+  "value": 1070,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "penalties_per_decision_before.1"
+ },
+ "s4_before_2": {
+  "value": 675,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "penalties_per_decision_before.2"
+ },
+ "s4_before_3plus": {
+  "value": 1615,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "penalties_per_decision_before.3+"
+ },
+ "s4_after_0": {
+  "value": 2370,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "final_penalties_per_decision_after.0"
+ },
+ "s4_after_1": {
+  "value": 761,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "final_penalties_per_decision_after.1"
+ },
+ "s4_after_2": {
+  "value": 155,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "final_penalties_per_decision_after.2"
+ },
+ "s4_after_3plus": {
+  "value": 74,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "final_penalties_per_decision_after.3+"
+ },
+ "s4_after_2_or_more": {
+  "value": 229,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "final_penalties_per_decision_after: 2 + 3+"
+ },
+ "s3_before_first_ratio_2025": {
+  "value": 5.2,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_first_instance share / official 2025 share"
+ },
+ "s3_after_ratio_2025": {
+  "value": 3.7,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "after share / official 2025 share"
+ },
+ "s3_before_all_ratio_2025": {
+  "value": 107,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "before_all share / official 2025 share"
+ },
+ "s4_one_before_pct": {
+  "value": 31.8,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * share_with_exactly_one_before"
+ },
+ "s4_one_after_pct": {
+  "value": 22.6,
+  "source": "20261127_scenarios_v1.json",
+  "formula": "100 * share_with_exactly_one_after"
+ },
+ "scal_baseline_10_proc_s": {
+  "value": 8.1,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_10].processing_seconds"
+ },
+ "scal_baseline_10_wall_s": {
+  "value": 12.7,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_10].wall_seconds"
+ },
+ "scal_baseline_10_mem_mib": {
+  "value": 32,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_10].peak_memory_bytes / 2**20"
+ },
+ "scal_baseline_10_assertions": {
+  "value": 6495,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_10].assertions"
+ },
+ "scal_baseline_10_per_s": {
+  "value": 801,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_baseline_25_proc_s": {
+  "value": 20.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_25].processing_seconds"
+ },
+ "scal_baseline_25_wall_s": {
+  "value": 24.9,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_25].wall_seconds"
+ },
+ "scal_baseline_25_mem_mib": {
+  "value": 31,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_25].peak_memory_bytes / 2**20"
+ },
+ "scal_baseline_25_assertions": {
+  "value": 16579,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_25].assertions"
+ },
+ "scal_baseline_25_per_s": {
+  "value": 831,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_baseline_50_proc_s": {
+  "value": 39.8,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_50].processing_seconds"
+ },
+ "scal_baseline_50_wall_s": {
+  "value": 45.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_50].wall_seconds"
+ },
+ "scal_baseline_50_mem_mib": {
+  "value": 32,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_50].peak_memory_bytes / 2**20"
+ },
+ "scal_baseline_50_assertions": {
+  "value": 33820,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_50].assertions"
+ },
+ "scal_baseline_50_per_s": {
+  "value": 850,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_baseline_100_proc_s": {
+  "value": 85.6,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_100].processing_seconds"
+ },
+ "scal_baseline_100_wall_s": {
+  "value": 92.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_100].wall_seconds"
+ },
+ "scal_baseline_100_mem_mib": {
+  "value": 31,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_100].peak_memory_bytes / 2**20"
+ },
+ "scal_baseline_100_assertions": {
+  "value": 67813,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[baseline_100].assertions"
+ },
+ "scal_baseline_100_per_s": {
+  "value": 792,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_operative_rule_10_proc_s": {
+  "value": 10.1,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_10].processing_seconds"
+ },
+ "scal_operative_rule_10_wall_s": {
+  "value": 14.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_10].wall_seconds"
+ },
+ "scal_operative_rule_10_mem_mib": {
+  "value": 32,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_10].peak_memory_bytes / 2**20"
+ },
+ "scal_operative_rule_10_assertions": {
+  "value": 6495,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_10].assertions"
+ },
+ "scal_operative_rule_10_per_s": {
+  "value": 643,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_operative_rule_25_proc_s": {
+  "value": 25.2,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_25].processing_seconds"
+ },
+ "scal_operative_rule_25_wall_s": {
+  "value": 29.4,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_25].wall_seconds"
+ },
+ "scal_operative_rule_25_mem_mib": {
+  "value": 31,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_25].peak_memory_bytes / 2**20"
+ },
+ "scal_operative_rule_25_assertions": {
+  "value": 16579,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_25].assertions"
+ },
+ "scal_operative_rule_25_per_s": {
+  "value": 657,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_operative_rule_50_proc_s": {
+  "value": 50.6,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_50].processing_seconds"
+ },
+ "scal_operative_rule_50_wall_s": {
+  "value": 55.1,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_50].wall_seconds"
+ },
+ "scal_operative_rule_50_mem_mib": {
+  "value": 32,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_50].peak_memory_bytes / 2**20"
+ },
+ "scal_operative_rule_50_assertions": {
+  "value": 33820,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_50].assertions"
+ },
+ "scal_operative_rule_50_per_s": {
+  "value": 668,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_operative_rule_100_proc_s": {
+  "value": 101.7,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_100].processing_seconds"
+ },
+ "scal_operative_rule_100_wall_s": {
+  "value": 106.4,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_100].wall_seconds"
+ },
+ "scal_operative_rule_100_mem_mib": {
+  "value": 31,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_100].peak_memory_bytes / 2**20"
+ },
+ "scal_operative_rule_100_assertions": {
+  "value": 67813,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[operative_rule_100].assertions"
+ },
+ "scal_operative_rule_100_per_s": {
+  "value": 667,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_context_rules_10_proc_s": {
+  "value": 11.9,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_10].processing_seconds"
+ },
+ "scal_context_rules_10_wall_s": {
+  "value": 15.9,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_10].wall_seconds"
+ },
+ "scal_context_rules_10_mem_mib": {
+  "value": 37,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_10].peak_memory_bytes / 2**20"
+ },
+ "scal_context_rules_10_assertions": {
+  "value": 6495,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_10].assertions"
+ },
+ "scal_context_rules_10_per_s": {
+  "value": 545,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_context_rules_25_proc_s": {
+  "value": 29.8,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_25].processing_seconds"
+ },
+ "scal_context_rules_25_wall_s": {
+  "value": 34.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_25].wall_seconds"
+ },
+ "scal_context_rules_25_mem_mib": {
+  "value": 37,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_25].peak_memory_bytes / 2**20"
+ },
+ "scal_context_rules_25_assertions": {
+  "value": 16579,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_25].assertions"
+ },
+ "scal_context_rules_25_per_s": {
+  "value": 556,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_context_rules_50_proc_s": {
+  "value": 59.8,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_50].processing_seconds"
+ },
+ "scal_context_rules_50_wall_s": {
+  "value": 64.4,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_50].wall_seconds"
+ },
+ "scal_context_rules_50_mem_mib": {
+  "value": 37,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_50].peak_memory_bytes / 2**20"
+ },
+ "scal_context_rules_50_assertions": {
+  "value": 33820,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_50].assertions"
+ },
+ "scal_context_rules_50_per_s": {
+  "value": 566,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_context_rules_100_proc_s": {
+  "value": 121.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_100].processing_seconds"
+ },
+ "scal_context_rules_100_wall_s": {
+  "value": 126.2,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_100].wall_seconds"
+ },
+ "scal_context_rules_100_mem_mib": {
+  "value": 36,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_100].peak_memory_bytes / 2**20"
+ },
+ "scal_context_rules_100_assertions": {
+  "value": 67813,
+  "source": "20261127_scalability_v1.json",
+  "formula": "runs[context_rules_100].assertions"
+ },
+ "scal_context_rules_100_per_s": {
+  "value": 560,
+  "source": "20261127_scalability_v1.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_encoder_10_proc_s": {
+  "value": 99.3,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_10].processing_seconds"
+ },
+ "scal_encoder_10_wall_s": {
+  "value": 111.9,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_10].wall_seconds"
+ },
+ "scal_encoder_10_mem_mib": {
+  "value": 901,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_10].peak_memory_bytes / 2**20"
+ },
+ "scal_encoder_10_assertions": {
+  "value": 6495,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_10].assertions"
+ },
+ "scal_encoder_10_per_s": {
+  "value": 65,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_encoder_25_proc_s": {
+  "value": 193.5,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_25].processing_seconds"
+ },
+ "scal_encoder_25_wall_s": {
+  "value": 205.2,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_25].wall_seconds"
+ },
+ "scal_encoder_25_mem_mib": {
+  "value": 935,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_25].peak_memory_bytes / 2**20"
+ },
+ "scal_encoder_25_assertions": {
+  "value": 16579,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_25].assertions"
+ },
+ "scal_encoder_25_per_s": {
+  "value": 86,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_encoder_50_proc_s": {
+  "value": 429.6,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_50].processing_seconds"
+ },
+ "scal_encoder_50_wall_s": {
+  "value": 443.2,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_50].wall_seconds"
+ },
+ "scal_encoder_50_mem_mib": {
+  "value": 978,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_50].peak_memory_bytes / 2**20"
+ },
+ "scal_encoder_50_assertions": {
+  "value": 33820,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_50].assertions"
+ },
+ "scal_encoder_50_per_s": {
+  "value": 79,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_encoder_100_proc_s": {
+  "value": 767.3,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_100].processing_seconds"
+ },
+ "scal_encoder_100_wall_s": {
+  "value": 780.1,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_100].wall_seconds"
+ },
+ "scal_encoder_100_mem_mib": {
+  "value": 996,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_100].peak_memory_bytes / 2**20"
+ },
+ "scal_encoder_100_assertions": {
+  "value": 67813,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "runs[encoder_100].assertions"
+ },
+ "scal_encoder_100_per_s": {
+  "value": 88,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "assertions / processing_seconds"
+ },
+ "scal_baseline_10_spread_pct": {
+  "value": 4.2,
+  "source": "20261127_scalability_v1.json",
+  "formula": "100 * (max - min) / min over repeats at 10%"
+ },
+ "scal_operative_rule_10_spread_pct": {
+  "value": 0.4,
+  "source": "20261127_scalability_v1.json",
+  "formula": "100 * (max - min) / min over repeats at 10%"
+ },
+ "scal_context_rules_10_spread_pct": {
+  "value": 3.7,
+  "source": "20261127_scalability_v1.json",
+  "formula": "100 * (max - min) / min over repeats at 10%"
+ },
+ "scal_encoder_10_spread_pct": {
+  "value": 10.5,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "100 * (max - min) / min over repeats at 10%"
+ },
+ "scal_operative_rule_ratio_100_10": {
+  "value": 10.1,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_operative_rule_100_proc_min": {
+  "value": 1.7,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_operative_rule_100_wall_min": {
+  "value": 1.8,
+  "source": "20261127_scalability_v1.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_encoder_ratio_100_10": {
+  "value": 7.7,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_encoder_100_proc_min": {
+  "value": 12.8,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_encoder_100_wall_min": {
+  "value": 13.0,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_context_rules_ratio_100_10": {
+  "value": 10.2,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_context_rules_100_proc_min": {
+  "value": 2.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_context_rules_100_wall_min": {
+  "value": 2.1,
+  "source": "20261127_scalability_v1.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_baseline_ratio_100_10": {
+  "value": 10.6,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_baseline_100_proc_min": {
+  "value": 1.4,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_baseline_100_wall_min": {
+  "value": 1.5,
+  "source": "20261127_scalability_v1.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_rules_minus_baseline_100_s": {
+  "value": 35.4,
+  "source": "20261127_scalability_v1.json",
+  "formula": "context_rules - baseline at 100%"
+ },
+ "machine_logical_cpus": {
+  "value": 16,
+  "source": "20261127_scalability_v1.json",
+  "formula": "machine.logical_cpus"
+ },
+ "machine_memory_gib": {
+  "value": 15.2,
+  "source": "20261127_scalability_v1.json",
+  "formula": "machine.memory_bytes"
+ },
+ "machine_physical_cpus": {
+  "value": 8,
+  "source": "20261127_scalability_v1.json",
+  "formula": "machine.physical_cpus"
+ }
+}

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-27T16:47:06.022623+00:00",
+  "created_at": "2026-11-27T18:09:20.847644+00:00",
   "code_version": "0.0.1",
-  "code_revision": "4736063+dirty",
+  "code_revision": "3df2f8e",
   "note": "predicted statuses, not accuracy; no gold standard is used",
   "documents": 53760,
   "documents_with_penalty": 19159,

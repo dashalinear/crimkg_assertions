@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-11-27T16:48:02.376404+00:00",
-  "code_revision": "4736063+dirty",
+  "created_at": "2026-11-27T18:10:44.950371+00:00",
+  "code_revision": "3df2f8e",
   "method_after": "context_rules (no gold standard used)",
   "official_source": "references/official_statistics/cdep_2022_2025_v1.csv",
   "scenario_1_penalties_158_2": {

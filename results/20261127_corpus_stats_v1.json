@@ -1,6 +1,7 @@
 {
-  "created_at": "2026-11-27T15:57:24.757728+00:00",
+  "created_at": "2026-11-27T18:06:46.863043+00:00",
   "code_version": "0.0.1",
+  "code_revision": "3df2f8e",
   "baseline_source_sha256": "c1fd4dd3ce48d1cdee5caba87fc58be5b56286216bdca02aa95ed9ba828ec209",
   "documents": 53760,
   "text_length_chars": {
@@ -51,6 +52,7 @@
     },
     "identical": true
   },
+  "courts": 58,
   "documents_by_region": {
     "23 Краснодарский край": 10467,
     "24 Красноярский край": 8854,
@@ -79,6 +81,114 @@
     "77 город Москва": 12,
     "17 Республика Тыва": 1,
     "19 Республика Хакасия": 1
+  },
+  "documents_by_region_and_instance": {
+    "16 Республика Татарстан": {
+      "APPELLATE": 668,
+      "CASSATION": 13
+    },
+    "17 Республика Тыва": {
+      "APPELLATE": 1
+    },
+    "18 Удмуртская Республика": {
+      "APPELLATE": 64
+    },
+    "19 Республика Хакасия": {
+      "APPELLATE": 1
+    },
+    "22 Алтайский край": {
+      "APPELLATE": 1384,
+      "CASSATION": 6
+    },
+    "23 Краснодарский край": {
+      "APPELLATE": 10435,
+      "CASSATION": 29,
+      "FIRST": 3
+    },
+    "24 Красноярский край": {
+      "APPELLATE": 3886,
+      "CASSATION": 4968
+    },
+    "25 Приморский край": {
+      "APPELLATE": 322
+    },
+    "26 Ставропольский край": {
+      "APPELLATE": 2883,
+      "CASSATION": 709,
+      "FIRST": 1582
+    },
+    "27 Хабаровский край": {
+      "APPELLATE": 2197,
+      "CASSATION": 1019
+    },
+    "29 Архангельская область": {
+      "APPELLATE": 929,
+      "CASSATION": 1
+    },
+    "30 Астраханская область": {
+      "APPELLATE": 4391,
+      "CASSATION": 1499,
+      "FIRST": 1
+    },
+    "31 Белгородская область": {
+      "APPELLATE": 4744,
+      "CASSATION": 1553,
+      "FIRST": 4
+    },
+    "32 Брянская область": {
+      "APPELLATE": 478,
+      "CASSATION": 104
+    },
+    "36 Воронежская область": {
+      "APPELLATE": 7,
+      "CASSATION": 13
+    },
+    "46 Курская область": {
+      "APPELLATE": 176,
+      "CASSATION": 47,
+      "FIRST": 3
+    },
+    "72 Тюменская область": {
+      "FIRST": 42
+    },
+    "74 Челябинская область": {
+      "APPELLATE": 1,
+      "FIRST": 381
+    },
+    "76 Ярославская область": {
+      "APPELLATE": 63,
+      "FIRST": 567
+    },
+    "77 город Москва": {
+      "FIRST": 12
+    },
+    "78 город Санкт-Петербург": {
+      "APPELLATE": 6,
+      "FIRST": 4934
+    },
+    "79 Еврейская автономная область": {
+      "APPELLATE": 125,
+      "FIRST": 1336
+    },
+    "81 Пермский край": {
+      "FIRST": 31
+    },
+    "82 Камчатский край": {
+      "APPELLATE": 5,
+      "FIRST": 190
+    },
+    "83 Ненецкий автономный округ": {
+      "APPELLATE": 80,
+      "FIRST": 36
+    },
+    "85 Иркутская область": {
+      "APPELLATE": 13,
+      "FIRST": 795
+    },
+    "86 Ханты-Мансийский АО-Югра": {
+      "APPELLATE": 109,
+      "FIRST": 914
+    }
   },
   "heuristic_structure": {
     "note": "decision type, instance, part and review outcome are heuristics, not manual annotation",

@@ -14,7 +14,7 @@ covered by any comment (years, article numbers and citations excluded) so that t
 reviewed by hand, and counts the [[PENDING-...]] markers.
 
 The output table (claim - key - value - source file - formula) is written to
-results/<date>_claims_table_v1.csv; it is the table checked by OSA.Edu.
+build/claims_table_v1.csv (local, it quotes the drafts); it is the table checked by OSA.Edu.
 
 Usage:
     python scripts/check_numbers.py [--strict]
@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 THESIS = ROOT / "thesis"
 REGISTRY = ROOT / "results" / "20261127_thesis_numbers_v1.json"
-CLAIMS = ROOT / "results" / "20261127_claims_table_v1.csv"
+CLAIMS = ROOT / "build" / "claims_table_v1.csv"  # contains sentences of the drafts: local only
 
 COMMENT = re.compile(r"<!--\s*num:\s*(?P<keys>[^>]*?)\s*-->")
 #: Constants of the code or of the design, cited with the file that defines them.
