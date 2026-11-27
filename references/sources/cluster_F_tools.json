@@ -40,7 +40,7 @@
   "vak": "no",
   "language": "en",
   "topic": "software reference",
-  "summary": "Inference engine for GGUF-quantised language models on CPU, with a local OpenAI-compatible HTTP server.",
+  "summary": "Inference engine for GGUF-quantised language models on CPU, with a local standard chat-completions HTTP server.",
   "relevance": "Runtime of the local LLM on a CPU-only laptop."
  },
  {

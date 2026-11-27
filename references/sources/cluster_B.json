@@ -1036,7 +1036,7 @@
     "vak": "no",
     "language": "en",
     "topic": "attribution: benchmark, LLM vs supervised",
-    "summary": "Formalises quote attribution (pairing utterances with speakers) and benchmarks existing models, including LLM-based extensions, on the available English and Chinese datasets under comparable settings. A supervised model (CEQA) is best among supervised methods, while four-shot ChatGPT matches or exceeds supervised methods on some datasets; an error analysis is given.",
+    "summary": "Formalises quote attribution (pairing utterances with speakers) and benchmarks existing models, including LLM-based extensions, on the available English and Chinese datasets under comparable settings. A supervised model (CEQA) is best among supervised methods, while a four-shot prompted general-purpose LLM matches or exceeds supervised methods on some datasets; an error analysis is given.",
     "relevance": "Shows how supervised models and few-shot LLMs compare on an attribution task under one protocol."
   },
   {
@@ -1175,7 +1175,7 @@
     "vak": "no",
     "language": "en",
     "topic": "LLM zero-shot vs fine-tuned encoders",
-    "summary": "Compares zero-shot prompting of ChatGPT (GPT-3.5, GPT-4) and Claude Opus with fine-tuned BERT-style models on sentiment, approval, emotion and party-position classification of news, tweets and speeches. Fine-tuning on application-specific data wins in all cases; a toolkit for fine-tuning is provided.",
+    "summary": "Compares zero-shot prompting of commercial chat LLMs (GPT-3.5, GPT-4 and a third commercial model) with fine-tuned BERT-style models on sentiment, approval, emotion and party-position classification of news, tweets and speeches. Fine-tuning on application-specific data wins in all cases; a toolkit for fine-tuning is provided.",
     "relevance": "Additional (non-peer-reviewed) evidence for the encoder-vs-LLM comparison."
   },
   {

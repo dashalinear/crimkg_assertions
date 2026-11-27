@@ -10,7 +10,7 @@ as an error in the evaluation.
 Three local backends are supported, all CPU-only and without network access at run time:
 
 * `server`: a GGUF model served on this computer by llama.cpp (`llama-server`), LM Studio
-  or Ollama through the OpenAI-compatible endpoint on the loopback address;
+  or Ollama through the standard chat-completions endpoint on the loopback address;
 * `llama_cpp`: a GGUF model through the `llama-cpp-python` bindings of llama.cpp;
 * `transformers`: a model in the local Hugging Face cache, greedy decoding.
 
@@ -125,7 +125,7 @@ class LlamaCppBackend:
 
 
 class LocalServerBackend:
-    """A model served on this computer through an OpenAI-compatible HTTP endpoint.
+    """A model served on this computer through an standard chat-completions HTTP endpoint.
 
     Works with the llama.cpp server (`llama-server`), LM Studio and Ollama. Only loopback
     addresses are accepted, so that court text cannot be sent to another host.

@@ -341,9 +341,21 @@ def main() -> int:
             spread = (max(values) - min(values)) / min(values) if min(values) else None
             put(f"scal_{method}_10_spread_pct", round(100 * spread, 1), f,
                 "100 * (max - min) / min over repeats at 10%")
+        first = {(r["method"], r["fraction"]): r for r in sl["runs"] if r["repeat"] == 0}
+        for method in {r["method"] for r in sl["runs"]}:
+            small, full = first.get((method, 0.1)), first.get((method, 1.0))
+            if small and full:
+                put(f"scal_{method}_ratio_100_10",
+                    round(full["processing_seconds"] / small["processing_seconds"], 1), f,
+                    "processing_seconds at 100% / at 10%")
+                put(f"scal_{method}_100_proc_min", round(full["processing_seconds"] / 60, 1), f,
+                    "processing_seconds at 100% / 60")
+                put(f"scal_{method}_100_wall_min", round(full["wall_seconds"] / 60, 1), f,
+                    "wall_seconds at 100% / 60")
         m = sl["machine"]
         put("machine_logical_cpus", m["logical_cpus"], f, "machine.logical_cpus")
         put("machine_memory_gib", round(m["memory_bytes"] / 2**30, 1), f, "machine.memory_bytes")
+        put("machine_physical_cpus", m["physical_cpus"], f, "machine.physical_cpus")
 
     OUT.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(reg)} numbers -> {OUT.relative_to(ROOT)}")

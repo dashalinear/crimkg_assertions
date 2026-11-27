@@ -28,9 +28,9 @@ graph built from a corpus of court decisions by determining their contextual sta
 | RQ3: change of internal graph metrics | 5.2 |
 | RQ4, H5: scenario answers are closer to the gold standard after contextual resolution | 5.4 |
 
-Thresholds that make H3, H4 and H5 testable (what counts as a "small" drop, an acceptable
-processing time, "closer") are fixed in 4.1 before the test split is used
-[TODO: thresholds, decided by the author].
+Thresholds that make H1–H5 testable (what counts as a "small" drop, an acceptable
+processing time, "closer") are fixed in Table 4.1 of the thesis before the test split is
+used; they are proposals of Run A and await the author's approval.
 
 ## Front matter
 
