@@ -1,0 +1,256 @@
+{
+  "created_at": "2026-11-27T17:32:21.011531+00:00",
+  "code_revision": "4736063+dirty",
+  "machine": {
+    "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "physical_cpus": 8,
+    "memory_bytes": 16312553472,
+    "python": "3.13.7",
+    "os": "Windows-10-10.0.19045-SP0"
+  },
+  "note": "encoder: inference with the pretrained encoder and an untrained head; time does not depend on the weights",
+  "command": "python -m crimkg_assertions.experiments.scalability --corpus <corpus.jsonl> --out results/20261127_scalability_v1.json",
+  "runs": [
+    {
+      "method": "baseline",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 12.746724799999356,
+      "processing_seconds": 8.109945000065636,
+      "peak_memory_bytes": 33288192,
+      "repeat": 0
+    },
+    {
+      "method": "baseline",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 12.32829750000019,
+      "processing_seconds": 7.784431199928804,
+      "peak_memory_bytes": 32862208,
+      "repeat": 1
+    },
+    {
+      "method": "baseline",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 12.352148599999055,
+      "processing_seconds": 7.902414200158091,
+      "peak_memory_bytes": 32890880,
+      "repeat": 2
+    },
+    {
+      "method": "baseline",
+      "fraction": 0.25,
+      "documents": 13364,
+      "assertions": 16579,
+      "wall_seconds": 24.91513919999852,
+      "processing_seconds": 19.95513049986039,
+      "peak_memory_bytes": 32960512,
+      "repeat": 0
+    },
+    {
+      "method": "baseline",
+      "fraction": 0.5,
+      "documents": 26941,
+      "assertions": 33820,
+      "wall_seconds": 45.00740940000105,
+      "processing_seconds": 39.805243599686946,
+      "peak_memory_bytes": 33091584,
+      "repeat": 0
+    },
+    {
+      "method": "baseline",
+      "fraction": 1.0,
+      "documents": 53760,
+      "assertions": 67813,
+      "wall_seconds": 91.9601932000005,
+      "processing_seconds": 85.61198370038619,
+      "peak_memory_bytes": 32452608,
+      "repeat": 0
+    },
+    {
+      "method": "operative_rule",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 14.008250200000475,
+      "processing_seconds": 10.100026699939917,
+      "peak_memory_bytes": 33390592,
+      "repeat": 0
+    },
+    {
+      "method": "operative_rule",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 14.038672400001815,
+      "processing_seconds": 10.090952999744331,
+      "peak_memory_bytes": 32329728,
+      "repeat": 1
+    },
+    {
+      "method": "operative_rule",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 14.016934100000071,
+      "processing_seconds": 10.06211229998371,
+      "peak_memory_bytes": 32882688,
+      "repeat": 2
+    },
+    {
+      "method": "operative_rule",
+      "fraction": 0.25,
+      "documents": 13364,
+      "assertions": 16579,
+      "wall_seconds": 29.403423399999156,
+      "processing_seconds": 25.243978799793695,
+      "peak_memory_bytes": 32964608,
+      "repeat": 0
+    },
+    {
+      "method": "operative_rule",
+      "fraction": 0.5,
+      "documents": 26941,
+      "assertions": 33820,
+      "wall_seconds": 55.10323900000003,
+      "processing_seconds": 50.64756709989524,
+      "peak_memory_bytes": 33107968,
+      "repeat": 0
+    },
+    {
+      "method": "operative_rule",
+      "fraction": 1.0,
+      "documents": 53760,
+      "assertions": 67813,
+      "wall_seconds": 106.44588379999914,
+      "processing_seconds": 101.65088779983853,
+      "peak_memory_bytes": 32813056,
+      "repeat": 0
+    },
+    {
+      "method": "context_rules",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 15.902685500001098,
+      "processing_seconds": 11.921865099986462,
+      "peak_memory_bytes": 38285312,
+      "repeat": 0
+    },
+    {
+      "method": "context_rules",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 16.29494899999918,
+      "processing_seconds": 12.228377099854697,
+      "peak_memory_bytes": 37838848,
+      "repeat": 1
+    },
+    {
+      "method": "context_rules",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 15.649190399999497,
+      "processing_seconds": 11.786660299883806,
+      "peak_memory_bytes": 37945344,
+      "repeat": 2
+    },
+    {
+      "method": "context_rules",
+      "fraction": 0.25,
+      "documents": 13364,
+      "assertions": 16579,
+      "wall_seconds": 33.99300389999917,
+      "processing_seconds": 29.79651950007974,
+      "peak_memory_bytes": 38281216,
+      "repeat": 0
+    },
+    {
+      "method": "context_rules",
+      "fraction": 0.5,
+      "documents": 26941,
+      "assertions": 33820,
+      "wall_seconds": 64.43715769999835,
+      "processing_seconds": 59.80291769998803,
+      "peak_memory_bytes": 38535168,
+      "repeat": 0
+    },
+    {
+      "method": "context_rules",
+      "fraction": 1.0,
+      "documents": 53760,
+      "assertions": 67813,
+      "wall_seconds": 126.15464879999854,
+      "processing_seconds": 121.04324759963856,
+      "peak_memory_bytes": 37990400,
+      "repeat": 0
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 94.5542916000013,
+      "processing_seconds": 70.20295449993137,
+      "peak_memory_bytes": 931557376,
+      "repeat": 0
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 80.34243269999934,
+      "processing_seconds": 69.62159029997201,
+      "peak_memory_bytes": 949780480,
+      "repeat": 1
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 80.34248149999985,
+      "processing_seconds": 69.7414804999571,
+      "peak_memory_bytes": 942071808,
+      "repeat": 2
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.25,
+      "documents": 13364,
+      "assertions": 16579,
+      "wall_seconds": 191.76812129999962,
+      "processing_seconds": 180.04559540000628,
+      "peak_memory_bytes": 979861504,
+      "repeat": 0
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.5,
+      "documents": 26941,
+      "assertions": 33820,
+      "wall_seconds": 544.6267763000033,
+      "processing_seconds": 530.6622063997311,
+      "peak_memory_bytes": 1026813952,
+      "repeat": 0
+    },
+    {
+      "method": "encoder",
+      "fraction": 1.0,
+      "documents": 53760,
+      "assertions": 67813,
+      "wall_seconds": 930.2944564999998,
+      "processing_seconds": 916.9941938997363,
+      "peak_memory_bytes": 1049804800,
+      "repeat": 0
+    }
+  ]
+}
