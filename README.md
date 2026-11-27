@@ -156,9 +156,9 @@ graph.
 
 ## License
 
-No open-source license is granted at this stage; all rights are reserved by the author.
-The code may be viewed for review and evaluation of the thesis. For any other use, please
-contact the author.
+The code and documentation in this repository are released under the MIT License; see
+[LICENSE](LICENSE). The license does not cover court decisions or any data derived from
+them, which are not part of the repository.
 
 ## Citation
 
