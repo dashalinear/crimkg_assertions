@@ -122,6 +122,25 @@ def safe_div(num: float, den: float) -> float | None:
     return None if den == 0 else num / den
 
 
+def code_revision() -> str:
+    """Short git commit of the working tree, with '+dirty' if there are local changes."""
+    import subprocess
+
+    root = Path(__file__).resolve().parents[2]
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True,
+            text=True, check=True, timeout=20,
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no", "--", "src"], cwd=root,
+            capture_output=True, text=True, check=True, timeout=20,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    return commit + ("+dirty" if status else "")
+
+
 def console_utf8() -> None:
     """Make the Windows console print Cyrillic text."""
     for stream in (sys.stdout, sys.stderr):
