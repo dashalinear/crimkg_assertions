@@ -56,6 +56,12 @@ def test_llm_prompt_and_parsing():
     assert llm.parse_answer("не знаю") == "UNCLEAR"
 
 
+def test_local_server_backend_refuses_remote_hosts():
+    with pytest.raises(ValueError):
+        llm.LocalServerBackend("m", "https://example.org/v1/chat/completions")
+    assert llm.LocalServerBackend("m").url.startswith("http://127.0.0.1")
+
+
 def test_llm_method_uses_cache(tmp_path):
     calls = []
 

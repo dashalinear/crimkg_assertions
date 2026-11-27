@@ -7,8 +7,10 @@ object {"status": "<LABEL>"}. The answer is parsed leniently: the first valid la
 in the answer is taken; an answer without a valid label is recorded as UNCLEAR and counted
 as an error in the evaluation.
 
-Two local backends are supported, both CPU-only and without network access at run time:
+Three local backends are supported, all CPU-only and without network access at run time:
 
+* `server`: a GGUF model served on this computer by llama.cpp (`llama-server`), LM Studio
+  or Ollama through the OpenAI-compatible endpoint on the loopback address;
 * `llama_cpp`: a GGUF model through the `llama-cpp-python` bindings of llama.cpp;
 * `transformers`: a model in the local Hugging Face cache, greedy decoding.
 
@@ -17,8 +19,8 @@ Prompts and answers contain court text. They are cached in a private JSON Lines 
 
 Usage:
     python -m crimkg_assertions.methods.llm --corpus <corpus.jsonl> \
-        --key annotation/private/gold_v1/key.csv --backend llama_cpp \
-        --model <path-to-gguf> --out data/predictions/gold_v1/llm.csv \
+        --key annotation/private/gold_v1/key.csv --backend server \
+        --model qwen2.5-7b-instruct --out data/predictions/gold_v1/llm.csv \
         --timing results/<date>_llm_timing_v1.json
 """
 
@@ -235,7 +237,9 @@ class LLMMethod:
         return out
 
 
-def make_backend(kind: str, model: str):
+def make_backend(kind: str, model: str, url: str | None = None):
+    if kind == "server":
+        return LocalServerBackend(model, url) if url else LocalServerBackend(model)
     if kind == "llama_cpp":
         return LlamaCppBackend(model)
     if kind == "transformers":
@@ -253,8 +257,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--corpus", required=True, type=Path)
     parser.add_argument("--key", required=True, type=Path, help="key.csv of a sample")
-    parser.add_argument("--backend", choices=["llama_cpp", "transformers"], required=True)
-    parser.add_argument("--model", required=True)
+    parser.add_argument("--backend", choices=["server", "llama_cpp", "transformers"],
+                        required=True)
+    parser.add_argument("--model", required=True,
+                        help="model name on the local server, GGUF path or HF cache name")
+    parser.add_argument("--url", help="local server endpoint (loopback only)")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--timing", required=True, type=Path)
     parser.add_argument("--cache", type=Path, default=Path("data/llm_cache/answers.jsonl"))
@@ -268,7 +275,7 @@ def main(argv: list[str] | None = None) -> int:
         key = key[: args.limit]
     wanted = {r["assertion_id"] for r in key}
     t_load = time.perf_counter()
-    method = LLMMethod(make_backend(args.backend, args.model), Cache(args.cache))
+    method = LLMMethod(make_backend(args.backend, args.model, args.url), Cache(args.cache))
     load_seconds = time.perf_counter() - t_load
     rows = []
     for doc in iter_documents(args.corpus, doc_ids={r["doc_id"] for r in key}):
