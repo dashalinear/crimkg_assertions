@@ -1,0 +1,583 @@
+{
+  "created_at": "2026-11-27T15:57:24.757728+00:00",
+  "code_version": "0.0.1",
+  "baseline_source_sha256": "c1fd4dd3ce48d1cdee5caba87fc58be5b56286216bdca02aa95ed9ba828ec209",
+  "documents": 53760,
+  "text_length_chars": {
+    "min": 1,
+    "p25": 5176,
+    "median": 6882,
+    "p75": 9570,
+    "p90": 14662,
+    "p99": 45681,
+    "max": 1334998
+  },
+  "baseline_reproduction": {
+    "corpus": {
+      "penalty_assertions": 56198,
+      "documents_with_penalty": 19159,
+      "outcome_assertions": 11615,
+      "penalties_by_type": {
+        "FINE": 4543,
+        "RESTRICTION_OF_FREEDOM": 29981,
+        "CORRECTIONAL_LABOR": 6663,
+        "IMPRISONMENT": 12225,
+        "COMPULSORY_LABOR": 2786
+      },
+      "outcomes_by_type": {
+        "CONVICTION": 7597,
+        "ACQUITTAL": 2532,
+        "TERMINATION": 1467,
+        "RETURN_TO_PROSECUTOR": 19
+      }
+    },
+    "graph_reference": {
+      "penalty_assertions": 56198,
+      "documents_with_penalty": 19159,
+      "outcome_assertions": 11615,
+      "penalties_by_type": {
+        "RESTRICTION_OF_FREEDOM": 29981,
+        "IMPRISONMENT": 12225,
+        "CORRECTIONAL_LABOR": 6663,
+        "FINE": 4543,
+        "COMPULSORY_LABOR": 2786
+      },
+      "outcomes_by_type": {
+        "CONVICTION": 7597,
+        "ACQUITTAL": 2532,
+        "TERMINATION": 1467,
+        "RETURN_TO_PROSECUTOR": 19
+      }
+    },
+    "identical": true
+  },
+  "documents_by_region": {
+    "23 Краснодарский край": 10467,
+    "24 Красноярский край": 8854,
+    "31 Белгородская область": 6301,
+    "30 Астраханская область": 5891,
+    "26 Ставропольский край": 5174,
+    "78 город Санкт-Петербург": 4940,
+    "27 Хабаровский край": 3216,
+    "79 Еврейская автономная область": 1461,
+    "22 Алтайский край": 1390,
+    "86 Ханты-Мансийский АО-Югра": 1023,
+    "29 Архангельская область": 930,
+    "85 Иркутская область": 808,
+    "16 Республика Татарстан": 681,
+    "76 Ярославская область": 630,
+    "32 Брянская область": 582,
+    "74 Челябинская область": 382,
+    "25 Приморский край": 322,
+    "46 Курская область": 226,
+    "82 Камчатский край": 195,
+    "83 Ненецкий автономный округ": 116,
+    "18 Удмуртская Республика": 64,
+    "72 Тюменская область": 42,
+    "81 Пермский край": 31,
+    "36 Воронежская область": 20,
+    "77 город Москва": 12,
+    "17 Республика Тыва": 1,
+    "19 Республика Хакасия": 1
+  },
+  "heuristic_structure": {
+    "note": "decision type, instance, part and review outcome are heuristics, not manual annotation",
+    "documents_by_court_level": {
+      "district": 9634,
+      "regional": 44126
+    },
+    "documents_by_markers": {
+      "no_operative+established": 338,
+      "no_operative+no_established": 1604,
+      "operative+established": 51630,
+      "operative+no_established": 188
+    },
+    "documents_by_group": {
+      "APPELLATE_ORDER": 21313,
+      "APPELLATE_RULING": 11244,
+      "CASSATION": 9961,
+      "FIRST_VERDICT": 8057,
+      "OTHER": 3185
+    },
+    "documents_by_instance": {
+      "APPELLATE": 32968,
+      "CASSATION": 9961,
+      "FIRST": 10831
+    },
+    "documents_by_type_and_instance": {
+      "ORDER": {
+        "APPELLATE": 21313,
+        "CASSATION": 5,
+        "FIRST": 1166
+      },
+      "RULING": {
+        "APPELLATE": 11244,
+        "CASSATION": 9888,
+        "FIRST": 3
+      },
+      "UNKNOWN": {
+        "APPELLATE": 269,
+        "CASSATION": 68,
+        "FIRST": 1605
+      },
+      "VERDICT": {
+        "APPELLATE": 142,
+        "FIRST": 8057
+      }
+    },
+    "review_decisions_by_outcome": {
+      "MODIFIED": 7976,
+      "OTHER": 3457,
+      "REVERSED": 4174,
+      "UPHELD": 28917
+    },
+    "review_decisions_by_reviewed_decision": {
+      "NA": 3457,
+      "ORDER": 18249,
+      "VERDICT": 22818
+    },
+    "review_outcome_by_group": {
+      "APPELLATE_ORDER": {
+        "MODIFIED": 2822,
+        "OTHER": 1027,
+        "REVERSED": 2534,
+        "UPHELD": 14930
+      },
+      "APPELLATE_RULING": {
+        "MODIFIED": 3307,
+        "OTHER": 268,
+        "REVERSED": 406,
+        "UPHELD": 7263
+      },
+      "CASSATION": {
+        "MODIFIED": 1823,
+        "OTHER": 299,
+        "REVERSED": 1120,
+        "UPHELD": 6719
+      },
+      "OTHER": {
+        "MODIFIED": 24,
+        "OTHER": 1863,
+        "REVERSED": 114,
+        "UPHELD": 5
+      }
+    },
+    "assertions_by_kind_and_group": {
+      "OUTCOME": {
+        "APPELLATE_ORDER": 2019,
+        "APPELLATE_RULING": 2970,
+        "CASSATION": 1038,
+        "FIRST_VERDICT": 4483,
+        "OTHER": 1105
+      },
+      "PENALTY": {
+        "APPELLATE_ORDER": 14421,
+        "APPELLATE_RULING": 16791,
+        "CASSATION": 8040,
+        "FIRST_VERDICT": 16098,
+        "OTHER": 848
+      }
+    },
+    "penalties_by_instance_and_part": {
+      "APPELLATE": {
+        "DESCRIPTIVE": 9580,
+        "INTRODUCTORY": 18724,
+        "OPERATIVE": 3397,
+        "UNKNOWN": 170
+      },
+      "CASSATION": {
+        "DESCRIPTIVE": 3210,
+        "INTRODUCTORY": 4053,
+        "OPERATIVE": 712,
+        "UNKNOWN": 65
+      },
+      "FIRST": {
+        "DESCRIPTIVE": 4400,
+        "INTRODUCTORY": 1140,
+        "OPERATIVE": 10646,
+        "UNKNOWN": 101
+      }
+    },
+    "outcomes_by_instance_and_part": {
+      "APPELLATE": {
+        "DESCRIPTIVE": 4923,
+        "INTRODUCTORY": 80,
+        "OPERATIVE": 81,
+        "UNKNOWN": 74
+      },
+      "CASSATION": {
+        "DESCRIPTIVE": 997,
+        "INTRODUCTORY": 24,
+        "OPERATIVE": 4,
+        "UNKNOWN": 13
+      },
+      "FIRST": {
+        "DESCRIPTIVE": 2636,
+        "OPERATIVE": 2736,
+        "UNKNOWN": 47
+      }
+    },
+    "penalties_by_group_and_part": {
+      "APPELLATE_ORDER": {
+        "DESCRIPTIVE": 6684,
+        "INTRODUCTORY": 6473,
+        "OPERATIVE": 1234,
+        "UNKNOWN": 30
+      },
+      "APPELLATE_RULING": {
+        "DESCRIPTIVE": 2749,
+        "INTRODUCTORY": 12012,
+        "OPERATIVE": 1982,
+        "UNKNOWN": 48
+      },
+      "CASSATION": {
+        "DESCRIPTIVE": 3210,
+        "INTRODUCTORY": 4053,
+        "OPERATIVE": 712,
+        "UNKNOWN": 65
+      },
+      "FIRST_VERDICT": {
+        "DESCRIPTIVE": 4274,
+        "INTRODUCTORY": 1120,
+        "OPERATIVE": 10642,
+        "UNKNOWN": 62
+      },
+      "OTHER": {
+        "DESCRIPTIVE": 273,
+        "INTRODUCTORY": 259,
+        "OPERATIVE": 185,
+        "UNKNOWN": 131
+      }
+    },
+    "outcomes_by_group_and_part": {
+      "APPELLATE_ORDER": {
+        "DESCRIPTIVE": 1958,
+        "INTRODUCTORY": 38,
+        "OPERATIVE": 16,
+        "UNKNOWN": 7
+      },
+      "APPELLATE_RULING": {
+        "DESCRIPTIVE": 2900,
+        "INTRODUCTORY": 39,
+        "OPERATIVE": 19,
+        "UNKNOWN": 12
+      },
+      "CASSATION": {
+        "DESCRIPTIVE": 997,
+        "INTRODUCTORY": 24,
+        "OPERATIVE": 4,
+        "UNKNOWN": 13
+      },
+      "FIRST_VERDICT": {
+        "DESCRIPTIVE": 1906,
+        "OPERATIVE": 2545,
+        "UNKNOWN": 32
+      },
+      "OTHER": {
+        "DESCRIPTIVE": 795,
+        "INTRODUCTORY": 3,
+        "OPERATIVE": 237,
+        "UNKNOWN": 70
+      }
+    },
+    "outcomes_by_type_and_group": {
+      "ACQUITTAL": {
+        "APPELLATE_ORDER": 672,
+        "APPELLATE_RULING": 1519,
+        "CASSATION": 226,
+        "FIRST_VERDICT": 51,
+        "OTHER": 64
+      },
+      "CONVICTION": {
+        "APPELLATE_ORDER": 1104,
+        "APPELLATE_RULING": 1273,
+        "CASSATION": 677,
+        "FIRST_VERDICT": 4424,
+        "OTHER": 119
+      },
+      "RETURN_TO_PROSECUTOR": {
+        "APPELLATE_ORDER": 8,
+        "APPELLATE_RULING": 9,
+        "CASSATION": 1,
+        "FIRST_VERDICT": 1
+      },
+      "TERMINATION": {
+        "APPELLATE_ORDER": 235,
+        "APPELLATE_RULING": 169,
+        "CASSATION": 134,
+        "FIRST_VERDICT": 7,
+        "OTHER": 922
+      }
+    },
+    "first_verdict_outcomes_by_type_and_part": {
+      "ACQUITTAL": {
+        "DESCRIPTIVE": 23,
+        "OPERATIVE": 28
+      },
+      "CONVICTION": {
+        "DESCRIPTIVE": 1875,
+        "OPERATIVE": 2517,
+        "UNKNOWN": 32
+      },
+      "RETURN_TO_PROSECUTOR": {
+        "DESCRIPTIVE": 1
+      },
+      "TERMINATION": {
+        "DESCRIPTIVE": 7
+      }
+    },
+    "penalties_by_type_and_group": {
+      "COMPULSORY_LABOR": {
+        "APPELLATE_ORDER": 1148,
+        "APPELLATE_RULING": 554,
+        "CASSATION": 416,
+        "FIRST_VERDICT": 605,
+        "OTHER": 63
+      },
+      "CORRECTIONAL_LABOR": {
+        "APPELLATE_ORDER": 2769,
+        "APPELLATE_RULING": 1116,
+        "CASSATION": 1602,
+        "FIRST_VERDICT": 1039,
+        "OTHER": 137
+      },
+      "FINE": {
+        "APPELLATE_ORDER": 1230,
+        "APPELLATE_RULING": 1816,
+        "CASSATION": 925,
+        "FIRST_VERDICT": 520,
+        "OTHER": 52
+      },
+      "IMPRISONMENT": {
+        "APPELLATE_ORDER": 2839,
+        "APPELLATE_RULING": 3490,
+        "CASSATION": 1817,
+        "FIRST_VERDICT": 3851,
+        "OTHER": 228
+      },
+      "RESTRICTION_OF_FREEDOM": {
+        "APPELLATE_ORDER": 6435,
+        "APPELLATE_RULING": 9815,
+        "CASSATION": 3280,
+        "FIRST_VERDICT": 10083,
+        "OTHER": 368
+      }
+    }
+  },
+  "penalties_per_document_with_penalty": {
+    "note": "key 10 means 10 or more",
+    "distribution": {
+      "1": 7970,
+      "2": 4331,
+      "3": 2573,
+      "4": 1323,
+      "5": 768,
+      "6": 587,
+      "7": 390,
+      "8": 266,
+      "9": 201,
+      "10": 750
+    },
+    "mean": 2.933242862362336,
+    "mean_by_group": {
+      "APPELLATE_ORDER": 2.7071522432889057,
+      "APPELLATE_RULING": 3.219133435582822,
+      "CASSATION": 2.760041194644696,
+      "FIRST_VERDICT": 2.9413484377854924,
+      "OTHER": 3.6869565217391305
+    }
+  },
+  "negation_cue": {
+    "note": "penalty assertions directly preceded by the word «без»",
+    "total": 17681,
+    "by_penalty_type": {
+      "RESTRICTION_OF_FREEDOM": 17681
+    },
+    "by_instance_and_part": {
+      "APPELLATE": {
+        "DESCRIPTIVE": 1474,
+        "INTRODUCTORY": 7382,
+        "OPERATIVE": 774,
+        "UNKNOWN": 34
+      },
+      "CASSATION": {
+        "DESCRIPTIVE": 268,
+        "INTRODUCTORY": 1613,
+        "OPERATIVE": 195,
+        "UNKNOWN": 18
+      },
+      "FIRST": {
+        "DESCRIPTIVE": 562,
+        "INTRODUCTORY": 506,
+        "OPERATIVE": 4811,
+        "UNKNOWN": 44
+      }
+    }
+  },
+  "baseline_value_indicator": {
+    "note": "imprisonment spans that end with a bare number followed by «месяц»: the baseline stores the number of months as years",
+    "assertions": 864
+  },
+  "baseline_recall_indicator": {
+    "note": "imprisonment written as «лишение свободы на срок N» is not matched by the baseline pattern",
+    "mentions": 3860,
+    "documents": 2247
+  },
+  "scenario_cells": {
+    "note": "article and part of the Criminal Code come from court metadata",
+    "documents": {
+      "158-2": {
+        "16 Республика Татарстан": 108,
+        "18 Удмуртская Республика": 14,
+        "22 Алтайский край": 233,
+        "23 Краснодарский край": 967,
+        "24 Красноярский край": 1113,
+        "25 Приморский край": 11,
+        "26 Ставропольский край": 551,
+        "27 Хабаровский край": 324,
+        "29 Архангельская область": 128,
+        "30 Астраханская область": 709,
+        "31 Белгородская область": 671,
+        "32 Брянская область": 74,
+        "36 Воронежская область": 1,
+        "46 Курская область": 10,
+        "72 Тюменская область": 3,
+        "74 Челябинская область": 103,
+        "76 Ярославская область": 161,
+        "78 город Санкт-Петербург": 643,
+        "79 Еврейская автономная область": 328,
+        "81 Пермский край": 12,
+        "82 Камчатский край": 33,
+        "83 Ненецкий автономный округ": 8,
+        "85 Иркутская область": 230,
+        "86 Ханты-Мансийский АО-Югра": 201
+      },
+      "228-2": {
+        "16 Республика Татарстан": 37,
+        "18 Удмуртская Республика": 1,
+        "22 Алтайский край": 110,
+        "23 Краснодарский край": 569,
+        "24 Красноярский край": 405,
+        "25 Приморский край": 9,
+        "26 Ставропольский край": 215,
+        "27 Хабаровский край": 23,
+        "29 Архангельская область": 38,
+        "30 Астраханская область": 523,
+        "31 Белгородская область": 122,
+        "32 Брянская область": 18,
+        "46 Курская область": 3,
+        "72 Тюменская область": 8,
+        "74 Челябинская область": 18,
+        "76 Ярославская область": 17,
+        "78 город Санкт-Петербург": 735,
+        "79 Еврейская автономная область": 260,
+        "81 Пермский край": 1,
+        "82 Камчатский край": 1,
+        "83 Ненецкий автономный округ": 3,
+        "85 Иркутская область": 56,
+        "86 Ханты-Мансийский АО-Югра": 112
+      }
+    },
+    "documents_with_penalty": {
+      "158-2": {
+        "16 Республика Татарстан": 53,
+        "18 Удмуртская Республика": 4,
+        "22 Алтайский край": 81,
+        "23 Краснодарский край": 551,
+        "24 Красноярский край": 455,
+        "25 Приморский край": 4,
+        "26 Ставропольский край": 299,
+        "27 Хабаровский край": 229,
+        "29 Архангельская область": 53,
+        "30 Астраханская область": 130,
+        "31 Белгородская область": 350,
+        "32 Брянская область": 31,
+        "46 Курская область": 1,
+        "72 Тюменская область": 1,
+        "74 Челябинская область": 75,
+        "76 Ярославская область": 110,
+        "78 город Санкт-Петербург": 458,
+        "79 Еврейская автономная область": 254,
+        "81 Пермский край": 12,
+        "82 Камчатский край": 18,
+        "83 Ненецкий автономный округ": 5,
+        "85 Иркутская область": 104,
+        "86 Ханты-Мансийский АО-Югра": 92
+      },
+      "228-2": {
+        "16 Республика Татарстан": 12,
+        "22 Алтайский край": 17,
+        "23 Краснодарский край": 321,
+        "24 Красноярский край": 102,
+        "25 Приморский край": 4,
+        "26 Ставропольский край": 81,
+        "27 Хабаровский край": 10,
+        "29 Архангельская область": 15,
+        "30 Астраханская область": 48,
+        "31 Белгородская область": 55,
+        "32 Брянская область": 9,
+        "72 Тюменская область": 6,
+        "74 Челябинская область": 16,
+        "76 Ярославская область": 12,
+        "78 город Санкт-Петербург": 608,
+        "79 Еврейская автономная область": 260,
+        "81 Пермский край": 1,
+        "82 Камчатский край": 1,
+        "83 Ненецкий автономный округ": 3,
+        "85 Иркутская область": 34,
+        "86 Ханты-Мансийский АО-Югра": 84
+      }
+    },
+    "penalty_assertions": {
+      "158-2": {
+        "16 Республика Татарстан": 93,
+        "18 Удмуртская Республика": 29,
+        "22 Алтайский край": 204,
+        "23 Краснодарский край": 1864,
+        "24 Красноярский край": 1173,
+        "25 Приморский край": 5,
+        "26 Ставропольский край": 1233,
+        "27 Хабаровский край": 792,
+        "29 Архангельская область": 135,
+        "30 Астраханская область": 308,
+        "31 Белгородская область": 1453,
+        "32 Брянская область": 101,
+        "46 Курская область": 1,
+        "72 Тюменская область": 4,
+        "74 Челябинская область": 234,
+        "76 Ярославская область": 333,
+        "78 город Санкт-Петербург": 2215,
+        "79 Еврейская автономная область": 712,
+        "81 Пермский край": 64,
+        "82 Камчатский край": 56,
+        "83 Ненецкий автономный округ": 19,
+        "85 Иркутская область": 328,
+        "86 Ханты-Мансийский АО-Югра": 309
+      },
+      "228-2": {
+        "16 Республика Татарстан": 21,
+        "22 Алтайский край": 33,
+        "23 Краснодарский край": 653,
+        "24 Красноярский край": 225,
+        "25 Приморский край": 8,
+        "26 Ставропольский край": 174,
+        "27 Хабаровский край": 21,
+        "29 Архангельская область": 33,
+        "30 Астраханская область": 68,
+        "31 Белгородская область": 127,
+        "32 Брянская область": 11,
+        "72 Тюменская область": 13,
+        "74 Челябинская область": 31,
+        "76 Ярославская область": 25,
+        "78 город Санкт-Петербург": 1565,
+        "79 Еврейская автономная область": 549,
+        "81 Пермский край": 2,
+        "82 Камчатский край": 2,
+        "83 Ненецкий автономный округ": 15,
+        "85 Иркутская область": 87,
+        "86 Ханты-Мансийский АО-Югра": 182
+      }
+    }
+  },
+  "command": "python -m crimkg_assertions.corpus_stats --corpus <corpus.jsonl> --out results/20261127_corpus_stats_v1.json"
+}
