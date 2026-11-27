@@ -7,8 +7,13 @@ file with the tables used in Chapter 4. Only counts and metrics are written.
 Evaluation sets (pools are fixed before annotation, `annotation/splits.py`):
 * `test` - test split of the main regions: the main results (RQ1, H1, H2);
 * `heldout` - held-out regions: transferability (RQ2, H3);
+* `heldout:<region>` and `heldout:other` - the largest held-out region and the others,
+  because the largest one makes up most of the held-out pool (decision T10);
 * `test+heldout` by instance level: first-instance and review decisions separately;
 * `dev` - development split, reported for completeness and never used for claims.
+
+Multi-class methods are evaluated on three levels (decision T1): the ten statuses, the five
+coarse groups of `typology.COARSE`, and the binary task.
 
 Statistics: per-status precision, recall, F1; macro-F1; the binary task (IMPOSED or not);
 95% percentile intervals of a paired cluster bootstrap over documents (2000 resamples);
@@ -47,12 +52,19 @@ from crimkg_assertions.io_utils import (
     utc_now,
     write_json,
 )
-from crimkg_assertions.typology import MAIN, UNCLEAR, to_binary
+from crimkg_assertions.typology import COARSE, MAIN, UNCLEAR, to_binary
 
 BASELINE, OPERATIVE = "baseline", "operative_rule"
 BINARY_METHODS = {BASELINE, OPERATIVE}
 REVIEW_INSTANCES = {"APPELLATE", "CASSATION", "SUPERVISORY"}
 N_BOOT = 2000
+#: The largest held-out region, reported separately (decision T10); matched by region code.
+HELDOUT_MAIN_REGION = "26"
+
+
+def coarse(status: str) -> str:
+    """Coarse group of a status; labels outside the typology are kept as they are."""
+    return COARSE.get(status, status)
 
 
 def imposed_precision(g, p):
@@ -86,9 +98,15 @@ def subsets(rows: list[dict]) -> dict[str, list[dict]]:
     test = [r for r in rows if r["pool"] == "test"]
     heldout = [r for r in rows if r["pool"] == "heldout"]
     both = test + heldout
+
+    def in_main_region(r: dict) -> bool:
+        return (r.get("region") or "").split(" ", 1)[0] == HELDOUT_MAIN_REGION
+
     return {
         "test": test,
         "heldout": heldout,
+        f"heldout:{HELDOUT_MAIN_REGION}": [r for r in heldout if in_main_region(r)],
+        "heldout:other": [r for r in heldout if not in_main_region(r)],
         "test+heldout:first": [r for r in both if instance_of(r) == "first"],
         "test+heldout:review": [r for r in both if instance_of(r) == "review"],
         "dev": [r for r in rows if r["pool"] == "dev"],
@@ -153,6 +171,13 @@ def evaluate_set(rows: list[dict], predictions: dict[str, dict[str, dict]]) -> d
             if name not in BINARY_METHODS:
                 entry["ci"]["macro_f1"] = cluster_bootstrap(
                     gold, pred, clusters, mt.macro_f1, N_BOOT).as_dict()
+                cg, cp = [coarse(g) for g in gold], [coarse(p) for p in pred]
+                entry["coarse"] = {
+                    "macro_f1": mt.macro_f1(cg, cp),
+                    "per_class": mt.per_class(cg, cp),
+                    "ci_macro_f1": cluster_bootstrap(
+                        cg, cp, clusters, mt.macro_f1, N_BOOT).as_dict(),
+                }
             entry["weighted_imposed_precision"] = weighted_precision(rows, pred)
         result["methods"][name] = entry
     for reference in (BASELINE, OPERATIVE):
@@ -218,8 +243,8 @@ def markdown(report: dict) -> str:
     for set_name, block in report["sets"].items():
         lines += [f"## {set_name} (n = {block['n']}, documents = {block['documents']})", "",
                   "| Method | IMPOSED P [95% CI] | IMPOSED R [95% CI] | IMPOSED F1 "
-                  "| macro-F1 [95% CI] |",
-                  "|---|---|---|---|---|"]
+                  "| macro-F1 [95% CI] | macro-F1, 5 groups [95% CI] |",
+                  "|---|---|---|---|---|---|"]
         for name, m in block["methods"].items():
             b, ci = m["imposed_binary"], m.get("ci", {})
 
@@ -230,8 +255,12 @@ def markdown(report: dict) -> str:
                 return f"{f(value)} [{f(c.get('ci_low'))}, {f(c.get('ci_high'))}]"
 
             macro = cell(m.get("macro_f1"), "macro_f1") if "macro_f1" in m else "binary"
+            group = m.get("coarse")
+            grouped = (f"{f(group['macro_f1'])} [{f(group['ci_macro_f1'].get('ci_low'))}, "
+                       f"{f(group['ci_macro_f1'].get('ci_high'))}]" if group else "binary")
             lines.append(f"| {name} | {cell(b['precision'], 'imposed_precision')} | "
-                         f"{cell(b['recall'], 'imposed_recall')} | {f(b['f1'])} | {macro} |")
+                         f"{cell(b['recall'], 'imposed_recall')} | {f(b['f1'])} | {macro} "
+                         f"| {grouped} |")
         lines.append("")
     return "\n".join(lines) + "\n"
 

@@ -144,3 +144,17 @@ def test_sample_predict_evaluate(corpus, tmp_path):
     assert "context_rules" in report["transfer"]
     assert "baseline" in test["difference_vs_operative_rule"]
     assert out.with_suffix(".md").read_text(encoding="utf-8").startswith("# Evaluation")
+    # three levels for multi-class methods and the held-out pool split by region (T1, T10)
+    grouped = test["methods"]["context_rules"]["coarse"]
+    assert set(grouped["per_class"]) <= {"MAIN", "REVIEWED", "EARLIER_DECISION", "REPORTED",
+                                         "NOT_A_FACT", "UNCLEAR"}
+    assert "coarse" not in test["methods"]["baseline"]
+    sets = report["sets"]
+    assert sets["heldout:26"]["n"] + sets["heldout:other"]["n"] == sets["heldout"]["n"]
+
+
+def test_coarse_groups_follow_the_typology():
+    assert evaluate.coarse("IMPOSED") == "MAIN"
+    assert evaluate.coarse("UPHELD") == evaluate.coarse("MODIFIED_OR_REVERSED") == "REVIEWED"
+    assert evaluate.coarse("NEGATED") == "NOT_A_FACT"
+    assert evaluate.coarse("NOT_MAIN") == "NOT_MAIN"
