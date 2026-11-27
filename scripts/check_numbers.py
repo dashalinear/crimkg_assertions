@@ -13,6 +13,10 @@ paragraph before the comment. It also lists numbers of three or more digits that
 covered by any comment (years, article numbers and citations excluded) so that they can be
 reviewed by hand, and counts the [[PENDING-...]] markers.
 
+The LaTeX preprint (thesis/preprint/*.tex) is checked in the same way: a comment
+"% num: key, key" or "% design: path" at the end of a line plays the role of the HTML comment,
+and \\pending{...} is counted as a marker.
+
 The output table (claim - key - value - source file - formula) is written to
 build/claims_table_v1.csv (local, it quotes the drafts); it is the table checked by OSA.Edu.
 
@@ -64,6 +68,21 @@ def paragraphs(text: str) -> list[str]:
     return [p for p in re.split(r"\n\s*\n", text) if p.strip()]
 
 
+TEX_NUM = re.compile(r"(?<!\\)%\s*(num|code|design|source):\s*(.*)$", re.M)
+TEX_COMMENT = re.compile(r"(?<!\\)%.*$", re.M)
+TEX_PENDING = re.compile(r"\\pending\{")
+
+
+def tex_to_checkable(text: str) -> str:
+    """Turn the line comments of a LaTeX file into the HTML comments used by the drafts."""
+    text = TEX_NUM.sub(lambda m: f" <!-- {m.group(1)}: {m.group(2).strip()} -->", text)
+    return TEX_COMMENT.sub("", text)
+
+
+def sources() -> list[Path]:
+    return sorted(THESIS.glob("*.md")) + sorted(THESIS.glob("preprint/*.tex"))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--strict", action="store_true", help="fail on uncovered numbers")
@@ -71,9 +90,14 @@ def main(argv: list[str] | None = None) -> int:
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     problems, uncovered, claims, literature = [], [], [], 0
     pending_total = 0
-    for path in sorted(THESIS.glob("*.md")):
-        text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
+    for path in sources():
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".tex":
+            pending_total += len(TEX_PENDING.findall(text))
+            text = tex_to_checkable(text)
+        text = re.sub(r"```.*?```", "", text, flags=re.S)
         pending_total += len(PENDING.findall(text))
+        name = path.relative_to(THESIS).as_posix()
         for para in paragraphs(text):
             covered: set[str] = set()
             last = 0
@@ -83,17 +107,17 @@ def main(argv: list[str] | None = None) -> int:
                 for key in (k.strip() for k in match.group("keys").split(",") if k.strip()):
                     entry = registry.get(key)
                     if entry is None:
-                        problems.append(f"{path.name}: unknown key {key}")
+                        problems.append(f"{name}: unknown key {key}")
                         continue
                     shown = formats(entry["value"])
                     found = next((s for s in sorted(shown, key=len, reverse=True)
                                   if s and s in plain), None)
                     if shown and found is None:
-                        problems.append(f"{path.name}: {key}={entry['value']} not in sentence")
+                        problems.append(f"{name}: {key}={entry['value']} not in sentence")
                     if found:
                         covered.add(found)
                     sentence = re.sub(r"\s+", " ", plain.strip())[-220:]
-                    claims.append({"file": f"thesis/{path.name}", "claim": sentence, "key": key,
+                    claims.append({"file": f"thesis/{name}", "claim": sentence, "key": key,
                                    "value": entry["value"], "source": f"results/{entry['source']}"
                                    if not entry["source"].startswith("..") else
                                    entry["source"].removeprefix("../"),
@@ -104,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
                 segment = COMMENT.sub("", CODE.sub("", para[last : match.start()]))
                 for number in NUMBER.finditer(segment):
                     covered.add(number.group(0))
-                    claims.append({"file": f"thesis/{path.name}",
+                    claims.append({"file": f"thesis/{name}",
                                    "claim": re.sub(r"\s+", " ", segment.strip())[-220:],
                                    "key": "(constant)", "value": number.group(0),
                                    "source": match.group("path"), "formula": "defined in source"})
@@ -120,11 +144,12 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 if re.fullmatch(r"(19|20)\d\d", token):
                     continue
-                if "[@" in body[max(0, number.start() - 300) : number.end() + 600]:
+                window = body[max(0, number.start() - 300) : number.end() + 600]
+                if "[@" in window or "\\cite{" in window:
                     literature += 1  # a figure reported by a cited source
                     continue
                 context = body[max(0, number.start() - 60) : number.end() + 20]
-                uncovered.append(f"{path.name}: {token} | {context!r}")
+                uncovered.append(f"{name}: {token} | {context!r}")
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=["file", "claim", "key", "value", "source", "formula"],
                             lineterminator="\n")
