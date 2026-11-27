@@ -1,24 +1,24 @@
 {
  "rules": "* \"recent\" sources are scientific publications of 2022-2027; classics (cluster part B1),\n  software or model cards, legal acts and policy documents are listed but not counted;\n* a source counts as VAK only if the journal's own site or the official list states\n  inclusion; a badge on an aggregator page is recorded as secondary evidence and not counted;\n* a source counts as Scopus/WoS only if the indexing statement was opened on the journal\n  or publisher site; \"unverified\" is not counted.",
- "sources_total": 141,
- "recent_scientific_2022_2027": 100,
+ "sources_total": 140,
+ "recent_scientific_2022_2027": 99,
  "classics_tools_own": 27,
  "legal_and_policy": 14,
  "vak_confirmed": 51,
  "vak_secondary_evidence_only": 4,
- "vak_share": 0.51,
- "scopus_wos_confirmed": 38,
+ "vak_share": 0.5151515151515151,
+ "scopus_wos_confirmed": 37,
  "scopus_wos_unverified": 36,
- "scopus_wos_share": 0.38,
+ "scopus_wos_share": 0.37373737373737376,
  "recent_by_cluster": {
   "A": 18,
-  "B": 20,
+  "B": 19,
   "C1": 27,
   "C2": 16,
   "D": 18
  },
  "recent_by_language": {
-  "en": 42,
+  "en": 41,
   "ru": 58
  },
  "preprints_among_recent": 5

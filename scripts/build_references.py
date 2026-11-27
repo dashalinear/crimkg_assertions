@@ -294,6 +294,18 @@ def load() -> tuple[list[dict], list[dict]]:
             record["cluster"] = name.removeprefix("cluster_")
             records.append(record)
     records.append(dict(OWN_PAPER))
+    # The same work found by two searches is kept once, under the first key.
+    seen: dict[str, str] = {}
+    unique = []
+    for record in records:
+        doi = _text(record.get("doi")).lower()
+        if doi and doi in seen:
+            print(f"duplicate DOI: {record['key']} -> kept {seen[doi]}")
+            continue
+        if doi:
+            seen[doi] = record["key"]
+        unique.append(record)
+    records = unique
     acts = json.loads((SOURCES / "cluster_E_policy.json").read_text(encoding="utf-8-sig"))
     keys = [r["key"] for r in records] + [a["key"] for a in acts]
     duplicates = {k for k in keys if keys.count(k) > 1}
