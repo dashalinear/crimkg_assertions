@@ -32,8 +32,9 @@ try {
     Write-Step "read table of contents"
     $doc.TablesOfContents.Item(1).Range.Text | Out-File -FilePath $toc -Encoding utf8
     Write-Step "export pdf"
-    # ExportAsFixedFormat(OutputFileName, ExportFormat = 17 (PDF))
-    $doc.ExportAsFixedFormat($pdf, 17)
+    # SaveAs2(FileName, FileFormat = 17 (wdFormatPDF)); ExportAsFixedFormat did not finish
+    # on this computer
+    $doc.SaveAs2($pdf, 17)
     Write-Step "close"
     $doc.Close($false)
     Write-Step "done"

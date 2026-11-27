@@ -74,10 +74,14 @@ def text_of(path: Path) -> str | None:
         return None
 
 
-def shingles(text: str) -> set[bytes]:
+def shingles(text: str) -> dict[bytes, str]:
+    """8-word windows of a text: hash -> the window itself."""
     words = WORD.findall(text.lower().replace("ё", "е"))
-    return {hashlib.blake2b(" ".join(words[i:i + WINDOW]).encode(), digest_size=8).digest()
-            for i in range(len(words) - WINDOW + 1)}
+    out = {}
+    for i in range(len(words) - WINDOW + 1):
+        phrase = " ".join(words[i:i + WINDOW])
+        out[hashlib.blake2b(phrase.encode(), digest_size=8).digest()] = phrase
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -92,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     findings: dict[str, Counter] = {k: Counter() for k in
                                     ("emoji", "assistant_names", "email", "phone",
                                      "case_number", "full_name")}
-    file_shingles: dict[bytes, str] = {}
+    file_shingles: dict[bytes, tuple[str, str]] = {}
     scanned = 0
     for path in files:
         if path.name == "check_privacy.py":
@@ -112,18 +116,25 @@ def main(argv: list[str] | None = None) -> int:
             if n:
                 findings["full_name"][rel] += n
         if args.corpus and not rel.startswith(("references/", "tests/")):
-            for s in shingles(text):
-                file_shingles.setdefault(s, rel)
-    corpus_hits: Counter = Counter()
+            for s, phrase in shingles(text).items():
+                file_shingles.setdefault(s, (rel, phrase))
+    # distinct windows of the scanned files that also occur in the corpus, with the number of
+    # decisions in which they occur; the phrases printed are those of the repository files
+    documents_with: Counter = Counter()
     if args.corpus:
         with open(args.corpus, encoding="utf-8-sig") as f:
             for line in f:
                 if not line.strip():
                     continue
                 for s in shingles(json.loads(line).get("text") or ""):
-                    rel = file_shingles.get(s)
-                    if rel:
-                        corpus_hits[rel] += 1
+                    if s in file_shingles:
+                        documents_with[s] += 1
+    corpus_hits: dict[str, list] = {}
+    for s, n in documents_with.items():
+        rel, phrase = file_shingles[s]
+        corpus_hits.setdefault(rel, []).append((n, phrase))
+    corpus_hits = {rel: [f"{n} decisions: {phrase}" for n, phrase in sorted(v, reverse=True)]
+                   for rel, v in corpus_hits.items()}
     report = {
         "files_scanned": scanned,
         "findings": {k: dict(v) for k, v in findings.items()},
