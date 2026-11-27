@@ -1,0 +1,823 @@
+{
+  "created_at": "2026-11-27T16:00:51.658837+00:00",
+  "code_version": "0.0.1",
+  "note": "predicted statuses, not accuracy; no gold standard is used",
+  "documents": 53760,
+  "documents_with_penalty": 19159,
+  "assertions": 67813,
+  "status_by_method_and_group": {
+    "baseline": {
+      "APPELLATE_ORDER": {
+        "IMPOSED": 16440
+      },
+      "APPELLATE_RULING": {
+        "IMPOSED": 19761
+      },
+      "CASSATION": {
+        "IMPOSED": 9078
+      },
+      "FIRST_VERDICT": {
+        "IMPOSED": 20581
+      },
+      "OTHER": {
+        "IMPOSED": 1953
+      }
+    },
+    "context_rules": {
+      "APPELLATE_ORDER": {
+        "EXECUTED_SENTENCE": 2569,
+        "EXTRACTION_ERROR": 45,
+        "IMPOSED": 792,
+        "MODIFIED_OR_REVERSED": 1054,
+        "NEGATED": 4047,
+        "OTHER_PERSON": 11,
+        "PARTY_POSITION": 1389,
+        "PRIOR_CONVICTION": 1101,
+        "STATUTORY_NORM": 1117,
+        "UPHELD": 4315
+      },
+      "APPELLATE_RULING": {
+        "EXECUTED_SENTENCE": 285,
+        "EXTRACTION_ERROR": 7,
+        "IMPOSED": 1148,
+        "MODIFIED_OR_REVERSED": 1309,
+        "NEGATED": 7972,
+        "OTHER_PERSON": 4,
+        "PARTY_POSITION": 2115,
+        "PRIOR_CONVICTION": 1076,
+        "STATUTORY_NORM": 587,
+        "UPHELD": 5258
+      },
+      "CASSATION": {
+        "EXECUTED_SENTENCE": 1586,
+        "EXTRACTION_ERROR": 17,
+        "IMPOSED": 389,
+        "MODIFIED_OR_REVERSED": 407,
+        "NEGATED": 2739,
+        "OTHER_PERSON": 1,
+        "PARTY_POSITION": 539,
+        "PRIOR_CONVICTION": 451,
+        "STATUTORY_NORM": 742,
+        "UPHELD": 2207
+      },
+      "FIRST_VERDICT": {
+        "EXTRACTION_ERROR": 23,
+        "IMPOSED": 7649,
+        "NEGATED": 8783,
+        "PARTY_POSITION": 372,
+        "PRIOR_CONVICTION": 771,
+        "STATUTORY_NORM": 2983
+      },
+      "OTHER": {
+        "EXECUTED_SENTENCE": 19,
+        "EXTRACTION_ERROR": 6,
+        "IMPOSED": 377,
+        "MODIFIED_OR_REVERSED": 128,
+        "NEGATED": 236,
+        "PARTY_POSITION": 767,
+        "PRIOR_CONVICTION": 54,
+        "STATUTORY_NORM": 124,
+        "UPHELD": 242
+      }
+    },
+    "operative_rule": {
+      "APPELLATE_ORDER": {
+        "IMPOSED": 1250,
+        "NOT_MAIN": 15190
+      },
+      "APPELLATE_RULING": {
+        "IMPOSED": 2001,
+        "NOT_MAIN": 17760
+      },
+      "CASSATION": {
+        "IMPOSED": 716,
+        "NOT_MAIN": 8362
+      },
+      "FIRST_VERDICT": {
+        "IMPOSED": 13187,
+        "NOT_MAIN": 7394
+      },
+      "OTHER": {
+        "IMPOSED": 422,
+        "NOT_MAIN": 1531
+      }
+    }
+  },
+  "status_by_method_kind_and_type": {
+    "baseline": {
+      "OUTCOME": {
+        "ACQUITTAL": {
+          "IMPOSED": 2532
+        },
+        "CONVICTION": {
+          "IMPOSED": 7597
+        },
+        "RETURN_TO_PROSECUTOR": {
+          "IMPOSED": 19
+        },
+        "TERMINATION": {
+          "IMPOSED": 1467
+        }
+      },
+      "PENALTY": {
+        "COMPULSORY_LABOR": {
+          "IMPOSED": 2786
+        },
+        "CORRECTIONAL_LABOR": {
+          "IMPOSED": 6663
+        },
+        "FINE": {
+          "IMPOSED": 4543
+        },
+        "IMPRISONMENT": {
+          "IMPOSED": 12225
+        },
+        "RESTRICTION_OF_FREEDOM": {
+          "IMPOSED": 29981
+        }
+      }
+    },
+    "context_rules": {
+      "OUTCOME": {
+        "ACQUITTAL": {
+          "EXECUTED_SENTENCE": 1,
+          "IMPOSED": 31,
+          "MODIFIED_OR_REVERSED": 55,
+          "NEGATED": 4,
+          "OTHER_PERSON": 1,
+          "PARTY_POSITION": 2152,
+          "STATUTORY_NORM": 58,
+          "UPHELD": 230
+        },
+        "CONVICTION": {
+          "EXECUTED_SENTENCE": 1,
+          "IMPOSED": 2563,
+          "MODIFIED_OR_REVERSED": 175,
+          "NEGATED": 49,
+          "OTHER_PERSON": 4,
+          "PARTY_POSITION": 708,
+          "PRIOR_CONVICTION": 23,
+          "STATUTORY_NORM": 2006,
+          "UPHELD": 2068
+        },
+        "RETURN_TO_PROSECUTOR": {
+          "MODIFIED_OR_REVERSED": 3,
+          "PARTY_POSITION": 14,
+          "UPHELD": 2
+        },
+        "TERMINATION": {
+          "IMPOSED": 200,
+          "MODIFIED_OR_REVERSED": 28,
+          "NEGATED": 1,
+          "OTHER_PERSON": 1,
+          "PARTY_POSITION": 1068,
+          "STATUTORY_NORM": 100,
+          "UPHELD": 69
+        }
+      },
+      "PENALTY": {
+        "COMPULSORY_LABOR": {
+          "EXECUTED_SENTENCE": 290,
+          "IMPOSED": 458,
+          "MODIFIED_OR_REVERSED": 189,
+          "NEGATED": 48,
+          "PARTY_POSITION": 148,
+          "PRIOR_CONVICTION": 585,
+          "STATUTORY_NORM": 381,
+          "UPHELD": 687
+        },
+        "CORRECTIONAL_LABOR": {
+          "EXECUTED_SENTENCE": 1547,
+          "IMPOSED": 945,
+          "MODIFIED_OR_REVERSED": 471,
+          "NEGATED": 90,
+          "OTHER_PERSON": 8,
+          "PARTY_POSITION": 321,
+          "PRIOR_CONVICTION": 1017,
+          "STATUTORY_NORM": 1048,
+          "UPHELD": 1216
+        },
+        "FINE": {
+          "EXECUTED_SENTENCE": 774,
+          "EXTRACTION_ERROR": 96,
+          "IMPOSED": 622,
+          "MODIFIED_OR_REVERSED": 530,
+          "NEGATED": 7,
+          "PARTY_POSITION": 162,
+          "PRIOR_CONVICTION": 507,
+          "STATUTORY_NORM": 159,
+          "UPHELD": 1686
+        },
+        "IMPRISONMENT": {
+          "EXECUTED_SENTENCE": 1299,
+          "IMPOSED": 4579,
+          "MODIFIED_OR_REVERSED": 728,
+          "NEGATED": 10,
+          "PARTY_POSITION": 238,
+          "PRIOR_CONVICTION": 982,
+          "STATUTORY_NORM": 414,
+          "UPHELD": 3975
+        },
+        "RESTRICTION_OF_FREEDOM": {
+          "EXECUTED_SENTENCE": 547,
+          "EXTRACTION_ERROR": 2,
+          "IMPOSED": 957,
+          "MODIFIED_OR_REVERSED": 719,
+          "NEGATED": 23568,
+          "OTHER_PERSON": 2,
+          "PARTY_POSITION": 371,
+          "PRIOR_CONVICTION": 339,
+          "STATUTORY_NORM": 1387,
+          "UPHELD": 2089
+        }
+      }
+    },
+    "operative_rule": {
+      "OUTCOME": {
+        "ACQUITTAL": {
+          "IMPOSED": 43,
+          "NOT_MAIN": 2489
+        },
+        "CONVICTION": {
+          "IMPOSED": 2567,
+          "NOT_MAIN": 5030
+        },
+        "RETURN_TO_PROSECUTOR": {
+          "NOT_MAIN": 19
+        },
+        "TERMINATION": {
+          "IMPOSED": 211,
+          "NOT_MAIN": 1256
+        }
+      },
+      "PENALTY": {
+        "COMPULSORY_LABOR": {
+          "IMPOSED": 441,
+          "NOT_MAIN": 2345
+        },
+        "CORRECTIONAL_LABOR": {
+          "IMPOSED": 1023,
+          "NOT_MAIN": 5640
+        },
+        "FINE": {
+          "IMPOSED": 718,
+          "NOT_MAIN": 3825
+        },
+        "IMPRISONMENT": {
+          "IMPOSED": 4819,
+          "NOT_MAIN": 7406
+        },
+        "RESTRICTION_OF_FREEDOM": {
+          "IMPOSED": 7754,
+          "NOT_MAIN": 22227
+        }
+      }
+    }
+  },
+  "context_rules_fired": {
+    "without": 21736,
+    "default:review_outside_operative": 14645,
+    "default:first_operative": 7600,
+    "default:review_of_order": 3808,
+    "asks": 3682,
+    "default:first_reasoning": 2333,
+    "criminal_record": 1949,
+    "provides": 1794,
+    "default:review_operative_imposes": 1522,
+    "previous_verdict": 1135,
+    "not_impose": 1074,
+    "default:review_operative": 980,
+    "opinion": 627,
+    "no_grounds": 616,
+    "served_after": 595,
+    "sanction": 563,
+    "according_to_law": 429,
+    "motion": 408,
+    "not_impose_after": 351,
+    "by_verdict_of": 269,
+    "in_case_of": 261,
+    "default:first_reasoning_imposes": 236,
+    "appeal_text": 207,
+    "default:first_order_outcome": 188,
+    "default:first_introductory": 147,
+    "left_unchanged_after": 125,
+    "may_be_imposed": 103,
+    "exclude_from_verdict": 85,
+    "may_be_imposed_after": 70,
+    "administrative_penalty": 60,
+    "described_verdict": 36,
+    "default:review_operative_upheld": 29,
+    "party_speaks": 28,
+    "administrative_code": 27,
+    "disagrees": 23,
+    "proposes": 19,
+    "default:first_order_imposes": 17,
+    "witness_or_victim_record": 12,
+    "default:first_order": 9,
+    "court_fine": 9,
+    "separate_proceedings": 4,
+    "freedom_of_movement": 2
+  },
+  "context_rules_status_by_rule": {
+    "EXECUTED_SENTENCE": {
+      "by_verdict_of": 8,
+      "default:first_order": 9,
+      "default:review_of_order": 3808,
+      "previous_verdict": 493,
+      "served_after": 141
+    },
+    "EXTRACTION_ERROR": {
+      "administrative_code": 27,
+      "administrative_penalty": 60,
+      "court_fine": 9,
+      "freedom_of_movement": 2
+    },
+    "IMPOSED": {
+      "default:first_operative": 7600,
+      "default:first_order_imposes": 17,
+      "default:first_reasoning_imposes": 236,
+      "default:review_operative": 980,
+      "default:review_operative_imposes": 1522
+    },
+    "MODIFIED_OR_REVERSED": {
+      "default:review_outside_operative": 2805,
+      "described_verdict": 8,
+      "exclude_from_verdict": 85
+    },
+    "NEGATED": {
+      "no_grounds": 616,
+      "not_impose": 1074,
+      "not_impose_after": 351,
+      "without": 21736
+    },
+    "OTHER_PERSON": {
+      "separate_proceedings": 4,
+      "witness_or_victim_record": 12
+    },
+    "PARTY_POSITION": {
+      "appeal_text": 207,
+      "asks": 3682,
+      "default:first_order_outcome": 188,
+      "disagrees": 23,
+      "motion": 408,
+      "opinion": 627,
+      "party_speaks": 28,
+      "proposes": 19
+    },
+    "PRIOR_CONVICTION": {
+      "by_verdict_of": 261,
+      "criminal_record": 1949,
+      "default:first_introductory": 147,
+      "previous_verdict": 642,
+      "served_after": 454
+    },
+    "STATUTORY_NORM": {
+      "according_to_law": 429,
+      "default:first_reasoning": 2333,
+      "in_case_of": 261,
+      "may_be_imposed": 103,
+      "may_be_imposed_after": 70,
+      "provides": 1794,
+      "sanction": 563
+    },
+    "UPHELD": {
+      "default:review_operative_upheld": 29,
+      "default:review_outside_operative": 11840,
+      "described_verdict": 28,
+      "left_unchanged_after": 125
+    }
+  },
+  "main_penalties_per_document": {
+    "note": "per document with at least one penalty assertion; 'baseline' counts every penalty assertion, the other entries count assertions predicted as main; 'context_rules_final' counts final penalties only",
+    "baseline": {
+      "all": {
+        "documents": 19159,
+        "assertions": 56198,
+        "mean": 2.933242862362336,
+        "share_with_more_than_one": 0.5840075160498982,
+        "distribution": {
+          "1": 7970,
+          "2": 4331,
+          "3": 2573,
+          "4": 1323,
+          "5": 768,
+          "6": 587,
+          "7": 390,
+          "8": 266,
+          "9": 201,
+          "10": 750
+        }
+      },
+      "by_group": {
+        "APPELLATE_ORDER": {
+          "documents": 5327,
+          "assertions": 14421,
+          "mean": 2.7071522432889057,
+          "share_with_more_than_one": 0.5175520931105688,
+          "distribution": {
+            "1": 2570,
+            "2": 1127,
+            "3": 570,
+            "4": 307,
+            "5": 188,
+            "6": 141,
+            "7": 92,
+            "8": 60,
+            "9": 56,
+            "10": 216
+          }
+        },
+        "APPELLATE_RULING": {
+          "documents": 5216,
+          "assertions": 16791,
+          "mean": 3.219133435582822,
+          "share_with_more_than_one": 0.5651840490797546,
+          "distribution": {
+            "1": 2268,
+            "2": 1060,
+            "3": 603,
+            "4": 379,
+            "5": 219,
+            "6": 174,
+            "7": 97,
+            "8": 96,
+            "9": 53,
+            "10": 267
+          }
+        },
+        "CASSATION": {
+          "documents": 2913,
+          "assertions": 8040,
+          "mean": 2.760041194644696,
+          "share_with_more_than_one": 0.535873669756265,
+          "distribution": {
+            "1": 1352,
+            "2": 622,
+            "3": 315,
+            "4": 200,
+            "5": 117,
+            "6": 79,
+            "7": 54,
+            "8": 40,
+            "9": 33,
+            "10": 101
+          }
+        },
+        "FIRST_VERDICT": {
+          "documents": 5473,
+          "assertions": 16098,
+          "mean": 2.9413484377854924,
+          "share_with_more_than_one": 0.6910286862780924,
+          "distribution": {
+            "1": 1691,
+            "2": 1476,
+            "3": 1051,
+            "4": 421,
+            "5": 240,
+            "6": 183,
+            "7": 138,
+            "8": 63,
+            "9": 55,
+            "10": 155
+          }
+        },
+        "OTHER": {
+          "documents": 230,
+          "assertions": 848,
+          "mean": 3.6869565217391305,
+          "share_with_more_than_one": 0.6130434782608696,
+          "distribution": {
+            "1": 89,
+            "2": 46,
+            "3": 34,
+            "4": 16,
+            "5": 4,
+            "6": 10,
+            "7": 9,
+            "8": 7,
+            "9": 4,
+            "10": 11
+          }
+        }
+      },
+      "documents_with_penalty_and_no_main_penalty": 0
+    },
+    "operative_rule": {
+      "all": {
+        "documents": 6769,
+        "assertions": 14755,
+        "mean": 2.1797902201211405,
+        "share_with_more_than_one": 0.45545870881961886,
+        "distribution": {
+          "1": 3686,
+          "2": 1597,
+          "3": 593,
+          "4": 336,
+          "5": 166,
+          "6": 127,
+          "7": 65,
+          "8": 50,
+          "9": 27,
+          "10": 122
+        }
+      },
+      "by_group": {
+        "APPELLATE_ORDER": {
+          "documents": 671,
+          "assertions": 1234,
+          "mean": 1.8390461997019374,
+          "share_with_more_than_one": 0.338301043219076,
+          "distribution": {
+            "1": 444,
+            "2": 121,
+            "3": 59,
+            "4": 16,
+            "5": 10,
+            "6": 2,
+            "7": 5,
+            "8": 1,
+            "9": 4,
+            "10": 9
+          }
+        },
+        "APPELLATE_RULING": {
+          "documents": 859,
+          "assertions": 1982,
+          "mean": 2.3073341094295694,
+          "share_with_more_than_one": 0.470314318975553,
+          "distribution": {
+            "1": 455,
+            "2": 215,
+            "3": 68,
+            "4": 49,
+            "5": 17,
+            "6": 17,
+            "7": 12,
+            "8": 6,
+            "9": 3,
+            "10": 17
+          }
+        },
+        "CASSATION": {
+          "documents": 393,
+          "assertions": 712,
+          "mean": 1.811704834605598,
+          "share_with_more_than_one": 0.361323155216285,
+          "distribution": {
+            "1": 251,
+            "2": 86,
+            "3": 28,
+            "4": 11,
+            "5": 6,
+            "6": 2,
+            "7": 2,
+            "8": 2,
+            "9": 1,
+            "10": 4
+          }
+        },
+        "FIRST_VERDICT": {
+          "documents": 4761,
+          "assertions": 10642,
+          "mean": 2.2352446964923334,
+          "share_with_more_than_one": 0.47721067002730516,
+          "distribution": {
+            "1": 2489,
+            "2": 1155,
+            "3": 431,
+            "4": 255,
+            "5": 130,
+            "6": 105,
+            "7": 46,
+            "8": 41,
+            "9": 18,
+            "10": 91
+          }
+        },
+        "OTHER": {
+          "documents": 85,
+          "assertions": 185,
+          "mean": 2.176470588235294,
+          "share_with_more_than_one": 0.4470588235294118,
+          "distribution": {
+            "1": 47,
+            "2": 20,
+            "3": 7,
+            "4": 5,
+            "5": 3,
+            "6": 1,
+            "9": 1,
+            "10": 1
+          }
+        }
+      },
+      "documents_with_penalty_and_no_main_penalty": 12390
+    },
+    "context_rules": {
+      "all": {
+        "documents": 4372,
+        "assertions": 7561,
+        "mean": 1.7294144556267155,
+        "share_with_more_than_one": 0.32548032936870996,
+        "distribution": {
+          "1": 2949,
+          "2": 737,
+          "3": 350,
+          "4": 166,
+          "5": 56,
+          "6": 32,
+          "7": 15,
+          "8": 18,
+          "9": 14,
+          "10": 35
+        }
+      },
+      "by_group": {
+        "APPELLATE_ORDER": {
+          "documents": 457,
+          "assertions": 780,
+          "mean": 1.7067833698030634,
+          "share_with_more_than_one": 0.31072210065645517,
+          "distribution": {
+            "1": 315,
+            "2": 76,
+            "3": 38,
+            "4": 11,
+            "5": 5,
+            "6": 4,
+            "8": 1,
+            "9": 2,
+            "10": 5
+          }
+        },
+        "APPELLATE_RULING": {
+          "documents": 559,
+          "assertions": 1138,
+          "mean": 2.035778175313059,
+          "share_with_more_than_one": 0.4293381037567084,
+          "distribution": {
+            "1": 319,
+            "2": 141,
+            "3": 45,
+            "4": 26,
+            "5": 8,
+            "6": 4,
+            "7": 2,
+            "8": 5,
+            "10": 9
+          }
+        },
+        "CASSATION": {
+          "documents": 240,
+          "assertions": 387,
+          "mean": 1.6125,
+          "share_with_more_than_one": 0.32083333333333336,
+          "distribution": {
+            "1": 163,
+            "2": 50,
+            "3": 14,
+            "4": 4,
+            "5": 2,
+            "6": 3,
+            "7": 1,
+            "8": 1,
+            "10": 2
+          }
+        },
+        "FIRST_VERDICT": {
+          "documents": 3038,
+          "assertions": 5111,
+          "mean": 1.6823568136932192,
+          "share_with_more_than_one": 0.3094140882159315,
+          "distribution": {
+            "1": 2098,
+            "2": 461,
+            "3": 245,
+            "4": 122,
+            "5": 40,
+            "6": 20,
+            "7": 12,
+            "8": 11,
+            "9": 11,
+            "10": 18
+          }
+        },
+        "OTHER": {
+          "documents": 78,
+          "assertions": 145,
+          "mean": 1.858974358974359,
+          "share_with_more_than_one": 0.3076923076923077,
+          "distribution": {
+            "1": 54,
+            "2": 9,
+            "3": 8,
+            "4": 3,
+            "5": 1,
+            "6": 1,
+            "9": 1,
+            "10": 1
+          }
+        }
+      },
+      "documents_with_penalty_and_no_main_penalty": 14787
+    },
+    "context_rules_final": {
+      "all": {
+        "documents": 4372,
+        "assertions": 5725,
+        "mean": 1.309469350411711,
+        "share_with_more_than_one": 0.1882433668801464,
+        "distribution": {
+          "1": 3549,
+          "2": 552,
+          "3": 168,
+          "4": 63,
+          "5": 13,
+          "6": 8,
+          "7": 5,
+          "8": 4,
+          "9": 5,
+          "10": 5
+        }
+      },
+      "by_group": {
+        "APPELLATE_ORDER": {
+          "documents": 457,
+          "assertions": 589,
+          "mean": 1.288840262582057,
+          "share_with_more_than_one": 0.19474835886214442,
+          "distribution": {
+            "1": 368,
+            "2": 64,
+            "3": 20,
+            "4": 3,
+            "10": 2
+          }
+        },
+        "APPELLATE_RULING": {
+          "documents": 559,
+          "assertions": 805,
+          "mean": 1.4400715563506261,
+          "share_with_more_than_one": 0.2629695885509839,
+          "distribution": {
+            "1": 412,
+            "2": 97,
+            "3": 26,
+            "4": 13,
+            "5": 4,
+            "6": 2,
+            "7": 3,
+            "8": 2
+          }
+        },
+        "CASSATION": {
+          "documents": 240,
+          "assertions": 316,
+          "mean": 1.3166666666666667,
+          "share_with_more_than_one": 0.1875,
+          "distribution": {
+            "1": 195,
+            "2": 31,
+            "3": 7,
+            "4": 3,
+            "5": 2,
+            "7": 1,
+            "9": 1
+          }
+        },
+        "FIRST_VERDICT": {
+          "documents": 3038,
+          "assertions": 3915,
+          "mean": 1.2886767610269914,
+          "share_with_more_than_one": 0.17314022383146807,
+          "distribution": {
+            "1": 2512,
+            "2": 349,
+            "3": 111,
+            "4": 43,
+            "5": 7,
+            "6": 6,
+            "7": 1,
+            "8": 2,
+            "9": 4,
+            "10": 3
+          }
+        },
+        "OTHER": {
+          "documents": 78,
+          "assertions": 100,
+          "mean": 1.2820512820512822,
+          "share_with_more_than_one": 0.20512820512820512,
+          "distribution": {
+            "1": 62,
+            "2": 11,
+            "3": 4,
+            "4": 1
+          }
+        }
+      },
+      "documents_with_penalty_and_no_main_penalty": 14787
+    }
+  },
+  "command": "python -m crimkg_assertions.experiments.resolve_corpus --corpus <corpus.jsonl> --table <private table> --out results/20261127_status_distribution_v1.json"
+}
