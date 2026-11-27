@@ -327,7 +327,7 @@ class Builder:
     def markdown(self, text: str, appendix: str | None = None):
         self.appendix = appendix
         self.pending_appendix_title = appendix is not None
-        text = COMMENT.sub("", text)
+        text = re.sub(r"[ \t]*<!--.*?-->", "", text, flags=re.S)
         lines = text.split("\n")
         i = 0
         para: list[str] = []
