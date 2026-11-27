@@ -1,0 +1,243 @@
+[
+  {
+    "key": "ukaz_490_2019",
+    "type": "policy",
+    "title_ru": "О развитии искусственного интеллекта в Российской Федерации",
+    "title_en_own": "On the Development of Artificial Intelligence in the Russian Federation (own translation)",
+    "document_type_ru": "Указ Президента Российской Федерации",
+    "number": "490",
+    "date": "2019-10-10",
+    "current_edition": "As amended by Decree of the President of the Russian Federation of 15.02.2024 No. 124. No later amending act is listed on kremlin.ru, on pravo.gov.ru (edition list: 'Исходная редакция; 1 - от 15.02.2024 № 124') or on consultant.ru ('ред. от 15.02.2024') as of 2026-11-27.",
+    "official_url": "http://publication.pravo.gov.ru/Document/View/0001201910110003",
+    "verified_at_url": [
+      "http://publication.pravo.gov.ru/Document/View/0001201910110003",
+      "http://www.kremlin.ru/acts/bank/44731",
+      "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102608394",
+      "https://www.consultant.ru/document/cons_doc_LAW_335184/"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "official publication number 0001201910110003", "official publication date 11.10.2019", "current_edition"],
+    "notes": "Signed in Moscow, Kremlin, 10 October 2019. Item 1 of the Decree approves the National Strategy (see key ai_strategy_2030). Checked 2026-11-27."
+  },
+  {
+    "key": "ai_strategy_2030",
+    "type": "policy",
+    "title_ru": "Национальная стратегия развития искусственного интеллекта на период до 2030 года",
+    "title_en_own": "National Strategy for the Development of Artificial Intelligence for the Period until 2030 (own translation)",
+    "document_type_ru": "Стратегия, утвержденная Указом Президента Российской Федерации от 10 октября 2019 г. № 490",
+    "number": "approved by Decree No. 490",
+    "date": "2019-10-10",
+    "current_edition": "As amended by Decree of the President of the Russian Federation of 15.02.2024 No. 124 (the heading of the Strategy on kremlin.ru reads 'В редакции Указа Президента Российской Федерации от 15.02.2024 № 124'). No later amendment found as of 2026-11-27.",
+    "official_url": "http://publication.pravo.gov.ru/Document/View/0001201910110003",
+    "verified_at_url": [
+      "http://www.kremlin.ru/acts/bank/44731"
+    ],
+    "verified_fields": ["title_ru", "approving act", "date", "current_edition"],
+    "notes": "The Strategy is an annex to Decree No. 490 and has no number of its own; cite it together with the Decree. Para. 2 of the Strategy names Federal Law No. 152-FZ among its legal basis. Checked 2026-11-27."
+  },
+  {
+    "key": "ukaz_124_2024",
+    "type": "policy",
+    "title_ru": "О внесении изменений в Указ Президента Российской Федерации от 10 октября 2019 г. № 490 \"О развитии искусственного интеллекта в Российской Федерации\" и в Национальную стратегию, утвержденную этим Указом",
+    "title_en_own": "On Amendments to Decree of the President of the Russian Federation of 10 October 2019 No. 490 \"On the Development of Artificial Intelligence in the Russian Federation\" and to the National Strategy Approved by That Decree (own translation)",
+    "document_type_ru": "Указ Президента Российской Федерации",
+    "number": "124",
+    "date": "2024-02-15",
+    "current_edition": "Amending act; no editions of its own were checked.",
+    "official_url": "http://publication.pravo.gov.ru/document/0001202402150063",
+    "verified_at_url": [
+      "http://publication.pravo.gov.ru/document/0001202402150063",
+      "http://www.kremlin.ru/acts/bank/50326"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "official publication number 0001202402150063", "official publication date 15.02.2024"],
+    "notes": "Needed only if the thesis cites the amendment separately. Checked 2026-11-27."
+  },
+  {
+    "key": "fz_262_2008",
+    "type": "legal_act",
+    "title_ru": "Об обеспечении доступа к информации о деятельности судов в Российской Федерации",
+    "title_en_own": "On Providing Access to Information on the Activities of Courts in the Russian Federation (own translation)",
+    "document_type_ru": "Федеральный закон",
+    "number": "262-ФЗ",
+    "date": "2008-12-22",
+    "current_edition": "Edition of 14.07.2022: last amending act is Federal Law of 14.07.2022 No. 337-FZ (the 13th amendment; the 12th is Federal Law of 14.07.2022 No. 270-FZ). consultant.ru labels it 'ред. от 14.07.2022 (с изм. и доп., вступ. в силу с 01.01.2023)'. pravo.gov.ru lists the same 13 editions and nothing later as of 2026-11-27.",
+    "official_url": "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102126522",
+    "verified_at_url": [
+      "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102126522",
+      "https://www.consultant.ru/document/cons_doc_LAW_82839/",
+      "https://www.consultant.ru/document/cons_doc_LAW_82839/b24f68c55e6853de642813a0911ca039eb1a4029/",
+      "http://publication.pravo.gov.ru/document/0001202207140093"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "adopted by the State Duma 10.12.2008", "approved by the Federation Council 17.12.2008", "list of amending acts", "text of Article 15", "title and publication number of Federal Law No. 337-FZ"],
+    "notes": "The law predates the electronic official publication portal (2011), so the official reference is the pravo.gov.ru legal information system page; the Judicial Department's own site links to the same page. Article 15 'Особенности размещения в сети \"Интернет\" текстов судебных актов' is paraphrased in cluster_E_notes.md. Important for the thesis: under Art. 15(3) the surname, name and patronymic of the convicted or acquitted person, of the judge(s), the court clerk, the prosecutor, the defence counsel and the representative are NOT removed from published acts of courts of general jurisdiction, so published criminal decisions are not fully anonymised. Checked 2026-11-27."
+  },
+  {
+    "key": "fz_152_2006",
+    "type": "legal_act",
+    "title_ru": "О персональных данных",
+    "title_en_own": "On Personal Data (own translation)",
+    "document_type_ru": "Федеральный закон",
+    "number": "152-ФЗ",
+    "date": "2006-07-27",
+    "current_edition": "Edition of 26.07.2026: last amending act is Federal Law of 26.07.2026 No. 265-FZ 'О внесении изменений в статью 12 Федерального закона \"О персональных данных\" и отдельные законодательные акты Российской Федерации' (officially published 26.07.2026, No. 0001202607260024). consultant.ru shows 'ред. от 26.07.2026' and the banner 'Подготовлена редакция документа с изменениями, не вступившими в силу'; pravo.gov.ru additionally lists a not-yet-prepared edition 'от 07.07.2025 № 200-ФЗ (не готова)'. Status as of 2026-11-27.",
+    "official_url": "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102108261",
+    "verified_at_url": [
+      "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102108261",
+      "https://www.consultant.ru/document/cons_doc_LAW_61801/",
+      "https://www.consultant.ru/document/cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/",
+      "http://publication.pravo.gov.ru/api/Documents?Number=265-ФЗ&DocumentDateFrom=26.07.2026&DocumentDateTo=26.07.2026"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "adopted by the State Duma 08.07.2006", "approved by the Federation Council 14.07.2006", "list of amending acts", "current_edition", "wording of Article 3 item 1"],
+    "notes": "Art. 3 item 1 (read on consultant.ru): personal data is any information relating to a directly or indirectly identified or identifiable natural person. The content of Federal Law No. 200-FZ of 07.07.2025 and the date its changes take effect were not checked. Checked 2026-11-27."
+  },
+  {
+    "key": "concept_info_policy_2020_2030",
+    "type": "policy",
+    "title_ru": "Концепция информационной политики судебной системы на 2020 - 2030 годы",
+    "title_en_own": "Concept of the Information Policy of the Judicial System for 2020-2030 (own translation)",
+    "document_type_ru": "Концепция, одобрена Советом судей Российской Федерации",
+    "number": "no number found (no resolution number is given in any copy that was opened)",
+    "date": "2019-12-05",
+    "current_edition": "No amendments found; no edition marks in the copies opened.",
+    "official_url": "NOT VERIFIED. The site of the Council of Judges (ssrf.ru) could not be opened from this computer: its TLS certificate is not trusted here (ERR_CERT_AUTHORITY_INVALID). A search result points to a regional Council of Judges page titled exactly as the Concept: https://alt.ssrf.ru/news/vystuplieniia-intierv-iu-publikatsii/36449 (not opened). The author should open ssrf.ru in a browser that trusts the Russian root certificate and record the exact page.",
+    "verified_at_url": [
+      "https://legalacts.ru/doc/kontseptsija-informatsionnoi-politiki-sudebnoi-sistemy-na-2020-2030/",
+      "https://legalacts.ru/sud/prikaz-verkhovnogo-suda-rf-ot-13112026-n-73-p/"
+    ],
+    "verified_fields": ["title_ru", "approving body (Совет судей Российской Федерации)", "date 05.12.2019"],
+    "notes": "Verified only at secondary copies: (1) the legalacts.ru copy is headed '\"Концепция информационной политики судебной системы на 2020 - 2030 годы\" (одобрена Советом судей РФ 05.12.2019)'; (2) the text of Supreme Court Order No. 73-P of 13.11.2026 (copy on legalacts.ru) cites it as 'Концепция информационной политики судебной системы на 2020 - 2030 годы (одобрена Советом судей Российской Федерации 5 декабря 2019 г.)'. The wording is 'одобрена' (endorsed), not 'утверждена'. The Concept replaces the one adopted by Council of Judges Resolution of 16.11.2001 No. 60. Its subject is media relations and public trust; it does not mention open data or artificial intelligence, so it supports the 'transparency of courts' argument only. Checked 2026-11-27."
+  },
+  {
+    "key": "upk_rf_2001",
+    "type": "legal_act",
+    "title_ru": "Уголовно-процессуальный кодекс Российской Федерации",
+    "title_en_own": "Criminal Procedure Code of the Russian Federation (own translation)",
+    "document_type_ru": "Кодекс (федеральный закон)",
+    "number": "174-ФЗ",
+    "date": "2001-12-18",
+    "current_edition": "Edition of 26.07.2026: last amending act is Federal Law of 26.07.2026 No. 251-FZ 'О внесении изменений в Уголовный кодекс Российской Федерации и статьи 31 и 151 Уголовно-процессуального кодекса Российской Федерации' (officially published 26.07.2026, No. 0001202607260010). pravo.gov.ru lists it as edition 380 and nothing later; consultant.ru shows 'ред. от 26.07.2026'. Status as of 2026-11-27.",
+    "official_url": "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102073942",
+    "verified_at_url": [
+      "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102073942",
+      "https://www.consultant.ru/document/cons_doc_LAW_34481/",
+      "http://publication.pravo.gov.ru/api/Documents?Number=251-ФЗ&DocumentDateFrom=26.07.2026&DocumentDateTo=26.07.2026"
+    ],
+    "verified_fields": ["title_ru", "number", "date", "list of amending acts", "current_edition", "text of Art. 5 items 23, 25, 28, 53.1, 53.2, 53.3", "text of Art. 237, 302-309, 389.15, 389.20, 389.28, 401.14"],
+    "notes": "Article-by-article paraphrases with URLs are in cluster_E_notes.md. consultant.ru notes a Constitutional Court ruling of 06.10.2026 No. 58-P on the constitutional meaning of Art. 303(2); its content was not read. Checked 2026-11-27."
+  },
+  {
+    "key": "uk_rf_1996",
+    "type": "legal_act",
+    "title_ru": "Уголовный кодекс Российской Федерации",
+    "title_en_own": "Criminal Code of the Russian Federation (own translation)",
+    "document_type_ru": "Кодекс (федеральный закон)",
+    "number": "63-ФЗ",
+    "date": "1996-06-13",
+    "current_edition": "Edition of 04.08.2026: last amending act is Federal Law of 04.08.2026 No. 300-FZ 'О внесении изменения в статью 78-1 Уголовного кодекса Российской Федерации' (officially published 04.08.2026, No. 0001202608040041); the previous one is Federal Law of 26.07.2026 No. 251-FZ. consultant.ru shows 'ред. от 04.08.2026' with the banner 'Подготовлена редакция документа с изменениями, не вступившими в силу'; pravo.gov.ru additionally lists a not-yet-prepared edition 'от 26.06.2026 № 188-ФЗ (не готова)' and a Constitutional Court ruling of 29.06.2026 No. 43-P. Status as of 2026-11-27.",
+    "official_url": "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102041891",
+    "verified_at_url": [
+      "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102041891",
+      "https://www.consultant.ru/document/cons_doc_LAW_10699/",
+      "http://publication.pravo.gov.ru/api/Documents?Number=300-ФЗ&DocumentDateFrom=04.08.2026&DocumentDateTo=04.08.2026"
+    ],
+    "verified_fields": ["title_ru", "number", "date", "list of amending acts", "current_edition", "text of Art. 18, 44, 45, 69, 70, 73, 86, 158 (parts 1-4), 228 (parts 1-3)"],
+    "notes": "Article-by-article paraphrases with URLs are in cluster_E_notes.md. The content and effective date of Federal Law No. 188-FZ of 26.06.2026 were not checked; the author should confirm that it does not touch Art. 44, 69, 70, 73, 86, 158 or 228 before the final text. consultant.ru notes that Art. 86(3) was held partly unconstitutional by Constitutional Court ruling of 17.12.2025 No. 46-P. Checked 2026-11-27."
+  },
+  {
+    "key": "ppvs_55_2016",
+    "type": "court_resolution",
+    "title_ru": "О судебном приговоре",
+    "title_en_own": "On the Court Verdict (own translation)",
+    "document_type_ru": "Постановление Пленума Верховного Суда Российской Федерации",
+    "number": "55",
+    "date": "2016-11-29",
+    "current_edition": "Edition of 09.12.2025: amended by Resolution of the Plenum of the Supreme Court of the Russian Federation of 09.12.2025 No. 33 (the only amending act listed on consultant.ru as of 2026-11-27).",
+    "official_url": "NOT OPENED. A search returned two pages on the Supreme Court site: https://www.vsrf.ru/Show_pdf.php?Id=11139 and https://www.vsrf.ru/files/12005/ ; the old document section of vsrf.ru now returns 'Страница не найдена' after a site redesign, so the author should confirm the current official address.",
+    "verified_at_url": [
+      "https://www.consultant.ru/document/cons_doc_LAW_207874/"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "current_edition"],
+    "notes": "The resolution opens with the definition: a verdict is a court decision in a criminal case, delivered in the name of the Russian Federation, on the innocence or guilt of the defendant and on imposing a penalty or releasing from it. Checked 2026-11-27."
+  },
+  {
+    "key": "ppvs_26_2012",
+    "type": "court_resolution",
+    "title_ru": "О применении норм Уголовно-процессуального кодекса Российской Федерации, регулирующих производство в суде апелляционной инстанции",
+    "title_en_own": "On the Application of the Provisions of the Criminal Procedure Code of the Russian Federation Governing Proceedings in the Court of Appellate Instance (own translation)",
+    "document_type_ru": "Постановление Пленума Верховного Суда Российской Федерации",
+    "number": "26",
+    "date": "2012-11-27",
+    "current_edition": "Edition of 27.06.2023: amended by Plenum Resolutions of 01.12.2015 No. 54 and of 27.06.2023 No. 25 (consultant.ru, as of 2026-11-27).",
+    "official_url": "NOT VERIFIED on vsrf.ru (see note for ppvs_55_2016).",
+    "verified_at_url": [
+      "https://www.consultant.ru/document/cons_doc_LAW_138315/"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "current_edition"],
+    "notes": "Checked 2026-11-27."
+  },
+  {
+    "key": "ppvs_58_2015",
+    "type": "court_resolution",
+    "title_ru": "О практике назначения судами Российской Федерации уголовного наказания",
+    "title_en_own": "On the Practice of Imposing Criminal Punishment by the Courts of the Russian Federation (own translation)",
+    "document_type_ru": "Постановление Пленума Верховного Суда Российской Федерации",
+    "number": "58",
+    "date": "2015-12-22",
+    "current_edition": "Edition of 23.12.2025: amended by Plenum Resolutions of 29.11.2016 No. 56, of 18.12.2018 No. 43 and of 23.12.2025 No. 40 (consultant.ru, as of 2026-11-27).",
+    "official_url": "NOT VERIFIED on vsrf.ru (see note for ppvs_55_2016).",
+    "verified_at_url": [
+      "https://www.consultant.ru/document/cons_doc_LAW_190932/"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "current_edition"],
+    "notes": "Checked 2026-11-27."
+  },
+  {
+    "key": "fz_243_2026",
+    "type": "legal_act",
+    "title_ru": "О поддержке развития технологий искусственного интеллекта в Российской Федерации",
+    "title_en_own": "On Support for the Development of Artificial Intelligence Technologies in the Russian Federation (own translation)",
+    "document_type_ru": "Федеральный закон",
+    "number": "243-ФЗ",
+    "date": "2026-07-26",
+    "current_edition": "Original edition; amendments were not searched for separately.",
+    "official_url": "http://publication.pravo.gov.ru/document/0001202607260003",
+    "verified_at_url": [
+      "http://publication.pravo.gov.ru/document/0001202607260003",
+      "http://publication.pravo.gov.ru/api/Documents?Number=243-ФЗ&DocumentDateFrom=26.07.2026&DocumentDateTo=26.07.2026"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "official publication number 0001202607260003", "official publication date 26.07.2026", "22 pages"],
+    "notes": "Found during the check; it was not in the original list. Existence, title, number and date are confirmed in the official publication portal's own index. The text of the law was NOT read: dates of adoption by the State Duma and approval by the Federation Council, the date of entry into force and the content are known only from secondary summaries and must be checked before citing. Both 2026 Supreme Court concepts (keys vsrf_order_59p_2026 and vsrf_order_73p_2026) cite this law. Checked 2026-11-27."
+  },
+  {
+    "key": "vsrf_order_59p_2026",
+    "type": "policy",
+    "title_ru": "Об утверждении Концепции внедрения технологий искусственного интеллекта в судопроизводство Российской Федерации",
+    "title_en_own": "On Approval of the Concept for the Introduction of Artificial Intelligence Technologies into Judicial Proceedings of the Russian Federation (own translation)",
+    "document_type_ru": "Приказ Председателя Верховного Суда Российской Федерации",
+    "number": "59-П",
+    "date": "2026-09-03",
+    "current_edition": "Original edition; no amendments found.",
+    "official_url": "https://www.vsrf.ru/media-proxy/upload/iblock/e6c/it574hdekh7g0wsqywf72r30co2luq2f.pdf (returned by a search for this order; it is a 13-page PDF created on 07.09.2026, but its text could not be read here, so the match is NOT confirmed)",
+    "verified_at_url": [
+      "https://legalacts.ru/sud/prikaz-verkhovnogo-suda-rf-ot-03092026-n-59-p/",
+      "https://www.garant.ru/news/2239620/"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "signatory (Председатель И.В. Краснов)", "text of the Concept (secondary copy)"],
+    "notes": "Found during the check; directly relevant to the thesis. Verified at a secondary full-text copy and at a garant.ru summary, not at the official text. Points worth citing (all read in the legalacts.ru copy): para. 3 - the Concept takes into account Federal Law No. 243-FZ and the National AI Strategy approved by Decree No. 490; para. 4 - the goal is to raise court efficiency 'при безусловном сохранении ключевой роли судьи в принятии решений'; item 8.2 - automatic classification of cases, structuring and indexing of case materials; item 8.4.2 - intelligent search over judicial practice; item 8.4.4 - 'интеллектуальная помощь в назначении наказания', including 'предоставление статистических данных о наказаниях по аналогичным делам' and checking qualification with regard to recidivism; item 8.7 - automated collection and analysis of statistical data, including assessment of the results of appeals against judicial acts; the risk table bans personalised profiling of judges by their decisions. Checked 2026-11-27."
+  },
+  {
+    "key": "vsrf_order_73p_2026",
+    "type": "policy",
+    "title_ru": "Об утверждении Концепции цифровой трансформации судебной системы Российской Федерации",
+    "title_en_own": "On Approval of the Concept of Digital Transformation of the Judicial System of the Russian Federation (own translation)",
+    "document_type_ru": "Приказ Верховного Суда Российской Федерации (Концепция утверждена приказом Председателя Верховного Суда Российской Федерации)",
+    "number": "73-П",
+    "date": "2026-11-13",
+    "current_edition": "Original edition; no amendments found.",
+    "official_url": "NOT VERIFIED. The order itself says it is to be posted on the official site of the Supreme Court (vsrf.ru) and published in 'Бюллетень Верховного Суда Российской Федерации'; the official page was not found.",
+    "verified_at_url": [
+      "https://legalacts.ru/sud/prikaz-verkhovnogo-suda-rf-ot-13112026-n-73-p/"
+    ],
+    "verified_fields": ["title_ru", "document_type", "number", "date", "signatory (Председатель И.В. Краснов)", "text of sections I (paras. 1-4) (secondary copy)"],
+    "notes": "Found during the check; two weeks old on the date of verification. Verified at one secondary full-text copy only. The Concept covers the period until 2030 and is built around the state information system 'Цифровое правосудие' and the 'цифровое судебное дело'; it defines 'машиночитаемый формат' and provides for AI use within the limits of the Concept approved by Order No. 59-P. Para. 2 lists Federal Laws No. 262-FZ, No. 152-FZ and No. 243-FZ and Decree No. 490 among its legal basis; para. 3 says it takes into account the Concept of the Information Policy of the Judicial System for 2020-2030. Checked 2026-11-27."
+  }
+]
