@@ -9,22 +9,28 @@ Author: Daria Ryzhikova. Supervisor: Sergey V. Kovalchuk.
 
 ## Status
 
-Stage 0 (repository scaffolding). No experimental results are published yet. The sections
-below mark every component as **done**, **in progress** or **planned**.
+| Part | Status |
+|---|---|
+| Typology of assertion statuses, annotation guidelines | done (version 0.2-pilot; fixed as 1.0 after the pilot) |
+| Sampling: pilot (150), gold standard (800), second annotator (150) | done; annotation in progress |
+| Methods: baseline, operative-part rule, contextual rules, rubert-tiny2 classifier, local LLM | done; the classifier is trained and the LLM is run once the gold standard is annotated |
+| Evaluation command (metrics, paired cluster bootstrap, ablation, transfer, error analysis) | done; results pending the gold standard |
+| Corpus statistics, status distribution, scenarios, scalability | done (`results/`) |
 
 ## Problem
 
 CrimKG-RU is a Neo4j knowledge graph built from a corpus of Russian criminal court
-decisions. Its extraction pipeline turns textual mentions of case outcomes and penalties into
-graph assertions without checking the context in which they occur. A penalty quoted from the
-first-instance verdict inside an appellate decision, a penalty requested by the prosecutor, a
-prior conviction of the defendant, or the sanction of a Criminal Code article are all stored
-as if the court had imposed them in the current decision.
+decisions. Its extraction pipeline turns every textual mention of a case outcome or a
+penalty into a graph assertion without checking the context in which it occurs. A penalty
+quoted from the first-instance verdict inside an appellate decision, a penalty requested by
+the prosecutor, a prior conviction of the defendant, the sanction of a Criminal Code
+article or a negated penalty («без ограничения свободы») are all stored as if the court had
+imposed them in the current decision.
 
-The thesis studies **contextual resolution** of assertions: assigning each extracted outcome
-or penalty assertion a status that describes its relation to the court decision it was
-extracted from (for example, imposed by this court, upheld on review, modified or reversed,
-party position, prior conviction, statutory norm). Terms are defined in [docs/glossary.md](docs/glossary.md).
+The thesis studies **contextual resolution**: assigning each extracted outcome or penalty
+assertion a status that describes its relation to the court decision it was extracted from.
+The ten statuses are defined in [docs/typology.md](docs/typology.md); terms are fixed in
+[docs/glossary.md](docs/glossary.md).
 
 ### Research questions
 
@@ -38,67 +44,71 @@ party position, prior conviction, statutory norm). Terms are defined in [docs/gl
 
 ### Methods under comparison
 
-| Method | Idea | Status |
+| Method | Idea | Module |
 |---|---|---|
-| Baseline pipeline | Assertions as produced by the existing extractor | done: reproduced in `baseline/pipeline.py`, regression tests |
-| Operative-part rule | Keep assertions located in the operative part of the decision | planned |
-| Contextual rules | Trigger phrases and scopes in the style of ConText | planned |
-| Trainable classifier | Fine-tuned compact Russian encoder (`cointegrated/rubert-tiny2`) | planned |
-| Local LLM | Open-weight model run locally without fine-tuning | planned |
+| Baseline pipeline | Assertions as produced by the existing extractor; all are main | `baseline/pipeline.py`, `methods/simple.py` |
+| Operative-part rule | An assertion is main if its span lies in the operative part | `structure.py`, `methods/simple.py` |
+| Contextual rules | ConText-style triggers with scopes, termination terms and structural defaults | `methods/lexicon.py`, `methods/context_rules.py` |
+| Trainable classifier | `cointegrated/rubert-tiny2` fine-tuned with span markers and a structural prefix | `methods/encoder.py` |
+| Local LLM | Open-weight model run locally without fine-tuning (zero-shot prompt) | `methods/llm.py` |
 
-All methods are designed to run on a CPU-only laptop (8 cores, 16 GB RAM).
+All methods run on a CPU-only laptop (8 cores, 16 GB RAM).
 
 ## Repository layout
 
 ```
 src/crimkg_assertions/
-  baseline/pipeline.py   Outcome and penalty extraction of the baseline pipeline   done
-  graph/readonly.py      Read-only Neo4j access with a write guard                 done
-  graph/metrics.py       Internal metrics of outcome and penalty assertions        done
-  sampling.py            Deterministic stratified sampling of assertions           done
-  evaluation/agreement.py  Inter-annotator agreement (Cohen's kappa)               done
-  offsets.py             UTF-16 / code-point offsets, context windows              done
-  io_utils.py            CSV, JSON and JSON Lines helpers                          done
-  methods/               Status resolution methods                                 planned
-tests/                   Unit tests on synthetic texts                             in progress
-scripts/db_snapshot.ps1  Offline snapshot of the graph into a read-only instance   done
-configs/                 Experiment configurations                                 planned
-annotation/              Annotation guidelines and synthetic examples              planned
-results/                 Aggregated, anonymised experiment results                 planned
-docs/                    Glossary, thesis outline, data access notes               done
+  baseline/pipeline.py      Outcome and penalty extraction of the baseline pipeline
+  structure.py, textutil.py Structure of a decision: type, instance, parts, review outcome
+  corpus.py, assertions.py  Streaming corpus reader; assertions of one decision
+  typology.py               Statuses, decision order, annotation schema
+  methods/                  Status resolution methods
+  annotation/               Sampling, development/test/held-out pools, second annotator
+  evaluation/               Metrics, cluster bootstrap, agreement, gold-standard handling
+  experiments/              Prediction, evaluation, corpus resolution, scenarios, scalability
+  graph/                    Read-only Neo4j access and internal graph metrics
+  corpus_stats.py           Aggregate statistics of the corpus
+scripts/                    Reference list, sampling design, number registry, figures,
+                            document build, Neo4j snapshot
+configs/                    Sampling configurations (pilot, gold standard)
+annotation/                 Annotation guidelines (English, Russian); private files ignored
+references/                 Verified sources, bibliography (BibTeX, GOST), official statistics
+results/                    Aggregated, anonymised results with date, version and command
+docs/                       Glossary, typology, thesis outline, data access notes
+tests/                      Unit tests on synthetic texts
 ```
 
 ## Data and access restrictions
 
 The corpus consists of Russian court decisions and contains personal data. **Court texts,
-extracted spans, graph dumps and annotation files with text fragments are not part of this
-repository and will not be published.** Processing of the texts is performed locally only.
+extracted spans, graph dumps, annotation files with text fragments, model answers and
+trained models are not part of this repository and will not be published.** Processing of
+the texts is performed locally only; the local LLM accepts only a loopback endpoint.
 
 What the repository does contain:
 
 - source code and configuration needed to rerun the experiments on a local copy of the data;
-- synthetic texts written for unit tests;
-- anonymised illustrative examples (no names, addresses, dates of birth or case numbers);
-- aggregated results (counts and metrics) without text fragments.
+- synthetic texts written for unit tests and artificial examples in the guidelines;
+- aggregated results (counts and metrics) without text fragments;
+- the verified reference records and the official judicial statistics used for comparison.
 
-Expected local inputs (paths are configured, never hard-coded):
+Expected local inputs (paths are passed as arguments, never hard-coded):
 
 | Input | Description |
 |---|---|
-| Neo4j database | CrimKG-RU snapshot, served read-only |
-| Document corpus | JSON Lines file, one document per line with `text` and metadata (`region`, `court`, `case_types`, `provisions`, `outcomes`, `penalty_types`) |
-| Annotation files | CSV files with assertion identifiers, offsets and status labels |
+| Document corpus | JSON Lines file, one decision per line with `text` and metadata (`region`, `court`, `case_number`, `case_types`); path in `--corpus` or `CRIMKG_CORPUS` |
+| Neo4j database | CrimKG-RU snapshot, served read-only (graph metrics only) |
+| Annotation files | written by the sampler into `annotation/private/` and filled in by annotators |
+| Models | `cointegrated/rubert-tiny2` in the local Hugging Face cache; a GGUF model served by llama.cpp or a compatible application on 127.0.0.1 |
 
-See [docs/data_access.md](docs/data_access.md) for the data schema and the reasons the data
-are not published.
+See [docs/data_access.md](docs/data_access.md) for the data schema.
 
 ## Environment
 
 - Python 3.13 (tested on Windows 10, CPU only)
-- Neo4j 2026.01 for graph access (read-only)
-- Dependencies are pinned in `pyproject.toml` as components are added; currently
-  `neo4j==6.1.0`, and `pytest` and `ruff` for development. Planned: `numpy`, `scipy`,
-  `scikit-learn`, `torch` (CPU) and `transformers` for the trainable classifier.
+- Dependencies are pinned in `pyproject.toml`: core (`neo4j`, `numpy`, `psutil`), `encoder`
+  (`torch`, `transformers`), `llm` (`llama-cpp-python`, optional), `thesis` (`python-docx`,
+  `matplotlib`, `python-pptx`), `dev` (`pytest`, `ruff`)
 
 ## Installation
 
@@ -106,7 +116,7 @@ are not published.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,encoder,thesis]"
 ```
 
 ## Running the tests
@@ -116,9 +126,28 @@ python -m pytest
 python -m ruff check .
 ```
 
-All tests use synthetic texts and run without the corpus or a database.
+All tests use synthetic texts and run without the corpus or a database; one test trains
+rubert-tiny2 for one epoch on toy data if the model is in the local cache.
 
 ## Reproducing the experiments
+
+Every command writes a results file with the time, the command and the git revision.
+
+```powershell
+$env:CRIMKG_CORPUS = "<path to corpus.jsonl>"
+python -m crimkg_assertions.corpus_stats --corpus $env:CRIMKG_CORPUS --out results/<date>_corpus_stats_v1.json
+python scripts/make_sampling_configs.py
+python -m crimkg_assertions.annotation.sample --corpus $env:CRIMKG_CORPUS --config configs/pilot_v2.json --out-dir annotation/private/pilot_v2 --manifest-copy results/<date>_pilot_v2_manifest.json
+python -m crimkg_assertions.annotation.sample --corpus $env:CRIMKG_CORPUS --config configs/gold_v1.json --out-dir annotation/private/gold_v1 --exclude-key-csv annotation/private/pilot_v2/key.csv --manifest-copy results/<date>_gold_v1_manifest.json
+python -m crimkg_assertions.annotation.second --gold-dir annotation/private/gold_v1 --config configs/gold_v1.json --out-dir annotation/private/gold_v1_second
+python -m crimkg_assertions.methods.encoder --corpus $env:CRIMKG_CORPUS --gold-dir annotation/private/gold_v1 --out models/rubert_tiny2_v1 --report results/<date>_encoder_training_v1.json
+python -m crimkg_assertions.experiments.predict --corpus $env:CRIMKG_CORPUS --key annotation/private/gold_v1/key.csv --out-dir data/predictions/gold_v1 --encoder models/rubert_tiny2_v1
+python -m crimkg_assertions.methods.llm --corpus $env:CRIMKG_CORPUS --key annotation/private/gold_v1/key.csv --backend server --model <model name> --out data/predictions/gold_v1/llm.csv --timing results/<date>_llm_timing_v1.json
+python -m crimkg_assertions.experiments.evaluate --gold-dir annotation/private/gold_v1 --predictions data/predictions/gold_v1 --second annotation/private/gold_v1_second/annotation.csv --out results/<date>_evaluation_v1.json
+python -m crimkg_assertions.experiments.resolve_corpus --corpus $env:CRIMKG_CORPUS --table data/assertion_table_v1.csv --out results/<date>_status_distribution_v1.json
+python -m crimkg_assertions.experiments.scenarios --corpus $env:CRIMKG_CORPUS --table data/assertion_table_v1.csv --out results/<date>_scenarios_v1.json
+python -m crimkg_assertions.experiments.scalability --corpus $env:CRIMKG_CORPUS --out results/<date>_scalability_v1.json
+```
 
 The graph is never queried in place. A stopped Neo4j Desktop database is dumped offline and
 loaded into an isolated local instance with authentication disabled and access limited to
@@ -126,39 +155,39 @@ loaded into an isolated local instance with authentication disabled and access l
 
 ```powershell
 .\scripts\db_snapshot.ps1 -RunId <run-id> -Step All -DbmsHome <neo4j-dbms-folder> -JavaHome <jdk-folder>
-```
-
-Internal metrics of outcome and penalty assertions are then computed with fixed read-only
-queries:
-
-```powershell
 python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --database casesv42test --out results/<date>_graph_metrics_v1.csv
 ```
 
-Planned: each further experiment will have a configuration file in `configs/`, an entry point
-and an output file in `results/` named by date and version.
+## Results available without the gold standard
+
+| File | Content |
+|---|---|
+| `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |
+| `results/20261127_status_distribution_v1.json` | statuses predicted by each method over the corpus; penalties per decision before and after |
+| `results/20261127_scenarios_v1.json` | domain scenarios before and after, with official statistics |
+| `results/20261127_scalability_v1.json` | time and memory on 10, 25, 50 and 100% of the corpus |
+| `results/20261127_*_manifest.json` | sampling frames and strata of the pilot, the gold standard and the second annotator |
+| `results/20261127_thesis_numbers_v1.json`, `results/20261127_claims_table_v1.csv` | every number of the thesis text with its source file and formula |
+| `references/summary.json` | counts of verified sources and their VAK and Scopus/WoS status |
 
 ## Related work by the author
 
 This repository continues the author's earlier research project on building a knowledge graph
 from Russian criminal court decisions:
 [dashalinear/Legal-Knowledge-Graph](https://github.com/dashalinear/Legal-Knowledge-Graph).
-That repository contains the first prototype of the extraction pipeline (rule-based
-extraction of Criminal Code articles and procedural roles) and a Streamlit demo.
-
 The evaluation of the graph that precedes this thesis is described in the paper *Evaluating
 Semantic Validity in Legal Knowledge Graph Construction: Evidence from CrimKG-RU*, accepted at
 the 2026 IEEE International Multi-Conference on Engineering, Computer and Information Sciences
 (SIBIRCON 2026). The bibliographic reference will be added when the proceedings are
-published. The present repository covers the thesis work only: assertion status
-resolution for case-outcome and penalty assertions, its evaluation and its application to the
-graph.
+published.
 
 ## License
 
 The code and documentation in this repository are released under the MIT License; see
 [LICENSE](LICENSE). The license does not cover court decisions or any data derived from
-them, which are not part of the repository.
+them, which are not part of the repository. Official judicial statistics in
+`references/official_statistics/` are public data of the Judicial Department at the Supreme
+Court of the Russian Federation, quoted with their source.
 
 ## Citation
 
