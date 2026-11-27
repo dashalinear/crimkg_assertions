@@ -167,7 +167,7 @@ python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --databas
 | `results/20261127_scenarios_v1.json` | domain scenarios before and after, with official statistics |
 | `results/20261127_scalability_v1.json` | time and memory on 10, 25, 50 and 100% of the corpus |
 | `results/20261127_*_manifest.json` | sampling frames and strata of the pilot, the gold standard and the second annotator |
-| `results/20261127_thesis_numbers_v1.json`, `results/20261127_claims_table_v1.csv` | every number of the thesis text with its source file and formula |
+| `results/20261127_thesis_numbers_v1.json` | every number of the thesis text with its source file and formula; the table that links each sentence of the text to its number is built locally by `scripts/check_numbers.py` |
 | `references/summary.json` | counts of verified sources and their VAK and Scopus/WoS status |
 
 ## Related work by the author
