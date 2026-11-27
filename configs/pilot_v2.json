@@ -1,0 +1,68 @@
+{
+  "version": "pilot_v2",
+  "purpose": "Pilot annotation: refine the typology and the guidelines (dev pool only)",
+  "seed": 20261128,
+  "sample_id_prefix": "P",
+  "max_per_document": 1,
+  "split": {
+    "seed": 20261127,
+    "test_fraction": 0.3333333333333333,
+    "heldout_regions": [
+      "26 Ставропольский край",
+      "86 Ханты-Мансийский АО-Югра",
+      "76 Ярославская область",
+      "74 Челябинская область",
+      "25 Приморский край",
+      "46 Курская область",
+      "82 Камчатский край",
+      "83 Ненецкий автономный округ",
+      "18 Удмуртская Республика",
+      "72 Тюменская область",
+      "81 Пермский край",
+      "36 Воронежская область",
+      "77 город Москва",
+      "17 Республика Тыва",
+      "19 Республика Хакасия"
+    ]
+  },
+  "scenario": {
+    "articles": [
+      "158-2",
+      "228-2"
+    ],
+    "regions": [
+      "23 Краснодарский край",
+      "24 Красноярский край",
+      "78 город Санкт-Петербург"
+    ]
+  },
+  "scenario_articles": [
+    "158-2",
+    "228-2"
+  ],
+  "stratum_fields": [
+    "pool",
+    "kind",
+    "group",
+    "cue"
+  ],
+  "context_before": 700,
+  "context_after": 400,
+  "quotas": {
+    "dev|PENALTY|FIRST_VERDICT|negcue": 7,
+    "dev|PENALTY|FIRST_VERDICT|plain": 26,
+    "dev|PENALTY|APPELLATE_RULING|negcue": 6,
+    "dev|PENALTY|APPELLATE_RULING|plain": 22,
+    "dev|PENALTY|APPELLATE_ORDER|negcue": 5,
+    "dev|PENALTY|APPELLATE_ORDER|plain": 22,
+    "dev|PENALTY|CASSATION|negcue": 3,
+    "dev|PENALTY|CASSATION|plain": 10,
+    "dev|PENALTY|OTHER|negcue": 2,
+    "dev|PENALTY|OTHER|plain": 7,
+    "dev|OUTCOME|FIRST_VERDICT|plain": 12,
+    "dev|OUTCOME|APPELLATE_RULING|plain": 10,
+    "dev|OUTCOME|APPELLATE_ORDER|plain": 8,
+    "dev|OUTCOME|CASSATION|plain": 4,
+    "dev|OUTCOME|OTHER|plain": 6
+  }
+}

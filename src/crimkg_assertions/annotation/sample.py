@@ -28,6 +28,7 @@ import html
 from pathlib import Path
 
 from crimkg_assertions import structure
+from crimkg_assertions.annotation.splits import pool_of, scenario_flag
 from crimkg_assertions.assertions import PENALTY, describe_value, extract_assertions, negation_cue
 from crimkg_assertions.corpus import iter_documents
 from crimkg_assertions.io_utils import (
@@ -68,6 +69,8 @@ KEY_COLUMNS = [
     "priority",
     "inclusion_probability",
     "design_weight",
+    "pool",
+    "scen",
     "group",
     "negation_cue",
     "h_decision_type",
@@ -116,18 +119,25 @@ def build_frame(corpus: Path, config: dict) -> tuple[list[dict], int]:
     """First pass: assertion records without text."""
     records: list[dict] = []
     n_docs = 0
-    heldout = set(config.get("heldout_regions", ()))
+    split = config.get("split")
+    heldout = set((split or {}).get("heldout_regions", config.get("heldout_regions", ())))
     articles = list(config.get("scenario_articles", ()))
+    scenario = config.get("scenario")
     for doc in iter_documents(corpus):
         n_docs += 1
         s = structure.analyze(doc.text, doc.court)
         group = structure.stratum_group(s)
+        pool = pool_of(doc.region, doc.group, split)
+        scen = scenario_flag(doc.article_parts, doc.region, scenario)
         for assertion in extract_assertions(doc.doc_id, doc.text):
             record = assertion.as_record()
+            cue = assertion.kind == PENALTY and negation_cue(doc.text, assertion.char_start)
             record.update(
+                pool=pool,
+                scen=scen,
+                cue="negcue" if cue else "plain",
                 group=group,
-                negation_cue=assertion.kind == PENALTY
-                and negation_cue(doc.text, assertion.char_start),
+                negation_cue=cue,
                 h_decision_type=s.decision_type,
                 h_instance=s.instance,
                 h_part=s.part_of(assertion.char_start) or "UNKNOWN",

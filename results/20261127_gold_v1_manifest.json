@@ -1,0 +1,797 @@
+{
+  "created_at": "2026-11-27T16:27:58.588153+00:00",
+  "typology_version": "0.2-pilot",
+  "config": {
+    "version": "gold_v1",
+    "purpose": "Gold standard: development, test in main regions, test in held-out regions",
+    "seed": 20261129,
+    "sample_id_prefix": "G",
+    "max_per_document": 2,
+    "split": {
+      "seed": 20261127,
+      "test_fraction": 0.3333333333333333,
+      "heldout_regions": [
+        "26 Ставропольский край",
+        "86 Ханты-Мансийский АО-Югра",
+        "76 Ярославская область",
+        "74 Челябинская область",
+        "25 Приморский край",
+        "46 Курская область",
+        "82 Камчатский край",
+        "83 Ненецкий автономный округ",
+        "18 Удмуртская Республика",
+        "72 Тюменская область",
+        "81 Пермский край",
+        "36 Воронежская область",
+        "77 город Москва",
+        "17 Республика Тыва",
+        "19 Республика Хакасия"
+      ]
+    },
+    "scenario": {
+      "articles": [
+        "158-2",
+        "228-2"
+      ],
+      "regions": [
+        "23 Краснодарский край",
+        "24 Красноярский край",
+        "78 город Санкт-Петербург"
+      ]
+    },
+    "scenario_articles": [
+      "158-2",
+      "228-2"
+    ],
+    "stratum_fields": [
+      "pool",
+      "kind",
+      "group",
+      "cue",
+      "scen"
+    ],
+    "context_before": 700,
+    "context_after": 400,
+    "quotas": {
+      "dev|PENALTY|FIRST_VERDICT|negcue|scenario": 7,
+      "dev|PENALTY|FIRST_VERDICT|negcue|other": 11,
+      "dev|PENALTY|FIRST_VERDICT|plain|scenario": 29,
+      "dev|PENALTY|FIRST_VERDICT|plain|other": 43,
+      "dev|PENALTY|APPELLATE_RULING|negcue|scenario": 6,
+      "dev|PENALTY|APPELLATE_RULING|negcue|other": 9,
+      "dev|PENALTY|APPELLATE_RULING|plain|scenario": 24,
+      "dev|PENALTY|APPELLATE_RULING|plain|other": 36,
+      "dev|PENALTY|APPELLATE_ORDER|negcue|scenario": 6,
+      "dev|PENALTY|APPELLATE_ORDER|negcue|other": 9,
+      "dev|PENALTY|APPELLATE_ORDER|plain|scenario": 24,
+      "dev|PENALTY|APPELLATE_ORDER|plain|other": 36,
+      "dev|PENALTY|CASSATION|negcue|scenario": 3,
+      "dev|PENALTY|CASSATION|negcue|other": 4,
+      "dev|PENALTY|CASSATION|plain|scenario": 12,
+      "dev|PENALTY|CASSATION|plain|other": 17,
+      "dev|PENALTY|OTHER|negcue|scenario": 2,
+      "dev|PENALTY|OTHER|negcue|other": 3,
+      "dev|PENALTY|OTHER|plain|scenario": 8,
+      "dev|PENALTY|OTHER|plain|other": 11,
+      "dev|OUTCOME|FIRST_VERDICT|plain|scenario": 12,
+      "dev|OUTCOME|FIRST_VERDICT|plain|other": 18,
+      "dev|OUTCOME|APPELLATE_RULING|plain|scenario": 10,
+      "dev|OUTCOME|APPELLATE_RULING|plain|other": 15,
+      "dev|OUTCOME|APPELLATE_ORDER|plain|scenario": 8,
+      "dev|OUTCOME|APPELLATE_ORDER|plain|other": 12,
+      "dev|OUTCOME|CASSATION|plain|scenario": 4,
+      "dev|OUTCOME|CASSATION|plain|other": 6,
+      "dev|OUTCOME|OTHER|plain|scenario": 6,
+      "dev|OUTCOME|OTHER|plain|other": 9,
+      "test|PENALTY|FIRST_VERDICT|negcue|scenario": 4,
+      "test|PENALTY|FIRST_VERDICT|negcue|other": 5,
+      "test|PENALTY|FIRST_VERDICT|plain|scenario": 14,
+      "test|PENALTY|FIRST_VERDICT|plain|other": 22,
+      "test|PENALTY|APPELLATE_RULING|negcue|scenario": 3,
+      "test|PENALTY|APPELLATE_RULING|negcue|other": 5,
+      "test|PENALTY|APPELLATE_RULING|plain|scenario": 12,
+      "test|PENALTY|APPELLATE_RULING|plain|other": 18,
+      "test|PENALTY|APPELLATE_ORDER|negcue|scenario": 3,
+      "test|PENALTY|APPELLATE_ORDER|negcue|other": 4,
+      "test|PENALTY|APPELLATE_ORDER|plain|scenario": 12,
+      "test|PENALTY|APPELLATE_ORDER|plain|other": 18,
+      "test|PENALTY|CASSATION|negcue|scenario": 2,
+      "test|PENALTY|CASSATION|negcue|other": 2,
+      "test|PENALTY|CASSATION|plain|scenario": 6,
+      "test|PENALTY|CASSATION|plain|other": 8,
+      "test|PENALTY|OTHER|negcue|scenario": 1,
+      "test|PENALTY|OTHER|negcue|other": 1,
+      "test|PENALTY|OTHER|plain|scenario": 4,
+      "test|PENALTY|OTHER|plain|other": 6,
+      "test|OUTCOME|FIRST_VERDICT|plain|scenario": 6,
+      "test|OUTCOME|FIRST_VERDICT|plain|other": 9,
+      "test|OUTCOME|APPELLATE_RULING|plain|scenario": 5,
+      "test|OUTCOME|APPELLATE_RULING|plain|other": 8,
+      "test|OUTCOME|APPELLATE_ORDER|plain|scenario": 4,
+      "test|OUTCOME|APPELLATE_ORDER|plain|other": 6,
+      "test|OUTCOME|CASSATION|plain|scenario": 2,
+      "test|OUTCOME|CASSATION|plain|other": 3,
+      "test|OUTCOME|OTHER|plain|scenario": 3,
+      "test|OUTCOME|OTHER|plain|other": 4,
+      "heldout|PENALTY|FIRST_VERDICT|negcue|other": 9,
+      "heldout|PENALTY|FIRST_VERDICT|plain|other": 36,
+      "heldout|PENALTY|APPELLATE_RULING|negcue|other": 8,
+      "heldout|PENALTY|APPELLATE_RULING|plain|other": 30,
+      "heldout|PENALTY|APPELLATE_ORDER|negcue|other": 7,
+      "heldout|PENALTY|APPELLATE_ORDER|plain|other": 30,
+      "heldout|PENALTY|CASSATION|negcue|other": 4,
+      "heldout|PENALTY|CASSATION|plain|other": 14,
+      "heldout|PENALTY|OTHER|negcue|other": 2,
+      "heldout|PENALTY|OTHER|plain|other": 10,
+      "heldout|OUTCOME|FIRST_VERDICT|plain|other": 15,
+      "heldout|OUTCOME|APPELLATE_RULING|plain|other": 13,
+      "heldout|OUTCOME|APPELLATE_ORDER|plain|other": 10,
+      "heldout|OUTCOME|CASSATION|plain|other": 5,
+      "heldout|OUTCOME|OTHER|plain|other": 7
+    },
+    "second_annotator": {
+      "seed": 20261130,
+      "from_test_and_heldout": 100,
+      "from_dev": 50
+    }
+  },
+  "corpus_sha256": "147b041081878a2bf5b58bff446d5e81b056fa17233aeea4ff7a22a1f1df9769",
+  "documents_in_corpus": 53760,
+  "assertions_in_frame": 67813,
+  "excluded_keys_given": 150,
+  "selected": 800,
+  "documents_selected": 761,
+  "strata": {
+    "dev|PENALTY|FIRST_VERDICT|negcue|scenario": {
+      "frame_size": 1169,
+      "quota": 7,
+      "selected": 7,
+      "deficit": 0,
+      "excluded": 2,
+      "inclusion_probability": 0.005988023952095809
+    },
+    "dev|PENALTY|FIRST_VERDICT|negcue|other": {
+      "frame_size": 1794,
+      "quota": 11,
+      "selected": 11,
+      "deficit": 0,
+      "excluded": 5,
+      "inclusion_probability": 0.006131549609810479
+    },
+    "dev|PENALTY|FIRST_VERDICT|plain|scenario": {
+      "frame_size": 1424,
+      "quota": 29,
+      "selected": 29,
+      "deficit": 0,
+      "excluded": 10,
+      "inclusion_probability": 0.020365168539325844
+    },
+    "dev|PENALTY|FIRST_VERDICT|plain|other": {
+      "frame_size": 4199,
+      "quota": 43,
+      "selected": 43,
+      "deficit": 0,
+      "excluded": 16,
+      "inclusion_probability": 0.010240533460347702
+    },
+    "dev|PENALTY|APPELLATE_RULING|negcue|scenario": {
+      "frame_size": 307,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.019543973941368076
+    },
+    "dev|PENALTY|APPELLATE_RULING|negcue|other": {
+      "frame_size": 3186,
+      "quota": 9,
+      "selected": 9,
+      "deficit": 0,
+      "excluded": 6,
+      "inclusion_probability": 0.002824858757062147
+    },
+    "dev|PENALTY|APPELLATE_RULING|plain|scenario": {
+      "frame_size": 326,
+      "quota": 24,
+      "selected": 24,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0736196319018405
+    },
+    "dev|PENALTY|APPELLATE_RULING|plain|other": {
+      "frame_size": 5952,
+      "quota": 36,
+      "selected": 36,
+      "deficit": 0,
+      "excluded": 22,
+      "inclusion_probability": 0.006048387096774193
+    },
+    "dev|PENALTY|APPELLATE_ORDER|negcue|scenario": {
+      "frame_size": 588,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 2,
+      "inclusion_probability": 0.01020408163265306
+    },
+    "dev|PENALTY|APPELLATE_ORDER|negcue|other": {
+      "frame_size": 1335,
+      "quota": 9,
+      "selected": 9,
+      "deficit": 0,
+      "excluded": 3,
+      "inclusion_probability": 0.006741573033707865
+    },
+    "dev|PENALTY|APPELLATE_ORDER|plain|scenario": {
+      "frame_size": 892,
+      "quota": 24,
+      "selected": 24,
+      "deficit": 0,
+      "excluded": 3,
+      "inclusion_probability": 0.026905829596412557
+    },
+    "dev|PENALTY|APPELLATE_ORDER|plain|other": {
+      "frame_size": 4983,
+      "quota": 36,
+      "selected": 36,
+      "deficit": 0,
+      "excluded": 19,
+      "inclusion_probability": 0.007224563515954244
+    },
+    "dev|PENALTY|CASSATION|negcue|scenario": {
+      "frame_size": 162,
+      "quota": 3,
+      "selected": 3,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.018518518518518517
+    },
+    "dev|PENALTY|CASSATION|negcue|other": {
+      "frame_size": 1010,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 3,
+      "inclusion_probability": 0.0039603960396039604
+    },
+    "dev|PENALTY|CASSATION|plain|scenario": {
+      "frame_size": 345,
+      "quota": 12,
+      "selected": 12,
+      "deficit": 0,
+      "excluded": 1,
+      "inclusion_probability": 0.034782608695652174
+    },
+    "dev|PENALTY|CASSATION|plain|other": {
+      "frame_size": 2983,
+      "quota": 17,
+      "selected": 17,
+      "deficit": 0,
+      "excluded": 9,
+      "inclusion_probability": 0.005698960777740529
+    },
+    "dev|PENALTY|OTHER|negcue|scenario": {
+      "frame_size": 14,
+      "quota": 2,
+      "selected": 2,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.14285714285714285
+    },
+    "dev|PENALTY|OTHER|negcue|other": {
+      "frame_size": 68,
+      "quota": 3,
+      "selected": 3,
+      "deficit": 0,
+      "excluded": 2,
+      "inclusion_probability": 0.04411764705882353
+    },
+    "dev|PENALTY|OTHER|plain|scenario": {
+      "frame_size": 28,
+      "quota": 8,
+      "selected": 8,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.2857142857142857
+    },
+    "dev|PENALTY|OTHER|plain|other": {
+      "frame_size": 375,
+      "quota": 11,
+      "selected": 11,
+      "deficit": 0,
+      "excluded": 7,
+      "inclusion_probability": 0.029333333333333333
+    },
+    "dev|OUTCOME|FIRST_VERDICT|plain|scenario": {
+      "frame_size": 453,
+      "quota": 12,
+      "selected": 12,
+      "deficit": 0,
+      "excluded": 2,
+      "inclusion_probability": 0.026490066225165563
+    },
+    "dev|OUTCOME|FIRST_VERDICT|plain|other": {
+      "frame_size": 1599,
+      "quota": 18,
+      "selected": 18,
+      "deficit": 0,
+      "excluded": 10,
+      "inclusion_probability": 0.01125703564727955
+    },
+    "dev|OUTCOME|APPELLATE_RULING|plain|scenario": {
+      "frame_size": 69,
+      "quota": 10,
+      "selected": 10,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.14492753623188406
+    },
+    "dev|OUTCOME|APPELLATE_RULING|plain|other": {
+      "frame_size": 1740,
+      "quota": 15,
+      "selected": 15,
+      "deficit": 0,
+      "excluded": 10,
+      "inclusion_probability": 0.008620689655172414
+    },
+    "dev|OUTCOME|APPELLATE_ORDER|plain|scenario": {
+      "frame_size": 103,
+      "quota": 8,
+      "selected": 8,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.07766990291262135
+    },
+    "dev|OUTCOME|APPELLATE_ORDER|plain|other": {
+      "frame_size": 1062,
+      "quota": 12,
+      "selected": 12,
+      "deficit": 0,
+      "excluded": 8,
+      "inclusion_probability": 0.011299435028248588
+    },
+    "dev|OUTCOME|CASSATION|plain|scenario": {
+      "frame_size": 45,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.08888888888888889
+    },
+    "dev|OUTCOME|CASSATION|plain|other": {
+      "frame_size": 607,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 4,
+      "inclusion_probability": 0.009884678747940691
+    },
+    "dev|OUTCOME|OTHER|plain|scenario": {
+      "frame_size": 81,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.07407407407407407
+    },
+    "dev|OUTCOME|OTHER|plain|other": {
+      "frame_size": 399,
+      "quota": 9,
+      "selected": 9,
+      "deficit": 0,
+      "excluded": 6,
+      "inclusion_probability": 0.022556390977443608
+    },
+    "test|PENALTY|FIRST_VERDICT|negcue|scenario": {
+      "frame_size": 497,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.008048289738430584
+    },
+    "test|PENALTY|FIRST_VERDICT|negcue|other": {
+      "frame_size": 937,
+      "quota": 5,
+      "selected": 5,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.005336179295624333
+    },
+    "test|PENALTY|FIRST_VERDICT|plain|scenario": {
+      "frame_size": 646,
+      "quota": 14,
+      "selected": 14,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.021671826625386997
+    },
+    "test|PENALTY|FIRST_VERDICT|plain|other": {
+      "frame_size": 1993,
+      "quota": 22,
+      "selected": 22,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.011038635223281485
+    },
+    "test|PENALTY|APPELLATE_RULING|negcue|scenario": {
+      "frame_size": 152,
+      "quota": 3,
+      "selected": 3,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.019736842105263157
+    },
+    "test|PENALTY|APPELLATE_RULING|negcue|other": {
+      "frame_size": 1544,
+      "quota": 5,
+      "selected": 5,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.003238341968911917
+    },
+    "test|PENALTY|APPELLATE_RULING|plain|scenario": {
+      "frame_size": 142,
+      "quota": 12,
+      "selected": 12,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.08450704225352113
+    },
+    "test|PENALTY|APPELLATE_RULING|plain|other": {
+      "frame_size": 2788,
+      "quota": 18,
+      "selected": 18,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.006456241032998565
+    },
+    "test|PENALTY|APPELLATE_ORDER|negcue|scenario": {
+      "frame_size": 340,
+      "quota": 3,
+      "selected": 3,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.008823529411764706
+    },
+    "test|PENALTY|APPELLATE_ORDER|negcue|other": {
+      "frame_size": 647,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0061823802163833074
+    },
+    "test|PENALTY|APPELLATE_ORDER|plain|scenario": {
+      "frame_size": 360,
+      "quota": 12,
+      "selected": 12,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.03333333333333333
+    },
+    "test|PENALTY|APPELLATE_ORDER|plain|other": {
+      "frame_size": 2515,
+      "quota": 18,
+      "selected": 18,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.007157057654075547
+    },
+    "test|PENALTY|CASSATION|negcue|scenario": {
+      "frame_size": 83,
+      "quota": 2,
+      "selected": 2,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.024096385542168676
+    },
+    "test|PENALTY|CASSATION|negcue|other": {
+      "frame_size": 592,
+      "quota": 2,
+      "selected": 2,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0033783783783783786
+    },
+    "test|PENALTY|CASSATION|plain|scenario": {
+      "frame_size": 173,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.03468208092485549
+    },
+    "test|PENALTY|CASSATION|plain|other": {
+      "frame_size": 1463,
+      "quota": 8,
+      "selected": 8,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.005468215994531784
+    },
+    "test|PENALTY|OTHER|negcue|scenario": {
+      "frame_size": 12,
+      "quota": 1,
+      "selected": 1,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.08333333333333333
+    },
+    "test|PENALTY|OTHER|negcue|other": {
+      "frame_size": 26,
+      "quota": 1,
+      "selected": 1,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.038461538461538464
+    },
+    "test|PENALTY|OTHER|plain|scenario": {
+      "frame_size": 17,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.23529411764705882
+    },
+    "test|PENALTY|OTHER|plain|other": {
+      "frame_size": 168,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.03571428571428571
+    },
+    "test|OUTCOME|FIRST_VERDICT|plain|scenario": {
+      "frame_size": 188,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.031914893617021274
+    },
+    "test|OUTCOME|FIRST_VERDICT|plain|other": {
+      "frame_size": 803,
+      "quota": 9,
+      "selected": 9,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0112079701120797
+    },
+    "test|OUTCOME|APPELLATE_RULING|plain|scenario": {
+      "frame_size": 35,
+      "quota": 5,
+      "selected": 5,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.14285714285714285
+    },
+    "test|OUTCOME|APPELLATE_RULING|plain|other": {
+      "frame_size": 846,
+      "quota": 8,
+      "selected": 8,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.009456264775413711
+    },
+    "test|OUTCOME|APPELLATE_ORDER|plain|scenario": {
+      "frame_size": 53,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.07547169811320754
+    },
+    "test|OUTCOME|APPELLATE_ORDER|plain|other": {
+      "frame_size": 553,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0108499095840868
+    },
+    "test|OUTCOME|CASSATION|plain|scenario": {
+      "frame_size": 18,
+      "quota": 2,
+      "selected": 2,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.1111111111111111
+    },
+    "test|OUTCOME|CASSATION|plain|other": {
+      "frame_size": 311,
+      "quota": 3,
+      "selected": 3,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.00964630225080386
+    },
+    "test|OUTCOME|OTHER|plain|scenario": {
+      "frame_size": 44,
+      "quota": 3,
+      "selected": 3,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.06818181818181818
+    },
+    "test|OUTCOME|OTHER|plain|other": {
+      "frame_size": 218,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.01834862385321101
+    },
+    "heldout|PENALTY|FIRST_VERDICT|negcue|other": {
+      "frame_size": 1491,
+      "quota": 9,
+      "selected": 9,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.006036217303822937
+    },
+    "heldout|PENALTY|FIRST_VERDICT|plain|other": {
+      "frame_size": 1915,
+      "quota": 36,
+      "selected": 36,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.018798955613577025
+    },
+    "heldout|PENALTY|APPELLATE_RULING|negcue|other": {
+      "frame_size": 805,
+      "quota": 8,
+      "selected": 8,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.009937888198757764
+    },
+    "heldout|PENALTY|APPELLATE_RULING|plain|other": {
+      "frame_size": 1561,
+      "quota": 30,
+      "selected": 30,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.019218449711723255
+    },
+    "heldout|PENALTY|APPELLATE_ORDER|negcue|other": {
+      "frame_size": 642,
+      "quota": 7,
+      "selected": 7,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.010903426791277258
+    },
+    "heldout|PENALTY|APPELLATE_ORDER|plain|other": {
+      "frame_size": 2092,
+      "quota": 30,
+      "selected": 30,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.014340344168260038
+    },
+    "heldout|PENALTY|CASSATION|negcue|other": {
+      "frame_size": 244,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.01639344262295082
+    },
+    "heldout|PENALTY|CASSATION|plain|other": {
+      "frame_size": 972,
+      "quota": 14,
+      "selected": 14,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.01440329218106996
+    },
+    "heldout|PENALTY|OTHER|negcue|other": {
+      "frame_size": 13,
+      "quota": 2,
+      "selected": 2,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.15384615384615385
+    },
+    "heldout|PENALTY|OTHER|plain|other": {
+      "frame_size": 118,
+      "quota": 10,
+      "selected": 10,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0847457627118644
+    },
+    "heldout|OUTCOME|FIRST_VERDICT|plain|other": {
+      "frame_size": 1428,
+      "quota": 15,
+      "selected": 15,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.01050420168067227
+    },
+    "heldout|OUTCOME|APPELLATE_RULING|plain|other": {
+      "frame_size": 270,
+      "quota": 13,
+      "selected": 13,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.04814814814814815
+    },
+    "heldout|OUTCOME|APPELLATE_ORDER|plain|other": {
+      "frame_size": 240,
+      "quota": 10,
+      "selected": 10,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.041666666666666664
+    },
+    "heldout|OUTCOME|CASSATION|plain|other": {
+      "frame_size": 53,
+      "quota": 5,
+      "selected": 5,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.09433962264150944
+    },
+    "heldout|OUTCOME|OTHER|plain|other": {
+      "frame_size": 357,
+      "quota": 7,
+      "selected": 7,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0196078431372549
+    }
+  },
+  "annotation_columns": {
+    "status": [
+      "IMPOSED",
+      "UPHELD",
+      "MODIFIED_OR_REVERSED",
+      "EXECUTED_SENTENCE",
+      "PRIOR_CONVICTION",
+      "PARTY_POSITION",
+      "STATUTORY_NORM",
+      "OTHER_PERSON",
+      "NEGATED",
+      "EXTRACTION_ERROR",
+      "UNCLEAR"
+    ],
+    "part": [
+      "INTRODUCTORY",
+      "DESCRIPTIVE",
+      "OPERATIVE",
+      "UNCLEAR"
+    ],
+    "value_correct": [
+      "YES",
+      "NO",
+      "NA"
+    ],
+    "final_penalty": [
+      "YES",
+      "NO",
+      "NA"
+    ],
+    "decision_type": [
+      "VERDICT",
+      "ORDER",
+      "RULING",
+      "OTHER"
+    ],
+    "instance": [
+      "FIRST",
+      "APPELLATE",
+      "CASSATION",
+      "SUPERVISORY",
+      "UNCLEAR"
+    ],
+    "review_outcome": [
+      "UPHELD",
+      "MODIFIED",
+      "REVERSED",
+      "OTHER",
+      "NA"
+    ]
+  }
+}

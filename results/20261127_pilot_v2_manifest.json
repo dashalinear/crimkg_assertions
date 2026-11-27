@@ -1,0 +1,251 @@
+{
+  "created_at": "2026-11-27T16:24:34.275132+00:00",
+  "typology_version": "0.2-pilot",
+  "config": {
+    "version": "pilot_v2",
+    "purpose": "Pilot annotation: refine the typology and the guidelines (dev pool only)",
+    "seed": 20261128,
+    "sample_id_prefix": "P",
+    "max_per_document": 1,
+    "split": {
+      "seed": 20261127,
+      "test_fraction": 0.3333333333333333,
+      "heldout_regions": [
+        "26 Ставропольский край",
+        "86 Ханты-Мансийский АО-Югра",
+        "76 Ярославская область",
+        "74 Челябинская область",
+        "25 Приморский край",
+        "46 Курская область",
+        "82 Камчатский край",
+        "83 Ненецкий автономный округ",
+        "18 Удмуртская Республика",
+        "72 Тюменская область",
+        "81 Пермский край",
+        "36 Воронежская область",
+        "77 город Москва",
+        "17 Республика Тыва",
+        "19 Республика Хакасия"
+      ]
+    },
+    "scenario": {
+      "articles": [
+        "158-2",
+        "228-2"
+      ],
+      "regions": [
+        "23 Краснодарский край",
+        "24 Красноярский край",
+        "78 город Санкт-Петербург"
+      ]
+    },
+    "scenario_articles": [
+      "158-2",
+      "228-2"
+    ],
+    "stratum_fields": [
+      "pool",
+      "kind",
+      "group",
+      "cue"
+    ],
+    "context_before": 700,
+    "context_after": 400,
+    "quotas": {
+      "dev|PENALTY|FIRST_VERDICT|negcue": 7,
+      "dev|PENALTY|FIRST_VERDICT|plain": 26,
+      "dev|PENALTY|APPELLATE_RULING|negcue": 6,
+      "dev|PENALTY|APPELLATE_RULING|plain": 22,
+      "dev|PENALTY|APPELLATE_ORDER|negcue": 5,
+      "dev|PENALTY|APPELLATE_ORDER|plain": 22,
+      "dev|PENALTY|CASSATION|negcue": 3,
+      "dev|PENALTY|CASSATION|plain": 10,
+      "dev|PENALTY|OTHER|negcue": 2,
+      "dev|PENALTY|OTHER|plain": 7,
+      "dev|OUTCOME|FIRST_VERDICT|plain": 12,
+      "dev|OUTCOME|APPELLATE_RULING|plain": 10,
+      "dev|OUTCOME|APPELLATE_ORDER|plain": 8,
+      "dev|OUTCOME|CASSATION|plain": 4,
+      "dev|OUTCOME|OTHER|plain": 6
+    }
+  },
+  "corpus_sha256": "147b041081878a2bf5b58bff446d5e81b056fa17233aeea4ff7a22a1f1df9769",
+  "documents_in_corpus": 53760,
+  "assertions_in_frame": 67813,
+  "excluded_keys_given": 0,
+  "selected": 150,
+  "documents_selected": 150,
+  "strata": {
+    "dev|PENALTY|FIRST_VERDICT|negcue": {
+      "frame_size": 2970,
+      "quota": 7,
+      "selected": 7,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0023569023569023568
+    },
+    "dev|PENALTY|FIRST_VERDICT|plain": {
+      "frame_size": 5649,
+      "quota": 26,
+      "selected": 26,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.004602584528235086
+    },
+    "dev|PENALTY|APPELLATE_RULING|negcue": {
+      "frame_size": 3499,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0017147756501857674
+    },
+    "dev|PENALTY|APPELLATE_RULING|plain": {
+      "frame_size": 6300,
+      "quota": 22,
+      "selected": 22,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.003492063492063492
+    },
+    "dev|PENALTY|APPELLATE_ORDER|negcue": {
+      "frame_size": 1928,
+      "quota": 5,
+      "selected": 5,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0025933609958506223
+    },
+    "dev|PENALTY|APPELLATE_ORDER|plain": {
+      "frame_size": 5897,
+      "quota": 22,
+      "selected": 22,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0037307105307783617
+    },
+    "dev|PENALTY|CASSATION|negcue": {
+      "frame_size": 1175,
+      "quota": 3,
+      "selected": 3,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.002553191489361702
+    },
+    "dev|PENALTY|CASSATION|plain": {
+      "frame_size": 3338,
+      "quota": 10,
+      "selected": 10,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0029958058717795086
+    },
+    "dev|PENALTY|OTHER|negcue": {
+      "frame_size": 84,
+      "quota": 2,
+      "selected": 2,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.023809523809523808
+    },
+    "dev|PENALTY|OTHER|plain": {
+      "frame_size": 410,
+      "quota": 7,
+      "selected": 7,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.01707317073170732
+    },
+    "dev|OUTCOME|FIRST_VERDICT|plain": {
+      "frame_size": 2064,
+      "quota": 12,
+      "selected": 12,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.005813953488372093
+    },
+    "dev|OUTCOME|APPELLATE_RULING|plain": {
+      "frame_size": 1819,
+      "quota": 10,
+      "selected": 10,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.005497526113249038
+    },
+    "dev|OUTCOME|APPELLATE_ORDER|plain": {
+      "frame_size": 1173,
+      "quota": 8,
+      "selected": 8,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.0068201193520886615
+    },
+    "dev|OUTCOME|CASSATION|plain": {
+      "frame_size": 656,
+      "quota": 4,
+      "selected": 4,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.006097560975609756
+    },
+    "dev|OUTCOME|OTHER|plain": {
+      "frame_size": 486,
+      "quota": 6,
+      "selected": 6,
+      "deficit": 0,
+      "excluded": 0,
+      "inclusion_probability": 0.012345679012345678
+    }
+  },
+  "annotation_columns": {
+    "status": [
+      "IMPOSED",
+      "UPHELD",
+      "MODIFIED_OR_REVERSED",
+      "EXECUTED_SENTENCE",
+      "PRIOR_CONVICTION",
+      "PARTY_POSITION",
+      "STATUTORY_NORM",
+      "OTHER_PERSON",
+      "NEGATED",
+      "EXTRACTION_ERROR",
+      "UNCLEAR"
+    ],
+    "part": [
+      "INTRODUCTORY",
+      "DESCRIPTIVE",
+      "OPERATIVE",
+      "UNCLEAR"
+    ],
+    "value_correct": [
+      "YES",
+      "NO",
+      "NA"
+    ],
+    "final_penalty": [
+      "YES",
+      "NO",
+      "NA"
+    ],
+    "decision_type": [
+      "VERDICT",
+      "ORDER",
+      "RULING",
+      "OTHER"
+    ],
+    "instance": [
+      "FIRST",
+      "APPELLATE",
+      "CASSATION",
+      "SUPERVISORY",
+      "UNCLEAR"
+    ],
+    "review_outcome": [
+      "UPHELD",
+      "MODIFIED",
+      "REVERSED",
+      "OTHER",
+      "NA"
+    ]
+  }
+}

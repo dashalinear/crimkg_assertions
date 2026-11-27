@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-11-27T16:28:15.866022+00:00",
+  "spec": {
+    "seed": 20261130,
+    "from_test_and_heldout": 100,
+    "from_dev": 50
+  },
+  "selected": 150,
+  "by_pool": {
+    "test": 50,
+    "dev": 50,
+    "heldout": 50
+  }
+}
