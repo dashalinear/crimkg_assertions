@@ -125,7 +125,7 @@ class LlamaCppBackend:
 
 
 class LocalServerBackend:
-    """A model served on this computer through an standard chat-completions HTTP endpoint.
+    """A model served on this computer through a standard chat-completions HTTP endpoint.
 
     Works with the llama.cpp server (`llama-server`), LM Studio and Ollama. Only loopback
     addresses are accepted, so that court text cannot be sent to another host.
