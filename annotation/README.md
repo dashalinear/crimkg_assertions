@@ -40,3 +40,21 @@ python -m crimkg_assertions.annotation.second --gold-dir annotation/private/gold
 | `manifest.json` | analysis only | configuration and frame sizes per stratum (copied to `results/`) |
 
 Label columns and allowed values are defined in `crimkg_assertions.typology.ANNOTATION_FIELDS`.
+
+## Annotating and checking
+
+```powershell
+# 1. Build the annotation page (written into the private folder; it embeds court text)
+python -m crimkg_assertions.annotation.tool annotation/private/pilot_v2
+# 2. Open annotation/private/pilot_v2/annotate.html in a browser, annotate, and save the
+#    labels with the export button; put annotation_labels.csv into the same folder.
+# 3. Check the labels: allowed values and the rules of the guidelines (prints ids and counts only)
+python -m crimkg_assertions.evaluation.gold annotation/private/pilot_v2 --labels-file annotation_labels.csv
+# 4. Evaluate the methods on the annotated sample
+python -m crimkg_assertions.experiments.predict --corpus <corpus.jsonl> --key annotation/private/pilot_v2/key.csv --out-dir data/predictions/pilot_v2
+python -m crimkg_assertions.experiments.evaluate --gold-dir annotation/private/pilot_v2 --labels-file annotation_labels.csv --predictions data/predictions/pilot_v2 --out results/<date>_pilot_v2_evaluation_v1.json
+```
+
+The page works offline, saves the work in the browser and exports only identifiers and labels.
+Filling `annotation.csv` in a spreadsheet editor is an alternative: the checker reads comma- or
+semicolon-separated UTF-8 files.

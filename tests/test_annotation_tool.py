@@ -1,0 +1,52 @@
+"""The annotation page is built from a sample folder and keeps the text inside the page."""
+
+import csv
+import json
+import re
+
+import pytest
+
+from crimkg_assertions.annotation import tool
+
+FIELDS = ["sample_id", "kind", "extracted_value", "context_before", "evidence",
+          "context_after", "full_text_file", "status", "part", "value_correct",
+          "final_penalty", "decision_type", "instance", "review_outcome", "comment"]
+
+
+def _sample(folder, rows):
+    folder.mkdir(parents=True)
+    with open(folder / "annotation.csv", "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({k: r.get(k, "") for k in FIELDS})
+
+
+def _payload(html: str) -> dict:
+    match = re.search(r"const DATA = (\{.*?\});\n", html, re.S)
+    return json.loads(match.group(1).replace("<\\/", "</"))
+
+
+def test_page_embeds_rows_and_prefilled_labels(tmp_path):
+    folder = tmp_path / "private" / "s"
+    _sample(folder, [
+        {"sample_id": "P001", "kind": "PENALTY", "evidence": "лишение свободы",
+         "context_after": " </script> end", "full_text_file": "texts/P001.html"},
+        {"sample_id": "P002", "kind": "OUTCOME", "status": "upheld", "part": "DESCRIPTIVE"},
+    ])
+    out = tool.build(folder)
+    html = out.read_text(encoding="utf-8")
+    assert "</script> end" not in html  # text cannot close the script element
+    data = _payload(html)
+    assert [r["sample_id"] for r in data["rows"]] == ["P001", "P002"]
+    assert data["prefilled"]["P002"]["status"] == "upheld"
+    assert "P001" not in data["prefilled"]
+    assert data["config"]["order"][0] == "EXTRACTION_ERROR"
+    assert data["config"]["order"][-1] == "IMPOSED"
+
+
+def test_page_is_refused_outside_private(tmp_path):
+    folder = tmp_path / "public"
+    _sample(folder, [{"sample_id": "P001", "kind": "PENALTY"}])
+    with pytest.raises(SystemExit):
+        tool.main([str(folder)])
