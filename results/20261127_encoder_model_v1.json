@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-11-27T16:50:32.917338+00:00",
+  "code_revision": "5e3a6ac",
+  "model": "cointegrated/rubert-tiny2",
+  "parameters_total": 29197522,
+  "parameters_encoder": 29194392,
+  "hidden_size": 312,
+  "layers": 3,
+  "attention_heads": 12,
+  "max_position_embeddings": 2048,
+  "vocabulary_with_span_markers": 83830,
+  "labels": 10,
+  "input": {
+    "left": 600,
+    "right": 300,
+    "max_length": 512
+  },
+  "training": {
+    "epochs_grid": [
+      3,
+      5,
+      8,
+      12
+    ],
+    "learning_rate": 5e-05,
+    "batch_size": 16,
+    "folds": 5,
+    "weight_decay": 0.01
+  }
+}
