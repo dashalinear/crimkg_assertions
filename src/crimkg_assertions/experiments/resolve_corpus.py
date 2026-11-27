@@ -27,7 +27,7 @@ from pathlib import Path
 from crimkg_assertions import __version__, structure
 from crimkg_assertions.assertions import PENALTY, extract_assertions, negation_cue
 from crimkg_assertions.corpus import iter_documents
-from crimkg_assertions.io_utils import console_utf8, utc_now, write_csv, write_json
+from crimkg_assertions.io_utils import code_revision, console_utf8, utc_now, write_csv, write_json
 from crimkg_assertions.methods.context_rules import ContextRules
 from crimkg_assertions.methods.simple import BaselineMethod, OperativePartRule
 from crimkg_assertions.typology import MAIN
@@ -134,6 +134,7 @@ def run(corpus: Path, table: Path | None) -> dict:
     return {
         "created_at": utc_now(),
         "code_version": __version__,
+        "code_revision": code_revision(),
         "note": "predicted statuses, not accuracy; no gold standard is used",
         "documents": docs,
         "documents_with_penalty": docs_with_penalty,
