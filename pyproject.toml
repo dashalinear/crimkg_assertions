@@ -13,9 +13,18 @@ requires-python = ">=3.13"
 authors = [{ name = "Daria Ryzhikova" }]
 dependencies = [
     "neo4j==6.1.0",
+    "numpy==2.5.5",
+    "psutil==7.2.2",
 ]
 
 [project.optional-dependencies]
+# Trainable classifier (rubert-tiny2), CPU-only build of PyTorch
+encoder = ["torch==2.15.0", "transformers==5.24.1", "safetensors==0.8.0", "tokenizers==0.23.3"]
+# Local LLM through the llama.cpp bindings (needs a C++ compiler); alternatively the
+# llama.cpp server binary is used through its local HTTP endpoint. The GGUF file is separate.
+llm = ["llama-cpp-python==0.3.38"]
+# Thesis build (Word document and figures)
+thesis = ["python-docx==1.2.0", "matplotlib==3.11.2"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
