@@ -1,0 +1,33 @@
+﻿name,status,direction,max_distance,pattern,restricted_to,note
+court_fine,EXTRACTION_ERROR,before,20,судебн\w+\s+$,subtypes: FINE,"судебный штраф (ст. 76.2, 104.4 УК РФ) is not a penalty"
+court_fine_measure,EXTRACTION_ERROR,before,120,мер\w+\s+уголовно-правового\s+характера,subtypes: FINE,
+administrative_penalty,EXTRACTION_ERROR,before,90,административн\w+,subtypes: COMPULSORY_LABOR/FINE,administrative penalty under the Code of Administrative Offences
+administrative_code,EXTRACTION_ERROR,before,250,\bкоап\b|об\s+административных\s+правонарушениях,subtypes: COMPULSORY_LABOR/FINE,
+administrative_code_after,EXTRACTION_ERROR,after,120,\bкоап\b|об\s+административных\s+правонарушениях,subtypes: COMPULSORY_LABOR/FINE,
+freedom_of_movement,EXTRACTION_ERROR,after,30,^\s+(?:передвижени|действи),subtypes: RESTRICTION_OF_FREEDOM,
+without,NEGATED,before,120,"\bбез\s+(?:назначения\s+|применения\s+)?(?:дополнительн\w+\s+(?:вид\w+\s+)?наказани\w+\s+)?(?:в\s+виде\s+)?(?:штрафа\s*(?:,|и|и\s+без|либо|или)\s*)?(?:в\s+виде\s+)?$",,без штрафа и ограничения свободы
+not_impose,NEGATED,before,160,\bне\s+(?:назнач|примен)(?!\w*(?:ется|ются)\b)\w+,,
+no_grounds,NEGATED,before,220,\b(?:оснований|необходимости|целесообразности)\s+(?:для|к|в)\s,,оснований для назначения ... не имеется
+not_impose_after,NEGATED,after,90,"^[^,;:]{0,60}\bне\s+(?:назнач|примен)(?!\w*(?:ется|ются)\b)\w+",,
+sanction,STATUTORY_NORM,before,250,\bсанкци\w+,,
+provides,STATUTORY_NORM,before,200,предусматрива\w+|\bпредусмотрен\w+|\bнаказывается\b|\bнаказуем\w+,,
+may_be_imposed,STATUTORY_NORM,before,200,(?:не\s+)?(?:может|могут)\s+быть\s+(?:назнач|замен|примен)\w+|\bназнача[ею]тся\b|\bзаменя[ею]тся\b|\bисчисля[ею]тся\b,,
+may_be_imposed_after,STATUTORY_NORM,after,150,(?:не\s+)?(?:может|могут)\s+быть\s+назнач\w+|\bзаменя[ею]тся\b|\bне\s+назнача[ею]тся\b|\bназнача[ею]тся\s+(?:лиц|только|в\s+случа),,
+in_case_of,STATUTORY_NORM,before,300,в\s+случае\s+(?:злостного\s+)?(?:уклонения|неуплаты|неисполнения|нарушения|отмены)|\bразъяснить\b,,warning about the consequences of evading the penalty
+according_to_law,STATUTORY_NORM,before,160,\b(?:согласно|по\s+смыслу|исходя\s+из\s+положений|в\s+соответствии\s+с\s+положениями)\s,zones: DESCRIPTIVE/INTRODUCTORY/UNKNOWN,
+separate_proceedings,OTHER_PERSON,before,250,выделен\w+\s+в\s+отдельное\s+производство|в\s+отношении\s+(?:иного|другого|неустановленного|установленного)\s+лица,,
+witness_or_victim_record,OTHER_PERSON,before,220,"(?:свидетел\w+|потерпевш\w+)\s+(?:\S+\s+){0,3}(?:ранее\s+)?(?:судим|осужд)",,
+asks,PARTY_POSITION,before,320,\bпрос(?:ит|ил|ила|или|ят|я|ивш\w+|ьб\w+)\b,zones: DESCRIPTIVE/OPERATIVE/UNKNOWN,
+motion,PARTY_POSITION,before,250,\bходатайств\w+,zones: DESCRIPTIVE/OPERATIVE/UNKNOWN,
+proposes,PARTY_POSITION,before,250,\bпредлага\w+|\bпредложил\w*|\bнастаива\w+|\bтребу(?:ет|ют)\b,zones: DESCRIPTIVE/OPERATIVE/UNKNOWN,
+opinion,PARTY_POSITION,before,250,"по\s+мнению|\bполага(?:ет|ют|л|ла|ли|я|вш\w+)\b|(?<!суд )(?<!коллегия )(?<!инстанции )\bсчита(?:ет|ют|я)\s*,?\s+что",zones: DESCRIPTIVE/OPERATIVE/UNKNOWN,
+appeal_text,PARTY_POSITION,before,400,\bв\s+(?:апелляционн\w+\s+|кассационн\w+\s+|надзорн\w+\s+)?(?:жалоб\w+|представлени\w+)|\bавтор\w*\s+(?:жалоб\w+|представлени\w+)|\bв\s+возражени\w+,zones: DESCRIPTIVE/OPERATIVE/UNKNOWN,
+party_speaks,PARTY_POSITION,before,320,"(?:государственн\w+\s+обвинител\w+|прокурор\w*|защитник\w*|адвокат\w*|потерпевш\w+)\s+(?:\S+\s+){0,4}(?:проси|полага|предлож|указыва|счита|поддержа|заяви)|\bв\s+прениях\b",zones: DESCRIPTIVE/OPERATIVE/UNKNOWN,
+disagrees,PARTY_POSITION,before,320,выража\w+\s+несогласие|\bне\s+соглас(?:ен|на|ны|ившись|ился|илась|аясь|ается)\b,zones: DESCRIPTIVE/OPERATIVE/UNKNOWN,
+criminal_record,PRIOR_CONVICTION,before,700,(?<!не )\bсудим\w*|\bсудимост\w+,,"ранее судим, судимость"
+previous_verdict,PRIOR_CONVICTION,before,320,"по\s+(?:предыдущ\w+|прежн\w+|перв\w+)\s+приговор\w+|\bнеотбыт\w+|\bне\s+отбыт\w+|условно-досрочн\w+|\bосвобожден\w*\s+(?:\S+\s+){0,4}(?:по\s+отбыти|условно|из\s+мест)|\bотбыва(?:л|ла|ет|вш\w+|ющ\w+)\s+наказани\w+|наказание\s+(?:отбыто|не\s+отбыто)|в\s+период\s+испытательного\s+срока|\bрецидив\w*",,the scope ends where the replacing penalty begins: заменить ... на ...
+served_after,PRIOR_CONVICTION,after,160,"^[^;.]{0,90}(?:\bосвобожден\w*|наказание\s+отбыто|снят\w*\s+с\s+учета|условно-досрочн|\bзаменен\w*\b)",,
+by_verdict_of,PRIOR_CONVICTION,before,400,"приговор\w+\s+(?:\S+\s+){0,12}?от\s+\d|\bосужден\w*\s+(?:\S+\s+){0,3}(?:приговором|\d{1,2}[.\s])|\d{1,2}\.\d{2}\.\d{4}\s+(?:года\s+|г\.\s+)?(?:\S+\s+){0,8}(?:судом|судьей|судьи)\s",first instance,in a first-instance decision a dated verdict is an earlier one
+exclude_from_verdict,MODIFIED_OR_REVERSED,before,220,\bисключить\b|\bотменить\s+(?:назначение|указание),"zones: OPERATIVE, review decisions",
+left_unchanged_after,UPHELD,after,500,остав\w+\s+без\s+изменени,"zones: OPERATIVE, review decisions",
+described_verdict,_REVIEWED,before,500,"(?:приговор\w*|постановлени\w+)\s+(?:\S+\s+){0,25}?(?:котор\w+|в\s+отношении)\s+(?:\S+\s+){0,12}?(?:осужд|признан)","zones: OPERATIVE, review decisions",

@@ -1,8 +1,8 @@
 {
  "rules": "* \"recent\" sources are scientific publications of 2022-2027; classics (cluster part B1),\n  software or model cards, legal acts and policy documents are listed but not counted;\n* a source counts as VAK only if the journal's own site or the official list states\n  inclusion; a badge on an aggregator page is recorded as secondary evidence and not counted;\n* a source counts as Scopus/WoS only if the indexing statement was opened on the journal\n  or publisher site; \"unverified\" is not counted.",
- "sources_total": 140,
+ "sources_total": 143,
  "recent_scientific_2022_2027": 99,
- "classics_tools_own": 27,
+ "classics_tools_own": 30,
  "legal_and_policy": 14,
  "vak_confirmed": 51,
  "vak_secondary_evidence_only": 4,

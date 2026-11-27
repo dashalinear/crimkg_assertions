@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "references" / "sources"
 OUT = ROOT / "references"
-CLUSTERS = ["cluster_A", "cluster_B", "cluster_C1", "cluster_C2", "cluster_D"]
+CLUSTERS = ["cluster_A", "cluster_B", "cluster_C1", "cluster_C2", "cluster_D", "cluster_F_tools"]
 ACCESSED = "27.11.2026"
 
 # Accepted for publication; not yet in IEEE Xplore (checked 2026-11-27, PROGRESS.md).
