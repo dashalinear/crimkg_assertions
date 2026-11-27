@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
     problems, uncovered, claims, literature = [], [], [], 0
     pending_total = 0
     for path in sorted(THESIS.glob("*.md")):
-        text = path.read_text(encoding="utf-8")
+        text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
         pending_total += len(PENDING.findall(text))
         for para in paragraphs(text):
             covered: set[str] = set()

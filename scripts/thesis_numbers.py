@@ -320,9 +320,20 @@ def main() -> int:
     f = f"{DATE}_scalability_v1.json"
     sl = load(f)
     if sl:
+        # The encoder was measured again without concurrent load (v2); its runs replace the
+        # encoder runs of v1, whose 50% and 100% runs overlapped with other work.
+        f2 = f"{DATE}_scalability_encoder_v2.json"
+        v2 = load(f2)
+        for run in sl["runs"]:
+            run["_source"] = f
+        if v2:
+            for run in v2["runs"]:
+                run["_source"] = f2
+            sl["runs"] = [r for r in sl["runs"] if r["method"] != "encoder"] + v2["runs"]
         for run in sl["runs"]:
             if run["repeat"] != 0:
                 continue
+            f = run["_source"]
             tag = f"{run['method']}_{int(round(run['fraction'] * 100))}"
             put(f"scal_{tag}_proc_s", round(run["processing_seconds"], 1), f,
                 f"runs[{tag}].processing_seconds")
@@ -337,13 +348,15 @@ def main() -> int:
         for run in sl["runs"]:
             if run["fraction"] == 0.1:
                 small.setdefault(run["method"], []).append(run["processing_seconds"])
+        sources = {r["method"]: r["_source"] for r in sl["runs"]}
         for method, values in small.items():
             spread = (max(values) - min(values)) / min(values) if min(values) else None
-            put(f"scal_{method}_10_spread_pct", round(100 * spread, 1), f,
+            put(f"scal_{method}_10_spread_pct", round(100 * spread, 1), sources[method],
                 "100 * (max - min) / min over repeats at 10%")
         first = {(r["method"], r["fraction"]): r for r in sl["runs"] if r["repeat"] == 0}
         for method in {r["method"] for r in sl["runs"]}:
             small, full = first.get((method, 0.1)), first.get((method, 1.0))
+            f = sources[method]
             if small and full:
                 put(f"scal_{method}_ratio_100_10",
                     round(full["processing_seconds"] / small["processing_seconds"], 1), f,
@@ -352,7 +365,13 @@ def main() -> int:
                     "processing_seconds at 100% / 60")
                 put(f"scal_{method}_100_wall_min", round(full["wall_seconds"] / 60, 1), f,
                     "wall_seconds at 100% / 60")
+        base, rules = first.get(("baseline", 1.0)), first.get(("context_rules", 1.0))
+        if base and rules:
+            put("scal_rules_minus_baseline_100_s",
+                round(rules["processing_seconds"] - base["processing_seconds"], 1),
+                f"{DATE}_scalability_v1.json", "context_rules - baseline at 100%")
         m = sl["machine"]
+        f = f"{DATE}_scalability_v1.json"
         put("machine_logical_cpus", m["logical_cpus"], f, "machine.logical_cpus")
         put("machine_memory_gib", round(m["memory_bytes"] / 2**30, 1), f, "machine.memory_bytes")
         put("machine_physical_cpus", m["physical_cpus"], f, "machine.physical_cpus")

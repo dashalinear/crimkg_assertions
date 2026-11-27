@@ -84,10 +84,14 @@ def figure_scalability() -> Path | None:
     data = load("20261127_scalability_v1.json")
     if not data:
         return None
+    encoder = load("20261127_scalability_encoder_v2.json")
+    if encoder:  # measured again without concurrent load
+        data["runs"] = [r for r in data["runs"] if r["method"] != "encoder"] + encoder["runs"]
     names = {"baseline": "Baseline pipeline", "operative_rule": "Operative-part rule",
              "context_rules": "Contextual rules", "encoder": "Classifier (rubert-tiny2)"}
     fig, ax = plt.subplots(figsize=(6.5, 3.4), dpi=300)
     markers = ["o", "s", "^", "D"]
+    ends: list[tuple[float, float]] = []
     for i, (method, label) in enumerate(names.items()):
         runs = sorted((r for r in data["runs"] if r["method"] == method and r["repeat"] == 0),
                       key=lambda r: r["fraction"])
@@ -96,8 +100,14 @@ def figure_scalability() -> Path | None:
         x = [100 * r["fraction"] for r in runs]
         y = [r["processing_seconds"] / 60 for r in runs]
         ax.plot(x, y, color=SERIES[i], linewidth=2, marker=markers[i], markersize=6, label=label)
-        ax.annotate(f"{y[-1]:.1f} min", (x[-1], y[-1]), xytext=(6, 0),
-                    textcoords="offset points", va="center", fontsize=10, color=INK)
+        ends.append((y[-1], x[-1]))
+    # end labels, moved apart vertically so that close lines do not overlap
+    placed: list[float] = []
+    for value, x_end in sorted(ends):
+        pos = max([value] + [p + 0.7 for p in placed])
+        placed.append(pos)
+        ax.annotate(f"{value:.1f} min", (x_end, value), xytext=(x_end + 3, pos),
+                    textcoords="data", va="center", fontsize=10, color=INK)
     ax.set_xticks([10, 25, 50, 100])
     ax.set_xlim(0, 115)
     ax.set_ylim(bottom=0)

@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-11-27T18:02:44.497424+00:00",
+  "code_revision": "4243c73",
+  "machine": {
+    "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "physical_cpus": 8,
+    "memory_bytes": 16312553472,
+    "python": "3.13.7",
+    "os": "Windows-10-10.0.19045-SP0"
+  },
+  "note": "encoder: inference with the pretrained encoder and an untrained head; time does not depend on the weights",
+  "command": "python -m crimkg_assertions.experiments.scalability --corpus <corpus.jsonl> --out results/20261127_scalability_encoder_v2.json",
+  "runs": [
+    {
+      "method": "encoder",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 111.94658810000328,
+      "processing_seconds": 99.30280759996458,
+      "peak_memory_bytes": 944762880,
+      "repeat": 0
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 122.67087190000166,
+      "processing_seconds": 109.71897189989613,
+      "peak_memory_bytes": 930689024,
+      "repeat": 1
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.1,
+      "documents": 5291,
+      "assertions": 6495,
+      "wall_seconds": 122.81165600000168,
+      "processing_seconds": 109.74427170006311,
+      "peak_memory_bytes": 930119680,
+      "repeat": 2
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.25,
+      "documents": 13364,
+      "assertions": 16579,
+      "wall_seconds": 205.19847839999784,
+      "processing_seconds": 193.46958920006,
+      "peak_memory_bytes": 980451328,
+      "repeat": 0
+    },
+    {
+      "method": "encoder",
+      "fraction": 0.5,
+      "documents": 26941,
+      "assertions": 33820,
+      "wall_seconds": 443.15549680000186,
+      "processing_seconds": 429.62815069979115,
+      "peak_memory_bytes": 1025003520,
+      "repeat": 0
+    },
+    {
+      "method": "encoder",
+      "fraction": 1.0,
+      "documents": 53760,
+      "assertions": 67813,
+      "wall_seconds": 780.0549599000005,
+      "processing_seconds": 767.3134104003402,
+      "peak_memory_bytes": 1044570112,
+      "repeat": 0
+    }
+  ]
+}
