@@ -35,6 +35,8 @@ REGISTRY = ROOT / "results" / "20261127_thesis_numbers_v1.json"
 CLAIMS = ROOT / "results" / "20261127_claims_table_v1.csv"
 
 COMMENT = re.compile(r"<!--\s*num:\s*(?P<keys>[^>]*?)\s*-->")
+#: Constants of the code or of the design, cited with the file that defines them.
+CODE = re.compile(r"<!--\s*(?:code|design|source):\s*(?P<path>[^>]*?)\s*-->")
 PENDING = re.compile(r"\[\[PENDING-[A-Z]+:[^\]]*\]\]")
 NUMBER = re.compile(
     r"(?<![\w.@/-])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])"
@@ -97,7 +99,17 @@ def main(argv: list[str] | None = None) -> int:
                                    entry["source"].removeprefix("../"),
                                    "formula": entry["formula"]})
                 last = match.end()
-            body = COMMENT.sub("", para)
+            last = 0
+            for match in CODE.finditer(para):
+                segment = COMMENT.sub("", CODE.sub("", para[last : match.start()]))
+                for number in NUMBER.finditer(segment):
+                    covered.add(number.group(0))
+                    claims.append({"file": f"thesis/{path.name}",
+                                   "claim": re.sub(r"\s+", " ", segment.strip())[-220:],
+                                   "key": "(constant)", "value": number.group(0),
+                                   "source": match.group("path"), "formula": "defined in source"})
+                last = match.end()
+            body = CODE.sub("", COMMENT.sub("", para))
             if body.lstrip().startswith(("#", "|", "Table ", "Figure ")):
                 continue
             for number in NUMBER.finditer(body):
@@ -108,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 if re.fullmatch(r"(19|20)\d\d", token):
                     continue
-                if "[@" in body[max(0, number.start() - 300) : number.end() + 300]:
+                if "[@" in body[max(0, number.start() - 300) : number.end() + 600]:
                     literature += 1  # a figure reported by a cited source
                     continue
                 context = body[max(0, number.start() - 60) : number.end() + 20]

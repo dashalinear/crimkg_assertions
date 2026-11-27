@@ -181,6 +181,30 @@ def main() -> int:
     put("config_heldout_regions", len(g["split"]["heldout_regions"]), f,
         "len(split.heldout_regions)")
 
+    # -- methods ---------------------------------------------------------------------------
+    f = f"{DATE}_encoder_model_v1.json"
+    em = load(f)
+    if em:
+        put("encoder_params_m", round(em["parameters_total"] / 1e6, 1), f, "parameters_total / 1e6")
+        for k in ("hidden_size", "layers", "attention_heads", "max_position_embeddings"):
+            put(f"encoder_{k}", em[k], f, k)
+        put("encoder_left", em["input"]["left"], f, "input.left")
+        put("encoder_right", em["input"]["right"], f, "input.right")
+        put("encoder_max_length", em["input"]["max_length"], f, "input.max_length")
+    f = f"{DATE}_trigger_lexicon_v1.csv"
+    path = RESULTS / f
+    if path.exists():
+        import csv
+
+        rows = list(csv.DictReader(path.read_text(encoding="utf-8-sig").splitlines()))
+        put("lexicon_triggers", len(rows), f, "rows")
+        statuses = {}
+        for r in rows:
+            statuses[r["status"]] = statuses.get(r["status"], 0) + 1
+        put("lexicon_statuses", len(statuses), f, "distinct status")
+        for k, v in statuses.items():
+            put(f"lexicon_{k.strip('_').lower()}", v, f, f"rows with status {k}")
+
     # -- references -----------------------------------------------------------------------
     f = "../references/summary.json"
     r = json.loads((ROOT / "references" / "summary.json").read_text(encoding="utf-8"))
@@ -266,6 +290,27 @@ def main() -> int:
         s4 = sc["scenario_4_final_penalty"]
         put("s4_docs", s4["appellate_decisions_that_modify_with_penalty_assertions"], f,
             "appellate_decisions_that_modify_with_penalty_assertions")
+        for label, value in s4["penalties_per_decision_before"].items():
+            put(f"s4_before_{label.replace('+', 'plus')}", value, f,
+                f"penalties_per_decision_before.{label}")
+        for label, value in s4["final_penalties_per_decision_after"].items():
+            put(f"s4_after_{label.replace('+', 'plus')}", value, f,
+                f"final_penalties_per_decision_after.{label}")
+        after = s4["final_penalties_per_decision_after"]
+        put("s4_after_2_or_more", after.get("2", 0) + after.get("3+", 0), f,
+            "final_penalties_per_decision_after: 2 + 3+")
+        put("s3_before_first_ratio_2025",
+            round(s3["before_first_instance_documents"]["share"]
+                  / s3["official_form_10_1"]["2025"]["share"], 1), f,
+            "before_first_instance share / official 2025 share")
+        put("s3_after_ratio_2025",
+            round(s3["after_first_instance_imposed"]["share"]
+                  / s3["official_form_10_1"]["2025"]["share"], 1), f,
+            "after share / official 2025 share")
+        put("s3_before_all_ratio_2025",
+            round(s3["before_all_documents"]["share"]
+                  / s3["official_form_10_1"]["2025"]["share"]), f,
+            "before_all share / official 2025 share")
         put("s4_one_before_pct", round(100 * s4["share_with_exactly_one_before"], 1), f,
             "100 * share_with_exactly_one_before")
         put("s4_one_after_pct", round(100 * s4["share_with_exactly_one_after"], 1), f,
