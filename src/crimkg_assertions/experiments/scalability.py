@@ -141,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from crimkg_assertions.io_utils import code_revision, utc_now, write_json
 
+    revision = code_revision()  # recorded before the runs, which may take an hour
     runs = []
     for method in args.methods.split(","):
         for fraction in FRACTIONS:
@@ -157,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
                       f"processing, {run['peak_memory_bytes'] / 2**20:.0f} MiB", flush=True)
     write_json(args.out, {
         "created_at": utc_now(),
-        "code_revision": code_revision(),
+        "code_revision": revision,
         "machine": {
             "processor": platform.processor(),
             "logical_cpus": psutil.cpu_count(),
