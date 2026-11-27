@@ -1,0 +1,309 @@
+"""Registry of the numbers used in the thesis text, computed from the results files.
+
+Every number in the thesis is either read directly from a results file or derived from
+such numbers by a formula given here. The registry is written to
+results/<date>_thesis_numbers_v1.json with the value, the source file and the formula of
+each entry. scripts/check_numbers.py then checks that every number marked in the text with
+an HTML comment `<!-- num: key -->` matches the registry.
+
+Usage:
+    python scripts/thesis_numbers.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+DATE = "20261127"
+OUT = RESULTS / f"{DATE}_thesis_numbers_v1.json"
+
+
+def load(name: str) -> dict | None:
+    path = RESULTS / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def pct(a: float, b: float) -> float:
+    return round(100 * a / b, 1)
+
+
+def main() -> int:
+    reg: dict[str, dict] = {}
+
+    def put(key, value, source, formula):
+        reg[key] = {"value": value, "source": source, "formula": formula}
+
+    # -- corpus statistics ---------------------------------------------------------------
+    f = f"{DATE}_corpus_stats_v1.json"
+    cs = load(f)
+    if cs:
+        h = cs["heuristic_structure"]
+        rep = cs["baseline_reproduction"]["corpus"]
+        put("documents", cs["documents"], f, "documents")
+        put("regions", len(cs["documents_by_region"]), f, "len(documents_by_region)")
+        put("courts", cs.get("courts"), f, "courts")
+        put("penalty_assertions", rep["penalty_assertions"], f, "baseline_reproduction")
+        put("outcome_assertions", rep["outcome_assertions"], f, "baseline_reproduction")
+        put("documents_with_penalty", rep["documents_with_penalty"], f, "baseline_reproduction")
+        put("assertions_total", rep["penalty_assertions"] + rep["outcome_assertions"], f,
+            "penalty_assertions + outcome_assertions")
+        put("reproduction_identical", cs["baseline_reproduction"]["identical"], f, "identical")
+        for k, v in rep["penalties_by_type"].items():
+            put(f"penalties_{k.lower()}", v, f, f"penalties_by_type.{k}")
+        for k, v in rep["outcomes_by_type"].items():
+            put(f"outcomes_{k.lower()}", v, f, f"outcomes_by_type.{k}")
+        put("acquittal_share_of_outcomes_pct",
+            pct(rep["outcomes_by_type"]["ACQUITTAL"], rep["outcome_assertions"]), f,
+            "100 * ACQUITTAL / outcome_assertions")
+        lengths = cs["text_length_chars"]
+        put("text_length_median", lengths["median"], f, "text_length_chars.median")
+        put("text_length_p90", lengths["p90"], f, "text_length_chars.p90")
+        for k, v in h["documents_by_group"].items():
+            put(f"docs_group_{k.lower()}", v, f, f"documents_by_group.{k}")
+        for k, v in h["documents_by_court_level"].items():
+            put(f"docs_court_{k}", v, f, f"documents_by_court_level.{k}")
+        for k, v in h["documents_by_instance"].items():
+            put(f"docs_instance_{k.lower()}", v, f, f"documents_by_instance.{k}")
+        markers = h["documents_by_markers"]
+        no_op = markers.get("no_operative+established", 0) + markers.get(
+            "no_operative+no_established", 0)
+        put("docs_without_operative_marker", no_op, f, "documents_by_markers no_operative*")
+        put("docs_without_operative_marker_pct", pct(no_op, cs["documents"]), f,
+            "100 * docs_without_operative_marker / documents")
+        for k, v in h["review_decisions_by_outcome"].items():
+            put(f"review_docs_{k.lower()}", v, f, f"review_decisions_by_outcome.{k}")
+        review_total = sum(h["review_decisions_by_outcome"].values())
+        put("review_docs_total", review_total, f, "sum(review_decisions_by_outcome)")
+        for k, v in h["review_decisions_by_reviewed_decision"].items():
+            put(f"review_docs_reviewing_{k.lower()}", v, f,
+                f"review_decisions_by_reviewed_decision.{k}")
+        for inst, parts in h["penalties_by_instance_and_part"].items():
+            total = sum(parts.values())
+            put(f"penalties_{inst.lower()}_total", total, f,
+                f"sum(penalties_by_instance_and_part.{inst})")
+            for part, v in parts.items():
+                put(f"penalties_{inst.lower()}_{part.lower()}", v, f,
+                    f"penalties_by_instance_and_part.{inst}.{part}")
+                put(f"penalties_{inst.lower()}_{part.lower()}_pct", pct(v, total), f,
+                    f"100 * {part} / total of {inst}")
+        for inst, parts in h["outcomes_by_instance_and_part"].items():
+            total = sum(parts.values())
+            put(f"outcomes_{inst.lower()}_total", total, f,
+                f"sum(outcomes_by_instance_and_part.{inst})")
+            for part, v in parts.items():
+                put(f"outcomes_{inst.lower()}_{part.lower()}", v, f,
+                    f"outcomes_by_instance_and_part.{inst}.{part}")
+                put(f"outcomes_{inst.lower()}_{part.lower()}_pct", pct(v, total), f,
+                    f"100 * {part} / total of {inst}")
+        acq = h["outcomes_by_type_and_group"]["ACQUITTAL"]
+        conv = h["outcomes_by_type_and_group"]["CONVICTION"]
+        fv_total = sum(v.get("FIRST_VERDICT", 0) for v in h["outcomes_by_type_and_group"].values())
+        put("acquittals_first_verdict", acq.get("FIRST_VERDICT", 0), f,
+            "outcomes_by_type_and_group.ACQUITTAL.FIRST_VERDICT")
+        put("outcomes_first_verdict_total", fv_total, f, "sum over types, FIRST_VERDICT")
+        put("acquittals_first_verdict_pct", pct(acq.get("FIRST_VERDICT", 0), fv_total), f,
+            "100 * acquittals_first_verdict / outcomes_first_verdict_total")
+        put("acquittals_appellate_ruling", acq.get("APPELLATE_RULING", 0), f,
+            "outcomes_by_type_and_group.ACQUITTAL.APPELLATE_RULING")
+        put("acquittals_outside_first_verdict", rep["outcomes_by_type"]["ACQUITTAL"]
+            - acq.get("FIRST_VERDICT", 0), f, "ACQUITTAL - acquittals_first_verdict")
+        put("convictions_first_verdict", conv.get("FIRST_VERDICT", 0), f,
+            "outcomes_by_type_and_group.CONVICTION.FIRST_VERDICT")
+        ppd = cs["penalties_per_document_with_penalty"]
+        put("penalties_per_document_mean", round(ppd["mean"], 2), f, "mean")
+        dist = ppd["distribution"]
+        many = sum(v for k, v in dist.items() if k != "1")
+        put("docs_more_than_one_penalty", many, f, "sum(distribution) - distribution['1']")
+        put("docs_more_than_one_penalty_pct", pct(many, sum(dist.values())), f,
+            "100 * docs_more_than_one_penalty / documents_with_penalty")
+        put("docs_ten_or_more_penalties", dist.get("10", 0), f, "distribution['10']")
+        neg = cs["negation_cue"]
+        put("negation_cue_total", neg["total"], f, "negation_cue.total")
+        put("negation_cue_pct_of_penalties", pct(neg["total"], rep["penalty_assertions"]), f,
+            "100 * negation_cue.total / penalty_assertions")
+        put("negation_cue_pct_of_restriction",
+            pct(neg["total"], rep["penalties_by_type"]["RESTRICTION_OF_FREEDOM"]), f,
+            "100 * negation_cue.total / RESTRICTION_OF_FREEDOM")
+        put("months_read_as_years", cs["baseline_value_indicator"]["assertions"], f,
+            "baseline_value_indicator.assertions")
+        put("srok_mentions", cs["baseline_recall_indicator"]["mentions"], f,
+            "baseline_recall_indicator.mentions")
+        put("srok_documents", cs["baseline_recall_indicator"]["documents"], f,
+            "baseline_recall_indicator.documents")
+        sc = cs["scenario_cells"]["documents_with_penalty"]
+        for cell in ("158-2", "228-2"):
+            put(f"scenario_{cell}_docs_with_penalty", sum(sc.get(cell, {}).values()), f,
+                f"sum(scenario_cells.documents_with_penalty.{cell})")
+            for region, v in sc.get(cell, {}).items():
+                code = region.split()[0]
+                put(f"scenario_{cell}_docs_with_penalty_r{code}", v, f,
+                    f"scenario_cells.documents_with_penalty.{cell}.{region}")
+        for region, v in cs["documents_by_region"].items():
+            put(f"docs_region_{region.split()[0]}", v, f, f"documents_by_region.{region}")
+
+    # -- samples ---------------------------------------------------------------------------
+    for name, prefix in (("pilot_v2", "pilot"), ("gold_v1", "gold")):
+        f = f"{DATE}_{name}_manifest.json"
+        m = load(f)
+        if not m:
+            continue
+        put(f"{prefix}_selected", m["selected"], f, "selected")
+        put(f"{prefix}_documents", m["documents_selected"], f, "documents_selected")
+        put(f"{prefix}_strata", len(m["strata"]), f, "len(strata)")
+        put(f"{prefix}_frame", m["assertions_in_frame"], f, "assertions_in_frame")
+        pools: dict[str, list[int]] = {}
+        for key, s in m["strata"].items():
+            p = key.split("|")[0]
+            pools.setdefault(p, [0, 0])
+            pools[p][0] += s["frame_size"]
+            pools[p][1] += s["selected"]
+        for p, (frame, selected) in pools.items():
+            put(f"{prefix}_{p}_frame", frame, f, f"sum(frame_size) of pool {p}")
+            put(f"{prefix}_{p}_selected", selected, f, f"sum(selected) of pool {p}")
+    f = f"{DATE}_gold_v1_second_manifest.json"
+    m = load(f)
+    if m:
+        put("second_selected", m["selected"], f, "selected")
+        for p, v in m["by_pool"].items():
+            put(f"second_{p}", v, f, f"by_pool.{p}")
+
+    # -- sampling design ------------------------------------------------------------------
+    f = "../configs/gold_v1.json"
+    g = json.loads((ROOT / "configs" / "gold_v1.json").read_text(encoding="utf-8"))
+    put("config_context_before", g["context_before"], f, "context_before")
+    put("config_context_after", g["context_after"], f, "context_after")
+    put("config_max_per_document", g["max_per_document"], f, "max_per_document")
+    put("config_small_region_threshold", g["split"]["small_region_threshold"], f,
+        "split.small_region_threshold")
+    put("config_heldout_regions", len(g["split"]["heldout_regions"]), f,
+        "len(split.heldout_regions)")
+
+    # -- references -----------------------------------------------------------------------
+    f = "../references/summary.json"
+    r = json.loads((ROOT / "references" / "summary.json").read_text(encoding="utf-8"))
+    for k in ("sources_total", "recent_scientific_2022_2027", "vak_confirmed",
+              "scopus_wos_confirmed", "legal_and_policy", "classics_tools_own"):
+        put(f"refs_{k}", r[k], f, k)
+    put("refs_vak_pct", round(100 * r["vak_share"], 1), f, "100 * vak_share")
+    put("refs_scopus_pct", round(100 * r["scopus_wos_share"], 1), f, "100 * scopus_wos_share")
+
+    # -- status distribution --------------------------------------------------------------
+    f = f"{DATE}_status_distribution_v1.json"
+    sd = load(f)
+    if sd:
+        main = sd["main_penalties_per_document"]
+        for method in ("baseline", "operative_rule", "context_rules", "context_rules_final"):
+            a = main[method]["all"]
+            put(f"ppd_{method}_mean", round(a["mean"], 2), f, f"{method}.all.mean")
+            put(f"ppd_{method}_docs", a["documents"], f, f"{method}.all.documents")
+            put(f"ppd_{method}_assertions", a["assertions"], f, f"{method}.all.assertions")
+            put(f"ppd_{method}_multi_pct", round(100 * a["share_with_more_than_one"], 1), f,
+                f"100 * {method}.all.share_with_more_than_one")
+            put(f"ppd_{method}_docs_without_main",
+                main[method]["documents_with_penalty_and_no_main_penalty"], f,
+                f"{method}.documents_with_penalty_and_no_main_penalty")
+        totals: dict[str, dict[str, int]] = {}
+        for method, groups in sd["status_by_method_and_group"].items():
+            for statuses in groups.values():
+                for status, v in statuses.items():
+                    totals.setdefault(method, {}).setdefault(status, 0)
+                    totals[method][status] += v
+        for method, statuses in totals.items():
+            n = sum(statuses.values())
+            for status, v in statuses.items():
+                put(f"status_{method}_{status.lower()}", v, f, f"sum over groups of {status}")
+                put(f"status_{method}_{status.lower()}_pct", pct(v, n), f, f"100 * {status} / all")
+        put("status_assertions", sd["assertions"], f, "assertions")
+        rules = sd["context_rules_fired"]
+        defaults = sum(v for k, v in rules.items() if k.startswith("default:"))
+        put("rules_default_fired", defaults, f, "sum of default:* rules")
+        put("rules_trigger_fired", sd["assertions"] - defaults, f, "assertions - defaults")
+        put("rules_trigger_pct", pct(sd["assertions"] - defaults, sd["assertions"]), f,
+            "100 * rules_trigger_fired / assertions")
+        put("rules_distinct_fired", len(rules), f, "len(context_rules_fired)")
+        for k in ("without", "asks", "criminal_record", "provides", "previous_verdict"):
+            put(f"rule_{k}", rules.get(k, 0), f, f"context_rules_fired.{k}")
+
+    # -- scenarios -------------------------------------------------------------------------
+    f = f"{DATE}_scenarios_v1.json"
+    sc = load(f)
+    if sc:
+        s1 = sc["scenario_1_penalties_158_2"]
+        for variant in ("before_all_assertions", "after_imposed_final",
+                        "after_imposed_final_or_upheld"):
+            v = s1[variant]
+            put(f"s1_{variant}_n", v["assertions"], f, f"{variant}.assertions")
+            put(f"s1_{variant}_docs", v["documents"], f, f"{variant}.documents")
+            put(f"s1_{variant}_tv", round(v["total_variation_to_official"], 3), f,
+                f"{variant}.total_variation_to_official")
+            for k, x in v["shares"].items():
+                put(f"s1_{variant}_{k}_pct", None if x is None else round(100 * x, 1), f,
+                    f"100 * {variant}.shares.{k}")
+        for k, x in s1["official_form_10_3_2025_shares"].items():
+            put(f"s1_official_{k}_pct", round(100 * x, 1), f, f"100 * official shares.{k}")
+        s2 = sc["scenario_2_appellate_review"]
+        put("s2_docs", s2["appellate_decisions_on_verdicts"], f, "appellate_decisions_on_verdicts")
+        for k, x in s2["shares"].items():
+            put(f"s2_{k.lower()}_pct", round(100 * x, 1), f, f"100 * shares.{k}")
+        for year, v in s2["official_form_6"].items():
+            for k, x in v.items():
+                put(f"s2_official_{year}_{k}_pct", round(100 * x, 1), f,
+                    f"100 * official_form_6.{year}.{k}")
+        s3 = sc["scenario_3_acquittals"]
+        for variant in ("before_all_documents", "before_first_instance_documents",
+                        "after_first_instance_imposed"):
+            v = s3[variant]
+            put(f"s3_{variant}_acq", v["acquittal"], f, f"{variant}.acquittal")
+            put(f"s3_{variant}_conv", v["conviction"], f, f"{variant}.conviction")
+            put(f"s3_{variant}_pct", None if v["share"] is None else round(100 * v["share"], 2),
+                f, f"100 * {variant}.share")
+        for year, v in s3["official_form_10_1"].items():
+            put(f"s3_official_{year}_pct", round(100 * v["share"], 3), f,
+                f"100 * official_form_10_1.{year}.share")
+        s4 = sc["scenario_4_final_penalty"]
+        put("s4_docs", s4["appellate_decisions_that_modify_with_penalty_assertions"], f,
+            "appellate_decisions_that_modify_with_penalty_assertions")
+        put("s4_one_before_pct", round(100 * s4["share_with_exactly_one_before"], 1), f,
+            "100 * share_with_exactly_one_before")
+        put("s4_one_after_pct", round(100 * s4["share_with_exactly_one_after"], 1), f,
+            "100 * share_with_exactly_one_after")
+
+    # -- scalability ----------------------------------------------------------------------
+    f = f"{DATE}_scalability_v1.json"
+    sl = load(f)
+    if sl:
+        for run in sl["runs"]:
+            if run["repeat"] != 0:
+                continue
+            tag = f"{run['method']}_{int(round(run['fraction'] * 100))}"
+            put(f"scal_{tag}_proc_s", round(run["processing_seconds"], 1), f,
+                f"runs[{tag}].processing_seconds")
+            put(f"scal_{tag}_wall_s", round(run["wall_seconds"], 1), f,
+                f"runs[{tag}].wall_seconds")
+            put(f"scal_{tag}_mem_mib", round(run["peak_memory_bytes"] / 2**20), f,
+                f"runs[{tag}].peak_memory_bytes / 2**20")
+            put(f"scal_{tag}_assertions", run["assertions"], f, f"runs[{tag}].assertions")
+            put(f"scal_{tag}_per_s", round(run["assertions"] / run["processing_seconds"]), f,
+                "assertions / processing_seconds")
+        small = {}
+        for run in sl["runs"]:
+            if run["fraction"] == 0.1:
+                small.setdefault(run["method"], []).append(run["processing_seconds"])
+        for method, values in small.items():
+            spread = (max(values) - min(values)) / min(values) if min(values) else None
+            put(f"scal_{method}_10_spread_pct", round(100 * spread, 1), f,
+                "100 * (max - min) / min over repeats at 10%")
+        m = sl["machine"]
+        put("machine_logical_cpus", m["logical_cpus"], f, "machine.logical_cpus")
+        put("machine_memory_gib", round(m["memory_bytes"] / 2**30, 1), f, "machine.memory_bytes")
+
+    OUT.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(reg)} numbers -> {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

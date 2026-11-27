@@ -42,7 +42,13 @@ HELDOUT_REGIONS = [
     "17 Республика Тыва",
     "19 Республика Хакасия",
 ]
-SPLIT = {"seed": 20261127, "test_fraction": 1 / 3, "heldout_regions": HELDOUT_REGIONS}
+SMALL_REGION_THRESHOLD = 400
+SPLIT = {
+    "seed": 20261127,
+    "test_fraction": 1 / 3,
+    "heldout_regions": HELDOUT_REGIONS,
+    "small_region_threshold": SMALL_REGION_THRESHOLD,
+}
 SCENARIO = {
     "articles": ["158-2", "228-2"],
     "regions": ["23 Краснодарский край", "24 Красноярский край", "78 город Санкт-Петербург"],
