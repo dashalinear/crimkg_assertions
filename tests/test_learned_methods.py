@@ -62,6 +62,34 @@ def test_local_server_backend_refuses_remote_hosts():
     assert llm.LocalServerBackend("m").url.startswith("http://127.0.0.1")
 
 
+def test_local_server_backend_ignores_proxy_settings(monkeypatch):
+    """A local server is called directly even when HTTP_PROXY points elsewhere."""
+    import http.server
+    import json
+    import threading
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):  # noqa: N802
+            self.rfile.read(int(self.headers["Content-Length"]))
+            body = json.dumps({"choices": [{"message": {"content": '{"status": "IMPOSED"}'}}]})
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(body.encode())
+
+        def log_message(self, *args):
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.handle_request, daemon=True).start()
+    monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:9")  # nothing listens there
+    monkeypatch.delenv("NO_PROXY", raising=False)
+    monkeypatch.delenv("no_proxy", raising=False)
+    url = f"http://127.0.0.1:{server.server_port}/v1/chat/completions"
+    assert llm.LocalServerBackend("m", url)("system", "user") == '{"status": "IMPOSED"}'
+    server.server_close()
+
+
 def test_llm_method_uses_cache(tmp_path):
     calls = []
 

@@ -153,7 +153,9 @@ class LocalServerBackend:
         request = urllib.request.Request(
             self.url, data=body, headers={"Content-Type": "application/json"}
         )
-        with urllib.request.urlopen(request, timeout=600) as response:  # noqa: S310
+        # No proxy, whatever HTTP_PROXY says: the request goes straight to the local server.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(request, timeout=600) as response:  # noqa: S310
             data = json.loads(response.read().decode("utf-8"))
         return data["choices"][0]["message"]["content"] or ""
 
@@ -247,11 +249,28 @@ def make_backend(kind: str, model: str, url: str | None = None):
     raise ValueError(kind)
 
 
+def server_memory(pid: int | None) -> dict | None:
+    """Current and peak memory of the server process (peak is reported on Windows only)."""
+    if not pid:
+        return None
+    import psutil
+
+    info = psutil.Process(pid).memory_info()
+    return {"pid": pid, "rss_bytes": info.rss, "peak_bytes": getattr(info, "peak_wset", None)}
+
+
 def main(argv: list[str] | None = None) -> int:
     from crimkg_assertions import structure as st
     from crimkg_assertions.assertions import extract_assertions
     from crimkg_assertions.corpus import iter_documents
-    from crimkg_assertions.io_utils import console_utf8, read_csv, utc_now, write_csv, write_json
+    from crimkg_assertions.io_utils import (
+        code_revision,
+        console_utf8,
+        read_csv,
+        utc_now,
+        write_csv,
+        write_json,
+    )
 
     console_utf8()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -266,6 +285,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timing", required=True, type=Path)
     parser.add_argument("--cache", type=Path, default=Path("data/llm_cache/answers.jsonl"))
     parser.add_argument("--limit", type=int, help="only the first N assertions (timing runs)")
+    parser.add_argument("--server-pid", type=int,
+                        help="process id of the local server, to record its peak memory")
+    parser.add_argument("--runtime", default="",
+                        help="runtime and build of the server, recorded in the timing file")
     args = parser.parse_args(argv)
 
     import psutil
@@ -297,6 +320,9 @@ def main(argv: list[str] | None = None) -> int:
         "inference_seconds": method.seconds,
         "seconds_per_call": method.seconds / method.calls if method.calls else None,
         "peak_rss_bytes": psutil.Process().memory_info().rss,
+        "server": server_memory(args.server_pid),
+        "runtime": args.runtime,
+        "code_revision": code_revision(),
         "unclear_answers": sum(r["status"] == UNCLEAR for r in rows),
     })
     print(f"{len(rows)} assertions, {method.calls} model calls")
