@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-02T09:07:29.984090+00:00",
+  "backend": "server",
+  "model": "qwen2.5-7b-instruct",
+  "prompt_version": "llm_prompt_v1",
+  "assertions": 150,
+  "model_calls": 150,
+  "model_load_seconds": 0.010592099999939819,
+  "inference_seconds": 2619.5567639999963,
+  "seconds_per_call": 17.463711759999974,
+  "peak_rss_bytes": 47087616,
+  "server": {
+    "pid": 27620,
+    "rss_bytes": 8612954112,
+    "peak_bytes": 8891777024
+  },
+  "runtime": "llama.cpp b12849 (commit 84250b88e), win-cpu-x64, ctx 4096, 8 threads, 1 slot; timing run with an empty cache: every assertion is a model call; no other heavy process",
+  "code_revision": "56d63a4",
+  "unclear_answers": 0
+}
