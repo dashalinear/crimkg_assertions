@@ -222,6 +222,7 @@ class LLMMethod:
         self.name = name
         self.calls = 0
         self.seconds = 0.0
+        self.durations: list[float] = []
 
     def predict(self, text: str, structure: Structure, assertions: Sequence[Assertion]):
         out = []
@@ -232,7 +233,9 @@ class LLMMethod:
             if answer is None:
                 t0 = time.perf_counter()
                 answer = self.backend(SYSTEM, prompt)
-                self.seconds += time.perf_counter() - t0
+                elapsed = time.perf_counter() - t0
+                self.seconds += elapsed
+                self.durations.append(elapsed)
                 self.calls += 1
                 self.cache.put(key, answer)
             out.append(Prediction(parse_answer(answer), "llm"))
@@ -247,6 +250,18 @@ def make_backend(kind: str, model: str, url: str | None = None):
     if kind == "transformers":
         return TransformersBackend(model)
     raise ValueError(kind)
+
+
+def duration_quantiles(durations: Sequence[float]) -> dict | None:
+    """Minimum, median, 90th percentile and maximum of the call durations, in seconds."""
+    if not durations:
+        return None
+    ordered = sorted(durations)
+
+    def q(share: float) -> float:
+        return ordered[min(len(ordered) - 1, int(share * (len(ordered) - 1) + 0.5))]
+
+    return {"min": ordered[0], "median": q(0.5), "p90": q(0.9), "max": ordered[-1]}
 
 
 def server_memory(pid: int | None) -> dict | None:
@@ -319,6 +334,7 @@ def main(argv: list[str] | None = None) -> int:
         "model_load_seconds": load_seconds,
         "inference_seconds": method.seconds,
         "seconds_per_call": method.seconds / method.calls if method.calls else None,
+        "seconds_per_call_quantiles": duration_quantiles(method.durations),
         "peak_rss_bytes": psutil.Process().memory_info().rss,
         "server": server_memory(args.server_pid),
         "runtime": args.runtime,

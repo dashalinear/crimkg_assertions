@@ -108,3 +108,9 @@ def test_llm_method_uses_cache(tmp_path):
     again = llm.LLMMethod(Fake(), llm.Cache(tmp_path / "cache.jsonl")).predict(TEXT, s, assertions)
     assert [p.status for p in first] == [p.status for p in again] == ["IMPOSED"] * len(assertions)
     assert len(calls) == len(assertions)
+
+
+def test_duration_quantiles():
+    q = llm.duration_quantiles([5.0, 1.0, 3.0, 2.0, 4.0])
+    assert q == {"min": 1.0, "median": 3.0, "p90": 5.0, "max": 5.0}
+    assert llm.duration_quantiles([]) is None
