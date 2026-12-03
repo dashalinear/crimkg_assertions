@@ -1,6 +1,6 @@
 # Annotation guidelines: status of outcome and penalty assertions
 
-Version 0.2-pilot, revision 3 (2026-12-03). Typology: [docs/typology.md](../docs/typology.md).
+Version 0.2-pilot, revision 4 (2026-12-03). Typology: [docs/typology.md](../docs/typology.md).
 All examples below are artificial. They were written for these guidelines, imitate the
 wording of court decisions and contain no real names, courts or case details.
 
@@ -203,6 +203,9 @@ execution is conditional; the `conditional` flag is checked through `value_corre
 | The same penalty extracted twice (overlapping spans) | both rows get the same status; note «duplicate» in `comment` |
 | Outcome "conviction" extracted from «обвинительный приговор» in an appellate ruling | the conviction of the lower court: `UPHELD` or `MODIFIED_OR_REVERSED` |
 | Text is cut off or the operative part is missing | judge from the available text; if impossible, `UNCLEAR` |
+| The review court repeats a penalty without changing its type or size («считать осуждённым к …») | `UPHELD` |
+| A penalty or an outcome named in a quotation of the law | `STATUTORY_NORM`. Step 1 applies only if the span names no criminal penalty or outcome at all |
+| «Орган, осуществляющий надзор за отбыванием наказания в виде **ограничения свободы**» (the supervising body) | `STATUTORY_NORM`: a formula of Art. 53 CC that does not state an imposition |
 
 ### 5.1. Execution of a sentence
 
@@ -232,7 +235,8 @@ execution is conditional; the `conditional` flag is checked through `value_corre
   separates these decisions by date.
 * `review_outcome`: for decisions issued on review, the outcome for the reviewed decision
   as a whole (`MODIFIED` if it is reversed in part and upheld in the rest); `NA` for
-  first-instance decisions.
+  first-instance decisions. Judge the operative part as a whole, not its first formula: «оставить
+  без изменения, исключить ссылку на …» is `MODIFIED`.
 
 ## 7. Procedure
 
