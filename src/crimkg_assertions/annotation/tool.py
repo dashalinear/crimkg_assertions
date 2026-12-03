@@ -35,6 +35,8 @@ from crimkg_assertions.typology import (
 
 OUTPUT = "annotate.html"
 LABELS = "annotation_labels.csv"
+#: Answers of a training sample (see `training.py`); real samples have no such file.
+ANSWERS = "answers.json"
 SHOWN = ("sample_id", "kind", "extracted_value", "context_before", "evidence",
          "context_after", "full_text_file")
 
@@ -75,7 +77,8 @@ VALUE_HINTS = {
 }
 
 
-def page(rows: list[dict], prefilled: dict[str, dict], signature: str) -> str:
+def page(rows: list[dict], prefilled: dict[str, dict], signature: str,
+         answers: dict[str, dict] | None = None) -> str:
     data = [{k: r.get(k, "") for k in SHOWN} for r in rows]
     config = {
         "signature": signature,
@@ -88,7 +91,8 @@ def page(rows: list[dict], prefilled: dict[str, dict], signature: str) -> str:
         "hints": VALUE_HINTS,
         "labelsFile": LABELS,
     }
-    payload = json.dumps({"rows": data, "prefilled": prefilled, "config": config},
+    payload = json.dumps({"rows": data, "prefilled": prefilled, "config": config,
+                          "answers": answers or {}},
                          ensure_ascii=False).replace("</", "<\\/")
     return TEMPLATE.replace("/*DATA*/null", payload)
 
@@ -106,7 +110,10 @@ def build(folder: Path) -> Path:
     ids = "|".join(r["sample_id"] for r in rows)
     signature = hashlib.sha256(f"{folder.resolve().name}|{ids}".encode()).hexdigest()[:16]
     out = folder / OUTPUT
-    out.write_text(page(rows, prefilled, signature), encoding="utf-8")
+    answers_file = folder / ANSWERS
+    answers = (json.loads(answers_file.read_text(encoding="utf-8"))
+               if answers_file.exists() else None)
+    out.write_text(page(rows, prefilled, signature, answers), encoding="utf-8")
     return out
 
 
@@ -180,6 +187,7 @@ progress { width: 160px; }
     <div class="field"><label>Комментарий (обязателен для UNCLEAR, удобен для всего
       необычного)<textarea id="comment" rows="3"></textarea></label></div>
     <div id="checks"></div>
+    <div id="answer"></div>
     <p class="meta">Клавиши: 1–9, 0 — статус по порядку дерева решений, U — UNCLEAR;
       &rarr; / &larr; — следующая / предыдущая. Работа сохраняется в браузере автоматически;
       файл меток сохраняйте кнопкой вверху хотя бы раз в час.</p>
@@ -192,7 +200,8 @@ const COLS = [...Object.keys(C.fields), "comment"];
 let labels = {};
 try { labels = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { labels = {}; }
 for (const [id, v] of Object.entries(DATA.prefilled)) if (!labels[id]) labels[id] = v;
-let i = 0;
+let i = 0, first = {};
+try { first = JSON.parse(localStorage.getItem(STORE + "-first") || "{}"); } catch (e) { first = {}; }
 const $ = (id) => document.getElementById(id);
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function cur() { const id = ROWS[i].sample_id; return labels[id] || (labels[id] = {}); }
@@ -244,7 +253,7 @@ function render() {
   $("comment").value = lab.comment || "";
   document.querySelectorAll("input[name=status]").forEach((el) => el.onchange = () => { setStatus(el.value); });
   document.querySelectorAll("select[data-col]").forEach((el) => el.onchange = () => { cur()[el.dataset.col] = el.value; changed(); });
-  checks();
+  checks(); renderAnswer(false);
 }
 function setStatus(s) {
   const lab = cur(), row = ROWS[i]; lab.status = s;
@@ -264,6 +273,24 @@ function checks() {
   $("checks").innerHTML = cur().status ? (w.length ? w.map((x) => `<div class="warn">${esc(x)}</div>`).join("") : '<div class="ok">Строка заполнена по правилам.</div>') : "";
   const done = ROWS.filter((r) => (labels[r.sample_id] || {}).status).length;
   $("progress").value = done / ROWS.length; $("done").textContent = done + " / " + ROWS.length;
+}
+function renderAnswer(show) {
+  const id = ROWS[i].sample_id, key = (DATA.answers || {})[id], box = $("answer"), lab = cur();
+  if (!key) { box.innerHTML = ""; return; }
+  if (!show) {
+    box.innerHTML = '<p><button id="check" class="primary">Проверить ответ</button></p>';
+    $("check").onclick = () => renderAnswer(true);
+    return;
+  }
+  if (!lab.status) { box.insertAdjacentHTML("beforeend", '<div class="warn">Сначала выберите статус.</div>'); return; }
+  if (!(id in first)) { first[id] = lab.status === key.status; try { localStorage.setItem(STORE + "-first", JSON.stringify(first)); } catch (e) {} }
+  const wrong = Object.keys(C.fields).filter((c) => lab[c] !== key[c]);
+  const name = (c) => c === "status" ? "Статус" : C.captions[c];
+  const done = Object.keys(first).length, right = Object.values(first).filter(Boolean).length;
+  box.innerHTML = (wrong.length
+    ? wrong.map((c) => `<div class="warn">${name(c)}: у вас ${esc(lab[c] || "пусто")}, правильно ${key[c]}</div>`).join("")
+    : '<div class="ok">Всё верно.</div>')
+    + `<p>${esc(key.why)}</p><p class="meta">Статус с первого раза: ${right} из ${done}.</p>`;
 }
 function go(k) { i = Math.max(0, Math.min(ROWS.length - 1, k)); render(); window.scrollTo(0, 0); }
 $("prev").onclick = () => go(i - 1);

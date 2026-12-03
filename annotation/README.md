@@ -41,6 +41,16 @@ python -m crimkg_assertions.annotation.second --gold-dir annotation/private/gold
 
 Label columns and allowed values are defined in `crimkg_assertions.typology.ANNOTATION_FIELDS`.
 
+## Training
+
+`examples/training_ru.json` holds 20 artificial decisions with answers and explanations. They
+contain no court text and are never evaluated. Build the page and open
+`annotation/private/training/annotate.html`:
+
+```powershell
+python -m crimkg_assertions.annotation.training
+```
+
 ## Annotating and checking
 
 ```powershell
