@@ -1,6 +1,6 @@
 # Annotation guidelines: status of outcome and penalty assertions
 
-Version 0.2-pilot, revision 4 (2026-12-03). Typology: [docs/typology.md](../docs/typology.md).
+Version 0.2-pilot, revision 5, candidate for version 1.0 (2026-12-03). Typology: [docs/typology.md](../docs/typology.md).
 All examples below are artificial. They were written for these guidelines, imitate the
 wording of court decisions and contain no real names, courts or case details.
 
@@ -203,11 +203,20 @@ execution is conditional; the `conditional` flag is checked through `value_corre
 | The same penalty extracted twice (overlapping spans) | both rows get the same status; note «duplicate» in `comment` |
 | Outcome "conviction" extracted from «обвинительный приговор» in an appellate ruling | the conviction of the lower court: `UPHELD` or `MODIFIED_OR_REVERSED` |
 | Text is cut off or the operative part is missing | judge from the available text; if impossible, `UNCLEAR` |
-| The review court repeats a penalty without changing its type or size («считать осуждённым к …») | `UPHELD` |
+| The review court repeats a penalty without changing its type or size («считать осуждённым к …») | `UPHELD`; if the offence is also requalified, the new penalty is `IMPOSED` |
+| «Без ограничения свободы» in a verdict that is reversed | `NEGATED`: this step comes first |
+| Another person convicted by the same reviewed verdict who did not appeal | as for the others, by the review outcome, not `OTHER_PERSON` |
+| The text only says that the law allows or does not forbid the penalty for this person | `STATUTORY_NORM` |
+| Convicted and at once released from the penalty under an amnesty | `IMPOSED`; `[амнистия]` (amnesty) in `comment` |
+| A decision of another court is appended after the signature and contains the span | `UNCLEAR`; `[приписка]` (appended text) in `comment` |
+| Two decisions follow one another in one file | fill in the fields for the decision that contains the span |
 | A penalty or an outcome named in a quotation of the law | `STATUTORY_NORM`. Step 1 applies only if the span names no criminal penalty or outcome at all |
 | «Орган, осуществляющий надзор за отбыванием наказания в виде **ограничения свободы**» (the supervising body) | `STATUTORY_NORM`: a formula of Art. 53 CC that does not state an imposition |
 
 ### 5.1. Execution of a sentence
+
+This table takes precedence over the order of the tree: it decides between `EXECUTED_SENTENCE`
+and `PRIOR_CONVICTION`.
 
 | What the span contains | Status |
 |---|---|
@@ -230,7 +239,8 @@ execution is conditional; the `conditional` flag is checked through `value_corre
 * `final_penalty`: `YES` for the penalty to be served after aggregation, `NO` for the
   penalty of a single offence that is then aggregated, `NA` for all statuses other than
   `IMPOSED` and for outcomes.
-* `decision_type`, `instance`: from the heading of the decision. A cassation ruling issued
+* `decision_type`, `instance`: from the heading of the decision. A district court that reviews a
+  verdict of a justice of the peace is `APPELLATE`. An abridged account of a decision is `OTHER`. A cassation ruling issued
   before 2013 is also `CASSATION`, although cassation was then the second instance; the code
   separates these decisions by date.
 * `review_outcome`: for decisions issued on review, the outcome for the reviewed decision
