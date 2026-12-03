@@ -50,3 +50,16 @@ def test_page_is_refused_outside_private(tmp_path):
     _sample(folder, [{"sample_id": "P001", "kind": "PENALTY"}])
     with pytest.raises(SystemExit):
         tool.main([str(folder)])
+
+
+def test_page_with_the_first_rows_of_one_pool(tmp_path):
+    folder = tmp_path / "private" / "s"
+    _sample(folder, [{"sample_id": f"G{i}", "kind": "PENALTY"} for i in range(6)])
+    with open(folder / "key.csv", "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["sample_id", "pool"])
+        writer.writerows([f"G{i}", "dev" if i % 2 else "test"] for i in range(6))
+    out = tool.build(folder, pool="dev", limit=2)
+    assert out.name == "annotate_dev_2.html"
+    rows = _payload(out.read_text(encoding="utf-8"))["rows"]
+    assert [r["sample_id"] for r in rows] == ["G1", "G3"]

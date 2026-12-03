@@ -97,8 +97,13 @@ def page(rows: list[dict], prefilled: dict[str, dict], signature: str,
     return TEMPLATE.replace("/*DATA*/null", payload)
 
 
-def build(folder: Path) -> Path:
+def build(folder: Path, pool: str | None = None, limit: int | None = None) -> Path:
+    """Write the page; `pool` and `limit` give a page with the first rows of one pool."""
     rows = read_csv(folder / "annotation.csv")
+    if pool:
+        pools = {k["sample_id"]: k["pool"] for k in read_csv(folder / "key.csv")}
+        rows = [r for r in rows if pools[r["sample_id"]] == pool]
+    rows = rows[:limit]
     columns = [*ANNOTATION_FIELDS, "comment"]
     prefilled = {}
     for source in (folder / "annotation.csv", folder / LABELS):
@@ -109,7 +114,8 @@ def build(folder: Path) -> Path:
                     prefilled[r["sample_id"]] = values
     ids = "|".join(r["sample_id"] for r in rows)
     signature = hashlib.sha256(f"{folder.resolve().name}|{ids}".encode()).hexdigest()[:16]
-    out = folder / OUTPUT
+    name = OUTPUT if not (pool or limit) else f"annotate_{pool or 'all'}_{len(rows)}.html"
+    out = folder / name
     answers_file = folder / ANSWERS
     answers = (json.loads(answers_file.read_text(encoding="utf-8"))
                if answers_file.exists() else None)
@@ -121,10 +127,12 @@ def main(argv: list[str] | None = None) -> int:
     console_utf8()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", type=Path, help="sample folder with annotation.csv")
+    parser.add_argument("--pool", choices=("dev", "test", "heldout"))
+    parser.add_argument("--limit", type=int, help="only the first N rows")
     args = parser.parse_args(argv)
     if "private" not in args.folder.resolve().parts:
         raise SystemExit("the page embeds court text: the folder must be under a private/ path")
-    out = build(args.folder)
+    out = build(args.folder, args.pool, args.limit)
     print(f"written: {out} (open it in a browser; export saves {LABELS})")
     return 0
 
