@@ -58,3 +58,12 @@ def test_iter_documents(tmp_path):
     assert docs[0].article_parts == (("228", "2"),)
     assert docs[0].group == docs[1].group  # one court case, two decisions
     assert [d.doc_id for d in corpus.iter_documents(path, doc_ids={"b"})] == ["b"]
+
+
+def test_registration_year_of_a_case_number():
+    from crimkg_assertions.corpus import registration_year
+
+    assert registration_year("1-23/2015") == 2015
+    assert registration_year("22-4567/13") == 2013
+    assert registration_year("22К-12/2011 (22К-345/2010;)") == 2011
+    assert registration_year("без номера") is None

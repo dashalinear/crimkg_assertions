@@ -18,6 +18,9 @@ from pathlib import Path
 
 CORPUS_ENV = "CRIMKG_CORPUS"
 
+#: Year in a case number: four digits after a slash, else two digits after the last slash.
+_CASE_YEAR = re.compile(r"/20(?P<year>[0-2]\d)(?!\d)")
+_CASE_YEAR_SHORT = re.compile(r"/(?P<year>[0-2]\d)(?!\d)(?!.*/)")
 _ARTICLE = re.compile(r"Статья\s+(?P<article>\d+(?:\.\d+)?)(?:\s+Часть\s+(?P<part>\d+(?:\.\d+)?))?")
 
 
@@ -29,6 +32,7 @@ class Document:
     case_types: tuple[str, ...]
     text: str
     group: str
+    year: int | None = None
 
     @property
     def article_parts(self) -> tuple[tuple[str, str], ...]:
@@ -48,6 +52,17 @@ def parse_case_type(case_type: str) -> tuple[str, str] | None:
     if not match:
         return None
     return match.group("article"), match.group("part") or ""
+
+
+def registration_year(case_number: str) -> int | None:
+    """Year of registration in a case number: '1-23/2015' or '22-456/15' gives 2015.
+
+    A case registered again keeps its earlier number in brackets ('1-12/2016 (1-345/2015;)');
+    the first number is the current one.
+    """
+    number = case_number or ""
+    match = _CASE_YEAR.search(number) or _CASE_YEAR_SHORT.search(number)
+    return 2000 + int(match.group("year")) if match else None
 
 
 def group_key(court: str, case_number: str) -> str:
@@ -95,4 +110,5 @@ def iter_documents(
                 case_types=tuple(raw.get("case_types") or ()),
                 text=raw.get("text") or "",
                 group=group_key(raw.get("court") or "", raw.get("case_number") or doc_id),
+                year=registration_year(raw.get("case_number") or ""),
             )
