@@ -1,6 +1,6 @@
 # Annotation guidelines: status of outcome and penalty assertions
 
-Version 0.2-pilot (2026-11-27). Typology: [docs/typology.md](../docs/typology.md).
+Version 0.2-pilot, revision 2 (2026-12-03). Typology: [docs/typology.md](../docs/typology.md).
 All examples below are artificial. They were written for these guidelines, imitate the
 wording of court decisions and contain no real names, courts or case details.
 
@@ -41,7 +41,9 @@ mentions the outcome or penalty. Do not guess from the context window alone.
 
 ## 3. Decision tree
 
-Ask the questions in this order and stop at the first "yes".
+Ask the questions in this order and stop at the first "yes". The order settles cases in which
+two answers are true at once. If the text does not show whether an answer is true, the order does
+not help: use `UNCLEAR`, not the status that stands higher.
 
 | Step | Question | Status |
 |---|---|---|
@@ -58,84 +60,31 @@ Ask the questions in this order and stop at the first "yes".
 
 ## 4. Statuses with examples
 
-### `IMPOSED`
+The statuses follow the order of the decision tree (Section 3). On the annotation page, keys
+1–9 stand for steps 1–9 and key 0 for step 10.
 
-The court of this decision decides the outcome or imposes the penalty.
+### `EXTRACTION_ERROR`
 
-> «Признать А. виновным в совершении преступления, предусмотренного п. «в» ч. 2 ст. 158
-> УК РФ, и назначить ему наказание в виде **обязательных работ** на срок 300 часов.»
-> *(Find A. guilty under Art. 158(2)(c) CC RF and impose compulsory labour of 300 hours.)*
+The span is not a criminal penalty or a case outcome.
 
-Also `IMPOSED`: a new penalty imposed by an appellate court («приговор изменить, назначить
-… **лишение свободы на 1 год**»); the penalty for each offence before aggregation; the final
-penalty after Art. 69 or 70 CC; a conditional conviction (the penalty is imposed, its
-execution is conditional; the `conditional` flag is checked through `value_correct`).
+> «… прекратить уголовное дело с назначением меры уголовно-правового характера в виде
+> **судебного штрафа**.» *(… terminate the case with a court fine as a measure under criminal
+> law.)* — the court fine is not a penalty (Art. 104.4 CC RF); the termination itself, if
+> extracted, is `IMPOSED`.
 
-### `UPHELD`
+> «… привлечен к административной ответственности в виде **административного штрафа**.»
 
-The penalty or outcome of the decision under review, which stays in force.
+A wrong size (for example, 6 months read as 6 years) is **not** an extraction error: set
+`value_correct = NO` and choose the status as usual.
 
-> «Приговором Энского районного суда А. осужден по ч. 2 ст. 228 УК РФ к **лишению свободы
-> на 3 года** … Приговор оставить без изменения, апелляционную жалобу — без удовлетворения.»
-> *(By the verdict of the district court A. was sentenced to 3 years of imprisonment … The
-> verdict is upheld, the appeal is dismissed.)*
+### `NEGATED`
 
-If the appellate court modifies the verdict in one respect only (for example, changes the
-regime of the colony), penalties not affected by the change stay `UPHELD`.
+The text says the penalty is not imposed or the outcome does not take place.
 
-### `MODIFIED_OR_REVERSED`
+> «… без **ограничения свободы**.» *(… without restriction of freedom.)*
 
-The penalty or outcome of the decision under review that no longer stands.
-
-> «Приговор изменить: смягчить назначенное А. наказание в виде **лишения свободы на 3
-> года** до 2 лет 6 месяцев.»
-> *(The verdict is modified: the imprisonment of 3 years imposed on A. is reduced to 2
-> years 6 months.)* — the 3 years are `MODIFIED_OR_REVERSED`, the 2 years 6 months
-> are `IMPOSED`.
-
-Also: everything retold from a verdict that is reversed in full; a penalty that the
-appellate court «исключает».
-
-### `EXECUTED_SENTENCE`
-
-The penalty of the verdict being executed, in an order on execution matters (parole,
-replacement of the unserved part, revocation of a conditional conviction, set-off).
-
-> «Рассмотрев представление уголовно-исполнительной инспекции в отношении Б., осужденного
-> приговором от 01.02.2020 к **исправительным работам** на срок 1 год, суд постановил:
-> заменить неотбытую часть наказания лишением свободы на 2 месяца.»
-> *(Considering the submission concerning B., sentenced to corrective labour for 1 year,
-> the court ordered to replace the unserved part with imprisonment for 2 months.)* — the
-> corrective labour is `EXECUTED_SENTENCE`; the 2 months of imprisonment are `IMPOSED`.
-
-In an appellate decision on such an order, the penalty of the executed verdict is also
-`EXECUTED_SENTENCE`; the decision of the lower court on execution is `UPHELD` or
-`MODIFIED_OR_REVERSED`.
-
-### `PRIOR_CONVICTION`
-
-A conviction in another, earlier case, mentioned as part of the criminal record.
-
-> «Б., ранее судимый: 12.03.2018 Энским городским судом по ч. 1 ст. 161 УК РФ к **лишению
-> свободы на 1 год**, освобожден по отбытии наказания …»
-> *(B., previously convicted on 12.03.2018 under Art. 161(1) CC RF to 1 year of
-> imprisonment, released after serving the penalty …)*
-
-If the earlier verdict is aggregated with the current one under Art. 70 CC, the earlier
-penalty is still `PRIOR_CONVICTION`; the aggregated final penalty is `IMPOSED`.
-
-### `PARTY_POSITION`
-
-A request, proposal or argument of a party or another participant.
-
-> «Государственный обвинитель просил назначить подсудимому наказание в виде **лишения
-> свободы на 4 года**.» *(The public prosecutor asked for 4 years of imprisonment.)*
-
-> «В апелляционной жалобе осужденный просит заменить наказание на **штраф**.»
-> *(In the appeal the convicted person asks to replace the penalty with a fine.)*
-
-The court's own rejection of the request does not change the status of the requested
-penalty.
+> «Оснований для назначения дополнительного наказания в виде **штрафа** суд не находит.»
+> *(The court finds no grounds for an additional fine.)*
 
 ### `STATUTORY_NORM`
 
@@ -159,28 +108,82 @@ A person who is not a defendant or convicted person in this decision.
 Co-defendants tried in the same decision are not other persons: their penalties are
 `IMPOSED`, `UPHELD` and so on.
 
-### `NEGATED`
+### `PARTY_POSITION`
 
-The text says the penalty is not imposed or the outcome does not take place.
+A request, proposal or argument of a party or another participant.
 
-> «… без **ограничения свободы**.» *(… without restriction of freedom.)*
+> «Государственный обвинитель просил назначить подсудимому наказание в виде **лишения
+> свободы на 4 года**.» *(The public prosecutor asked for 4 years of imprisonment.)*
 
-> «Оснований для назначения дополнительного наказания в виде **штрафа** суд не находит.»
-> *(The court finds no grounds for an additional fine.)*
+> «В апелляционной жалобе осужденный просит заменить наказание на **штраф**.»
+> *(In the appeal the convicted person asks to replace the penalty with a fine.)*
 
-### `EXTRACTION_ERROR`
+The court's own rejection of the request does not change the status of the requested
+penalty.
 
-The span is not a criminal penalty or a case outcome.
+### `PRIOR_CONVICTION`
 
-> «… прекратить уголовное дело с назначением меры уголовно-правового характера в виде
-> **судебного штрафа**.» *(… terminate the case with a court fine as a measure under criminal
-> law.)* — the court fine is not a penalty (Art. 104.4 CC RF); the termination itself, if
-> extracted, is `IMPOSED`.
+A conviction in another, earlier case, mentioned as part of the criminal record.
 
-> «… привлечен к административной ответственности в виде **административного штрафа**.»
+> «Б., ранее судимый: 12.03.2018 Энским городским судом по ч. 1 ст. 161 УК РФ к **лишению
+> свободы на 1 год**, освобожден по отбытии наказания …»
+> *(B., previously convicted on 12.03.2018 under Art. 161(1) CC RF to 1 year of
+> imprisonment, released after serving the penalty …)*
 
-A wrong size (for example, 6 months read as 6 years) is **not** an extraction error: set
-`value_correct = NO` and choose the status as usual.
+If the earlier verdict is aggregated with the current one under Art. 70 CC, the earlier
+penalty is still `PRIOR_CONVICTION`; the aggregated final penalty is `IMPOSED`.
+
+### `EXECUTED_SENTENCE`
+
+The penalty of the verdict being executed, in an order on execution matters (parole,
+replacement of the unserved part, revocation of a conditional conviction, set-off).
+
+> «Рассмотрев представление уголовно-исполнительной инспекции в отношении Б., осужденного
+> приговором от 01.02.2020 к **исправительным работам** на срок 1 год, суд постановил:
+> заменить неотбытую часть наказания лишением свободы на 2 месяца.»
+> *(Considering the submission concerning B., sentenced to corrective labour for 1 year,
+> the court ordered to replace the unserved part with imprisonment for 2 months.)* — the
+> corrective labour is `EXECUTED_SENTENCE`; the 2 months of imprisonment are `IMPOSED`.
+
+All cases of sentence execution are collected in Section 5.1.
+
+### `MODIFIED_OR_REVERSED`
+
+The penalty or outcome of the decision under review that no longer stands.
+
+> «Приговор изменить: смягчить назначенное А. наказание в виде **лишения свободы на 3
+> года** до 2 лет 6 месяцев.»
+> *(The verdict is modified: the imprisonment of 3 years imposed on A. is reduced to 2
+> years 6 months.)* — the 3 years are `MODIFIED_OR_REVERSED`, the 2 years 6 months
+> are `IMPOSED`.
+
+Also: everything retold from a verdict that is reversed in full; a penalty that the
+appellate court «исключает».
+
+### `UPHELD`
+
+The penalty or outcome of the decision under review, which stays in force.
+
+> «Приговором Энского районного суда А. осужден по ч. 2 ст. 228 УК РФ к **лишению свободы
+> на 3 года** … Приговор оставить без изменения, апелляционную жалобу — без удовлетворения.»
+> *(By the verdict of the district court A. was sentenced to 3 years of imprisonment … The
+> verdict is upheld, the appeal is dismissed.)*
+
+If the appellate court modifies the verdict in one respect only (for example, changes the
+regime of the colony), penalties not affected by the change stay `UPHELD`.
+
+### `IMPOSED`
+
+The court of this decision decides the outcome or imposes the penalty.
+
+> «Признать А. виновным в совершении преступления, предусмотренного п. «в» ч. 2 ст. 158
+> УК РФ, и назначить ему наказание в виде **обязательных работ** на срок 300 часов.»
+> *(Find A. guilty under Art. 158(2)(c) CC RF and impose compulsory labour of 300 hours.)*
+
+Also `IMPOSED`: a new penalty imposed by an appellate court («приговор изменить, назначить
+… **лишение свободы на 1 год**»); the penalty for each offence before aggregation; the final
+penalty after Art. 69 or 70 CC; a conditional conviction (the penalty is imposed, its
+execution is conditional; the `conditional` flag is checked through `value_correct`).
 
 ## 5. Borderline cases
 
@@ -189,13 +192,25 @@ A wrong size (for example, 6 months read as 6 years) is **not** an extraction er
 | Appellate decision retells the verdict and modifies only the regime of the colony | penalties: `UPHELD`; note in `comment` |
 | Appellate decision reverses the verdict and delivers its own verdict | old penalties: `MODIFIED_OR_REVERSED`; new ones: `IMPOSED` |
 | Cassation decision retells both the verdict and the appellate decision | follow the decision under review in cassation: the latest one; penalties of the verdict changed on appeal are `MODIFIED_OR_REVERSED` if the cassation court does not restore them |
-| Court refuses a request for parole | the executed penalty: `EXECUTED_SENTENCE`; the requested parole is not an assertion |
+| Execution of a sentence: parole, replacement, revocation of a conditional conviction | Section 5.1 |
+| Convicted on one charge and acquitted on another in the same verdict | both outcomes: `IMPOSED`; `[частичное оправдание]` (partial acquittal) in `comment` |
 | «Назначить наказание … условно с испытательным сроком» | `IMPOSED`; conditional execution does not change the status |
 | Penalty in the court's reasoning: «суд считает необходимым назначить лишение свободы» | `IMPOSED` if it is the penalty that is then imposed; otherwise `UNCLEAR` with a comment |
 | Several defendants, penalty of a co-defendant | the same status as for the defendant |
 | The same penalty extracted twice (overlapping spans) | both rows get the same status; note «duplicate» in `comment` |
 | Outcome "conviction" extracted from «обвинительный приговор» in an appellate ruling | the conviction of the lower court: `UPHELD` or `MODIFIED_OR_REVERSED` |
 | Text is cut off or the operative part is missing | judge from the available text; if impossible, `UNCLEAR` |
+
+### 5.1. Execution of a sentence
+
+| What the span contains | Status |
+|---|---|
+| The penalty of the verdict being executed, whether the request is granted or refused | `EXECUTED_SENTENCE` |
+| The same penalty sent to actual serving when a conditional conviction is revoked | `EXECUTED_SENTENCE` |
+| A new penalty by which this court replaces the earlier one | `IMPOSED` |
+| Review of such an order: the penalty of the executed verdict | `EXECUTED_SENTENCE` |
+| Review of such an order: the penalty introduced by the order itself | `UPHELD` or `MODIFIED_OR_REVERSED` |
+| A new verdict revokes an earlier conditional conviction (Art. 74, 70 CC): the earlier penalty | `PRIOR_CONVICTION` |
 
 ## 6. Auxiliary columns
 
