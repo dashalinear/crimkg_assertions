@@ -1,6 +1,6 @@
 # Annotation guidelines: status of outcome and penalty assertions
 
-Version 0.2-pilot, revision 2 (2026-12-03). Typology: [docs/typology.md](../docs/typology.md).
+Version 0.2-pilot, revision 3 (2026-12-03). Typology: [docs/typology.md](../docs/typology.md).
 All examples below are artificial. They were written for these guidelines, imitate the
 wording of court decisions and contain no real names, courts or case details.
 
@@ -119,7 +119,9 @@ A request, proposal or argument of a party or another participant.
 > *(In the appeal the convicted person asks to replace the penalty with a fine.)*
 
 The court's own rejection of the request does not change the status of the requested
-penalty.
+penalty. A penalty named inside an argument («считает 3 года лишения свободы чрезмерно
+суровыми», *considers 3 years of imprisonment too severe*) is also `PARTY_POSITION`, although
+it was really imposed: the party is speaking.
 
 ### `PRIOR_CONVICTION`
 
@@ -157,8 +159,9 @@ The penalty or outcome of the decision under review that no longer stands.
 > years 6 months.)* — the 3 years are `MODIFIED_OR_REVERSED`, the 2 years 6 months
 > are `IMPOSED`.
 
-Also: everything retold from a verdict that is reversed in full; a penalty that the
-appellate court «исключает».
+Also: everything retold from a verdict that is reversed in full; a penalty of the
+reviewed verdict that the court «исключает». An excluded prior conviction stays
+`PRIOR_CONVICTION`, because that step of the tree comes first.
 
 ### `UPHELD`
 
@@ -207,6 +210,7 @@ execution is conditional; the `conditional` flag is checked through `value_corre
 |---|---|
 | The penalty of the verdict being executed, whether the request is granted or refused | `EXECUTED_SENTENCE` |
 | The same penalty sent to actual serving when a conditional conviction is revoked | `EXECUTED_SENTENCE` |
+| A verdict is brought into line with a new law (Art. 10 CC): the earlier penalty | `EXECUTED_SENTENCE` |
 | A new penalty by which this court replaces the earlier one | `IMPOSED` |
 | Review of such an order: the penalty of the executed verdict | `EXECUTED_SENTENCE` |
 | Review of such an order: the penalty introduced by the order itself | `UPHELD` or `MODIFIED_OR_REVERSED` |
@@ -219,11 +223,13 @@ execution is conditional; the `conditional` flag is checked through `value_corre
   Use `UNCLEAR` if the markers are absent.
 * `value_correct`: `YES` if the type and size of the penalty (term, amount, conditional
   flag) or the outcome type are extracted correctly, `NO` otherwise, `NA` for
-  `EXTRACTION_ERROR`.
+  `EXTRACTION_ERROR`. Only what is shown is judged: a correct type shown without a term is `YES`.
 * `final_penalty`: `YES` for the penalty to be served after aggregation, `NO` for the
   penalty of a single offence that is then aggregated, `NA` for all statuses other than
   `IMPOSED` and for outcomes.
-* `decision_type`, `instance`: from the heading of the decision.
+* `decision_type`, `instance`: from the heading of the decision. A cassation ruling issued
+  before 2013 is also `CASSATION`, although cassation was then the second instance; the code
+  separates these decisions by date.
 * `review_outcome`: for decisions issued on review, the outcome for the reviewed decision
   as a whole (`MODIFIED` if it is reversed in part and upheld in the rest); `NA` for
   first-instance decisions.
