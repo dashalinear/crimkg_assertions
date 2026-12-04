@@ -98,7 +98,7 @@ def nir_deck() -> None:
         "(«без ограничения свободы»)",
         f"Penalties per decision with a penalty: {n('ppd_baseline_mean')}",
         f"Acquittals: {n('s3_before_all_documents_pct')}% over the graph vs "
-        f"{n('s3_official_2025_pct')}% in official statistics (2025)",
+        f"{n('s3_official_public_pct')}% in official statistics (2010–2016)",
     ], "1:30–3:00. Figure: part of the decision that contains the assertion.",
         "figure_2_1_parts.png")
     slide(prs, "Typology of assertion statuses", [
@@ -179,7 +179,7 @@ def main() -> int:
         f"{n('negation_cue_pct_of_penalties')}% of all penalty assertions are negated "
         "(«без ограничения свободы»)",
         f"Share of acquittals over the graph: {n('s3_before_all_documents_pct')}% vs "
-        f"{n('s3_official_2025_pct')}% in official statistics (2025)",
+        f"{n('s3_official_public_pct')}% in official statistics (2010–2016)",
     ], "0:30–2:00. Why the graph gives wrong answers; artificial example.")
     slide(prs, "Objective, tasks and hypotheses", [
         "Objective: increase the reliability of outcome and penalty assertions by "
@@ -239,7 +239,7 @@ def main() -> int:
         f"Art. 158(2): distance to official distribution {n('s1_before_all_assertions_tv')} → "
         f"{n('s1_after_imposed_final_or_upheld_tv')}",
         f"Acquittals: {n('s3_before_all_documents_pct')}% → "
-        f"{n('s3_after_first_instance_imposed_pct')}% (official {n('s3_official_2025_pct')}%)",
+        f"{n('s3_after_first_instance_imposed_pct')}% (official {n('s3_official_public_pct')}%)",
         "PENDING: comparison with the gold standard (H5)",
     ], "11:30–13:00.", "figure_5_1_scenario1.png")
     slide(prs, "Statements for defence", [

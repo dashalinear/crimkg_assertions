@@ -1,0 +1,344 @@
+{
+  "created_at": "2026-12-04T10:44:18.711285+00:00",
+  "code_revision": "1346b95",
+  "method_after": "context_rules (no gold standard used)",
+  "official_source": "references/official_statistics/cdep_2010_2016_v1.csv",
+  "scenario_1_penalties_158_2": {
+    "official_form_10_3_shares": {
+      "imprisonment": 0.3268625559638635,
+      "conditional_imprisonment": 0.35754092123873804,
+      "correctional_labor": 0.06291680846736085,
+      "compulsory_labor": 0.16344525500756726,
+      "fine": 0.08799511583266736,
+      "restriction_of_freedom": 0.0012393434898030236
+    },
+    "official_shares_by_year": {
+      "2010": {
+        "imprisonment": 0.3464865165946544,
+        "conditional_imprisonment": 0.38719534028789,
+        "correctional_labor": 0.03933223524543856,
+        "compulsory_labor": 0.13576504101915288,
+        "fine": 0.09043310814574332,
+        "restriction_of_freedom": 0.0007877587071208613
+      },
+      "2011": {
+        "imprisonment": 0.30037558449814716,
+        "conditional_imprisonment": 0.41328515144671135,
+        "correctional_labor": 0.03987553012622651,
+        "compulsory_labor": 0.14834332940182524,
+        "fine": 0.09704133102461793,
+        "restriction_of_freedom": 0.0010790735024718311
+      },
+      "2012": {
+        "imprisonment": 0.29472736262183924,
+        "conditional_imprisonment": 0.37728669303573953,
+        "correctional_labor": 0.0669762678344399,
+        "compulsory_labor": 0.15879714648961718,
+        "fine": 0.10106476903517446,
+        "restriction_of_freedom": 0.0011477609831897161
+      },
+      "2013": {
+        "imprisonment": 0.3112165612165612,
+        "conditional_imprisonment": 0.35058460058460056,
+        "correctional_labor": 0.06945831945831946,
+        "compulsory_labor": 0.1692936692936693,
+        "fine": 0.09814259814259814,
+        "restriction_of_freedom": 0.0013042513042513043
+      },
+      "2014": {
+        "imprisonment": 0.3225157868148522,
+        "conditional_imprisonment": 0.35573629704470827,
+        "correctional_labor": 0.070310684516292,
+        "compulsory_labor": 0.15606971457438748,
+        "fine": 0.09403384693104319,
+        "restriction_of_freedom": 0.0013336701187168477
+      },
+      "2015": {
+        "imprisonment": 0.36978851260073603,
+        "conditional_imprisonment": 0.3301928541482275,
+        "correctional_labor": 0.06377230167233428,
+        "compulsory_labor": 0.1542833185820096,
+        "fine": 0.08054222760516141,
+        "restriction_of_freedom": 0.0014207853915311874
+      },
+      "2016": {
+        "imprisonment": 0.312232913890945,
+        "conditional_imprisonment": 0.3468541820873427,
+        "correctional_labor": 0.07091043671354552,
+        "compulsory_labor": 0.18778188995805575,
+        "fine": 0.08102640019738465,
+        "restriction_of_freedom": 0.0011941771527263754
+      }
+    },
+    "year_weights": {
+      "2010": 0.05122950819672131,
+      "2011": 0.1359289617486339,
+      "2012": 0.06284153005464481,
+      "2013": 0.05737704918032787,
+      "2014": 0.1680327868852459,
+      "2015": 0.24180327868852458,
+      "2016": 0.2827868852459016
+    },
+    "before_all_assertions": {
+      "assertions": 5252,
+      "documents": 1464,
+      "counts": {
+        "imprisonment": 1035,
+        "conditional_imprisonment": 81,
+        "correctional_labor": 694,
+        "compulsory_labor": 219,
+        "fine": 145,
+        "restriction_of_freedom": 3078
+      },
+      "shares": {
+        "imprisonment": 0.19706778370144706,
+        "conditional_imprisonment": 0.015422696115765423,
+        "correctional_labor": 0.13214013709063213,
+        "compulsory_labor": 0.0416984006092917,
+        "fine": 0.02760853008377761,
+        "restriction_of_freedom": 0.586062452399086
+      },
+      "total_variation_to_official": 0.6540464375325543,
+      "by_region": {
+        "23 Краснодарский край": {
+          "restriction_of_freedom": 1121,
+          "correctional_labor": 300,
+          "fine": 83,
+          "compulsory_labor": 72,
+          "imprisonment": 271,
+          "conditional_imprisonment": 17
+        },
+        "24 Красноярский край": {
+          "restriction_of_freedom": 482,
+          "imprisonment": 192,
+          "fine": 35,
+          "correctional_labor": 311,
+          "compulsory_labor": 124,
+          "conditional_imprisonment": 29
+        },
+        "78 город Санкт-Петербург": {
+          "fine": 27,
+          "restriction_of_freedom": 1475,
+          "imprisonment": 572,
+          "conditional_imprisonment": 35,
+          "correctional_labor": 83,
+          "compulsory_labor": 23
+        }
+      }
+    },
+    "after_imposed_final": {
+      "assertions": 464,
+      "documents": 323,
+      "counts": {
+        "imprisonment": 300,
+        "conditional_imprisonment": 33,
+        "correctional_labor": 68,
+        "compulsory_labor": 20,
+        "fine": 13,
+        "restriction_of_freedom": 30
+      },
+      "shares": {
+        "imprisonment": 0.646551724137931,
+        "conditional_imprisonment": 0.07112068965517242,
+        "correctional_labor": 0.14655172413793102,
+        "compulsory_labor": 0.04310344827586207,
+        "fine": 0.028017241379310345,
+        "restriction_of_freedom": 0.06465517241379311
+      },
+      "total_variation_to_official": 0.4667399127686278,
+      "by_region": {
+        "23 Краснодарский край": {
+          "correctional_labor": 25,
+          "imprisonment": 19,
+          "restriction_of_freedom": 19,
+          "fine": 5,
+          "conditional_imprisonment": 1,
+          "compulsory_labor": 3
+        },
+        "24 Красноярский край": {
+          "imprisonment": 12,
+          "compulsory_labor": 9,
+          "correctional_labor": 10,
+          "conditional_imprisonment": 4,
+          "fine": 1
+        },
+        "78 город Санкт-Петербург": {
+          "fine": 7,
+          "imprisonment": 269,
+          "conditional_imprisonment": 28,
+          "compulsory_labor": 8,
+          "correctional_labor": 33,
+          "restriction_of_freedom": 11
+        }
+      }
+    },
+    "after_imposed_final_or_upheld": {
+      "assertions": 928,
+      "documents": 587,
+      "counts": {
+        "imprisonment": 490,
+        "conditional_imprisonment": 46,
+        "correctional_labor": 154,
+        "compulsory_labor": 67,
+        "fine": 56,
+        "restriction_of_freedom": 115
+      },
+      "shares": {
+        "imprisonment": 0.5280172413793104,
+        "conditional_imprisonment": 0.04956896551724138,
+        "correctional_labor": 0.16594827586206898,
+        "compulsory_labor": 0.07219827586206896,
+        "fine": 0.0603448275862069,
+        "restriction_of_freedom": 0.12392241379310345
+      },
+      "total_variation_to_official": 0.42686922311345543,
+      "by_region": {
+        "23 Краснодарский край": {
+          "correctional_labor": 69,
+          "restriction_of_freedom": 92,
+          "fine": 35,
+          "imprisonment": 141,
+          "compulsory_labor": 24,
+          "conditional_imprisonment": 4
+        },
+        "24 Красноярский край": {
+          "imprisonment": 80,
+          "compulsory_labor": 35,
+          "correctional_labor": 52,
+          "conditional_imprisonment": 14,
+          "restriction_of_freedom": 12,
+          "fine": 14
+        },
+        "78 город Санкт-Петербург": {
+          "fine": 7,
+          "imprisonment": 269,
+          "conditional_imprisonment": 28,
+          "compulsory_labor": 8,
+          "correctional_labor": 33,
+          "restriction_of_freedom": 11
+        }
+      }
+    }
+  },
+  "scenario_2_appellate_review": {
+    "note": "the graph before resolution stores no review outcome and cannot answer; unit: appellate decisions on verdicts (graph) vs persons (form No. 6); official shares of 2013-2016 weighted by the years of the graph decisions",
+    "appellate_decisions_on_verdicts": 17860,
+    "counts": {
+      "MODIFIED": 5395,
+      "UPHELD": 11738,
+      "REVERSED": 727
+    },
+    "shares": {
+      "MODIFIED": 0.3020716685330347,
+      "REVERSED": 0.04070548712206047,
+      "UPHELD": 0.6572228443449049
+    },
+    "official_form_6": {
+      "by_year": {
+        "2013": {
+          "reversed_share": 0.06509910749489228,
+          "modified_share": 0.13367504211620487
+        },
+        "2014": {
+          "reversed_share": 0.0577051219403847,
+          "modified_share": 0.12577554676972738
+        },
+        "2015": {
+          "reversed_share": 0.050452430565466846,
+          "modified_share": 0.12149259269831301
+        },
+        "2016": {
+          "reversed_share": 0.05452771655974958,
+          "modified_share": 0.12886901837476664
+        }
+      },
+      "year_weights": {
+        "2013": 0.11740362811791383,
+        "2014": 0.22794784580498867,
+        "2015": 0.32692743764172333,
+        "2016": 0.3277210884353742
+      },
+      "reversed_share": 0.055160796113785056,
+      "modified_share": 0.1263165568650471
+    }
+  },
+  "scenario_3_acquittals": {
+    "note": "share = acquittals / (acquittals + convictions); official denominator: persons convicted + persons acquitted (form No. 10.1); private prosecution is tried by justices of the peace, whose verdicts are not in the corpus",
+    "before_all_documents": {
+      "acquittal": 2532,
+      "conviction": 7597,
+      "share": 0.24997531839273374
+    },
+    "before_first_instance_documents": {
+      "acquittal": 55,
+      "conviction": 4441,
+      "share": 0.012233096085409253
+    },
+    "after_first_instance_imposed": {
+      "acquittal": 22,
+      "conviction": 2517,
+      "share": 0.00866482867270579
+    },
+    "first_instance_verdicts_in_corpus": 8057,
+    "official_form_10_1": {
+      "year_weights": {
+        "2010": 0.06420270527719565,
+        "2011": 0.09316060201943227,
+        "2012": 0.09182701466946085,
+        "2013": 0.15164793293960754,
+        "2014": 0.15526767003238712,
+        "2015": 0.22309011240236234,
+        "2016": 0.2208039626595542
+      },
+      "share_all_cases": 0.00549044873009942,
+      "share_without_private_prosecution": 0.0012637573334738908,
+      "by_year": {
+        "2010": {
+          "all_cases": 0.008843423319661604,
+          "without_private_prosecution": 0.0020187774460078034
+        },
+        "2011": {
+          "all_cases": 0.009384754680663809,
+          "without_private_prosecution": 0.0019020742801701144
+        },
+        "2012": {
+          "all_cases": 0.0059405993846948215,
+          "without_private_prosecution": 0.0015855223477485724
+        },
+        "2013": {
+          "all_cases": 0.0061132939476632835,
+          "without_private_prosecution": 0.0015281143435522456
+        },
+        "2014": {
+          "all_cases": 0.005420226571001511,
+          "without_private_prosecution": 0.001145315300259893
+        },
+        "2015": {
+          "all_cases": 0.004246903271457502,
+          "without_private_prosecution": 0.0008719845614015474
+        },
+        "2016": {
+          "all_cases": 0.0035632678297803705,
+          "without_private_prosecution": 0.0009386481802426343
+        }
+      }
+    }
+  },
+  "scenario_4_final_penalty": {
+    "appellate_decisions_that_modify_with_penalty_assertions": 3360,
+    "penalties_per_decision_before": {
+      "1": 1070,
+      "2": 675,
+      "3+": 1615
+    },
+    "final_penalties_per_decision_after": {
+      "0": 2370,
+      "1": 761,
+      "2": 155,
+      "3+": 74
+    },
+    "share_with_exactly_one_after": 0.22648809523809524,
+    "share_with_exactly_one_before": 0.31845238095238093
+  },
+  "command": "python -m crimkg_assertions.experiments.scenarios --corpus <corpus.jsonl> --table <private table> --out results/20261204_scenarios_v2.json"
+}

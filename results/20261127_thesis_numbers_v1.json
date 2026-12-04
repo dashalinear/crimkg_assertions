@@ -1444,384 +1444,334 @@
   "source": "20261127_status_distribution_v1.json",
   "formula": "context_rules_fired.previous_verdict"
  },
+ "years_2010_2016_pct": {
+  "value": 98.6,
+  "source": "20261203_decision_years_v1.json",
+  "formula": "100 * share_2010_2016"
+ },
+ "cassation_second_instance": {
+  "value": 9014,
+  "source": "20261203_decision_years_v1.json",
+  "formula": "cassation_second_instance"
+ },
  "s1_before_all_assertions_n": {
   "value": 5252,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "before_all_assertions.assertions"
  },
  "s1_before_all_assertions_docs": {
   "value": 1464,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "before_all_assertions.documents"
  },
  "s1_before_all_assertions_tv": {
-  "value": 0.619,
-  "source": "20261127_scenarios_v1.json",
+  "value": 0.654,
+  "source": "20261204_scenarios_v2.json",
   "formula": "before_all_assertions.total_variation_to_official"
  },
  "s1_before_all_assertions_imprisonment_pct": {
   "value": 19.7,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_all_assertions.shares.imprisonment"
  },
  "s1_before_all_assertions_conditional_imprisonment_pct": {
   "value": 1.5,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_all_assertions.shares.conditional_imprisonment"
  },
  "s1_before_all_assertions_correctional_labor_pct": {
   "value": 13.2,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_all_assertions.shares.correctional_labor"
  },
  "s1_before_all_assertions_compulsory_labor_pct": {
   "value": 4.2,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_all_assertions.shares.compulsory_labor"
  },
  "s1_before_all_assertions_fine_pct": {
   "value": 2.8,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_all_assertions.shares.fine"
  },
  "s1_before_all_assertions_restriction_of_freedom_pct": {
   "value": 58.6,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_all_assertions.shares.restriction_of_freedom"
  },
  "s1_after_imposed_final_n": {
   "value": 464,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_imposed_final.assertions"
  },
  "s1_after_imposed_final_docs": {
   "value": 323,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_imposed_final.documents"
  },
  "s1_after_imposed_final_tv": {
-  "value": 0.453,
-  "source": "20261127_scenarios_v1.json",
+  "value": 0.467,
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_imposed_final.total_variation_to_official"
  },
  "s1_after_imposed_final_imprisonment_pct": {
   "value": 64.7,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final.shares.imprisonment"
  },
  "s1_after_imposed_final_conditional_imprisonment_pct": {
   "value": 7.1,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final.shares.conditional_imprisonment"
  },
  "s1_after_imposed_final_correctional_labor_pct": {
   "value": 14.7,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final.shares.correctional_labor"
  },
  "s1_after_imposed_final_compulsory_labor_pct": {
   "value": 4.3,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final.shares.compulsory_labor"
  },
  "s1_after_imposed_final_fine_pct": {
   "value": 2.8,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final.shares.fine"
  },
  "s1_after_imposed_final_restriction_of_freedom_pct": {
   "value": 6.5,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final.shares.restriction_of_freedom"
  },
  "s1_after_imposed_final_or_upheld_n": {
   "value": 928,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_imposed_final_or_upheld.assertions"
  },
  "s1_after_imposed_final_or_upheld_docs": {
   "value": 587,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_imposed_final_or_upheld.documents"
  },
  "s1_after_imposed_final_or_upheld_tv": {
-  "value": 0.413,
-  "source": "20261127_scenarios_v1.json",
+  "value": 0.427,
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_imposed_final_or_upheld.total_variation_to_official"
  },
  "s1_after_imposed_final_or_upheld_imprisonment_pct": {
   "value": 52.8,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final_or_upheld.shares.imprisonment"
  },
  "s1_after_imposed_final_or_upheld_conditional_imprisonment_pct": {
   "value": 5.0,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final_or_upheld.shares.conditional_imprisonment"
  },
  "s1_after_imposed_final_or_upheld_correctional_labor_pct": {
   "value": 16.6,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final_or_upheld.shares.correctional_labor"
  },
  "s1_after_imposed_final_or_upheld_compulsory_labor_pct": {
   "value": 7.2,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final_or_upheld.shares.compulsory_labor"
  },
  "s1_after_imposed_final_or_upheld_fine_pct": {
   "value": 6.0,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final_or_upheld.shares.fine"
  },
  "s1_after_imposed_final_or_upheld_restriction_of_freedom_pct": {
   "value": 12.4,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_imposed_final_or_upheld.shares.restriction_of_freedom"
  },
  "s1_official_imprisonment_pct": {
-  "value": 30.5,
-  "source": "20261127_scenarios_v1.json",
+  "value": 32.7,
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * official shares.imprisonment"
  },
  "s1_official_conditional_imprisonment_pct": {
-  "value": 22.6,
-  "source": "20261127_scenarios_v1.json",
+  "value": 35.8,
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * official shares.conditional_imprisonment"
  },
  "s1_official_correctional_labor_pct": {
-  "value": 9.8,
-  "source": "20261127_scenarios_v1.json",
+  "value": 6.3,
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * official shares.correctional_labor"
  },
  "s1_official_compulsory_labor_pct": {
-  "value": 21.3,
-  "source": "20261127_scenarios_v1.json",
+  "value": 16.3,
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * official shares.compulsory_labor"
  },
  "s1_official_fine_pct": {
-  "value": 15.6,
-  "source": "20261127_scenarios_v1.json",
+  "value": 8.8,
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * official shares.fine"
  },
  "s1_official_restriction_of_freedom_pct": {
-  "value": 0.2,
-  "source": "20261127_scenarios_v1.json",
+  "value": 0.1,
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * official shares.restriction_of_freedom"
  },
  "s2_docs": {
   "value": 17860,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "appellate_decisions_on_verdicts"
  },
  "s2_modified_pct": {
   "value": 30.2,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * shares.MODIFIED"
  },
  "s2_reversed_pct": {
   "value": 4.1,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * shares.REVERSED"
  },
  "s2_upheld_pct": {
   "value": 65.7,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * shares.UPHELD"
  },
- "s2_official_2022_reversed_share_pct": {
-  "value": 7.5,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2022.reversed_share"
+ "s2_official_reversed_pct": {
+  "value": 5.5,
+  "source": "20261204_scenarios_v2.json",
+  "formula": "100 * official_form_6.reversed_share"
  },
- "s2_official_2022_modified_share_pct": {
-  "value": 13.6,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2022.modified_share"
- },
- "s2_official_2022_remainder_share_author_derivation_pct": {
-  "value": 78.9,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2022.remainder_share_author_derivation"
- },
- "s2_official_2023_reversed_share_pct": {
-  "value": 7.4,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2023.reversed_share"
- },
- "s2_official_2023_modified_share_pct": {
-  "value": 14.6,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2023.modified_share"
- },
- "s2_official_2023_remainder_share_author_derivation_pct": {
-  "value": 78.1,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2023.remainder_share_author_derivation"
- },
- "s2_official_2024_reversed_share_pct": {
-  "value": 6.7,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2024.reversed_share"
- },
- "s2_official_2024_modified_share_pct": {
-  "value": 14.3,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2024.modified_share"
- },
- "s2_official_2024_remainder_share_author_derivation_pct": {
-  "value": 79.0,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2024.remainder_share_author_derivation"
- },
- "s2_official_2025_reversed_share_pct": {
-  "value": 6.2,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2025.reversed_share"
- },
- "s2_official_2025_modified_share_pct": {
-  "value": 13.8,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2025.modified_share"
- },
- "s2_official_2025_remainder_share_author_derivation_pct": {
-  "value": 79.9,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_6.2025.remainder_share_author_derivation"
+ "s2_official_modified_pct": {
+  "value": 12.6,
+  "source": "20261204_scenarios_v2.json",
+  "formula": "100 * official_form_6.modified_share"
  },
  "s3_before_all_documents_acq": {
   "value": 2532,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "before_all_documents.acquittal"
  },
  "s3_before_all_documents_conv": {
   "value": 7597,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "before_all_documents.conviction"
  },
  "s3_before_all_documents_pct": {
   "value": 25.0,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_all_documents.share"
  },
  "s3_before_first_instance_documents_acq": {
   "value": 55,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "before_first_instance_documents.acquittal"
  },
  "s3_before_first_instance_documents_conv": {
   "value": 4441,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "before_first_instance_documents.conviction"
  },
  "s3_before_first_instance_documents_pct": {
   "value": 1.22,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * before_first_instance_documents.share"
  },
  "s3_after_first_instance_imposed_acq": {
   "value": 22,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_first_instance_imposed.acquittal"
  },
  "s3_after_first_instance_imposed_conv": {
   "value": 2517,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "after_first_instance_imposed.conviction"
  },
  "s3_after_first_instance_imposed_pct": {
   "value": 0.87,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * after_first_instance_imposed.share"
  },
- "s3_official_2022_pct": {
-  "value": 0.188,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_10_1.2022.share"
+ "s3_official_all_pct": {
+  "value": 0.55,
+  "source": "20261204_scenarios_v2.json",
+  "formula": "100 * official_form_10_1.share_all_cases"
  },
- "s3_official_2023_pct": {
-  "value": 0.186,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_10_1.2023.share"
+ "s3_official_public_pct": {
+  "value": 0.13,
+  "source": "20261204_scenarios_v2.json",
+  "formula": "100 * official_form_10_1.share_without_private_prosecution"
  },
- "s3_official_2024_pct": {
-  "value": 0.193,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_10_1.2024.share"
+ "s3_before_first_ratio": {
+  "value": 9.7,
+  "source": "20261204_scenarios_v2.json",
+  "formula": "before_first_instance_documents.share / share_without_private_prosecution"
  },
- "s3_official_2025_pct": {
-  "value": 0.234,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "100 * official_form_10_1.2025.share"
+ "s3_after_ratio": {
+  "value": 6.9,
+  "source": "20261204_scenarios_v2.json",
+  "formula": "after_first_instance_imposed.share / share_without_private_prosecution"
+ },
+ "s3_before_all_ratio": {
+  "value": 197.8,
+  "source": "20261204_scenarios_v2.json",
+  "formula": "before_all_documents.share / share_without_private_prosecution"
  },
  "s4_docs": {
   "value": 3360,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "appellate_decisions_that_modify_with_penalty_assertions"
  },
  "s4_before_1": {
   "value": 1070,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "penalties_per_decision_before.1"
  },
  "s4_before_2": {
   "value": 675,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "penalties_per_decision_before.2"
  },
  "s4_before_3plus": {
   "value": 1615,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "penalties_per_decision_before.3+"
  },
  "s4_after_0": {
   "value": 2370,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "final_penalties_per_decision_after.0"
  },
  "s4_after_1": {
   "value": 761,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "final_penalties_per_decision_after.1"
  },
  "s4_after_2": {
   "value": 155,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "final_penalties_per_decision_after.2"
  },
  "s4_after_3plus": {
   "value": 74,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "final_penalties_per_decision_after.3+"
  },
  "s4_after_2_or_more": {
   "value": 229,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "final_penalties_per_decision_after: 2 + 3+"
- },
- "s3_before_first_ratio_2025": {
-  "value": 5.2,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "before_first_instance share / official 2025 share"
- },
- "s3_after_ratio_2025": {
-  "value": 3.7,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "after share / official 2025 share"
- },
- "s3_before_all_ratio_2025": {
-  "value": 107,
-  "source": "20261127_scenarios_v1.json",
-  "formula": "before_all share / official 2025 share"
  },
  "s4_one_before_pct": {
   "value": 31.8,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * share_with_exactly_one_before"
  },
  "s4_one_after_pct": {
   "value": 22.6,
-  "source": "20261127_scenarios_v1.json",
+  "source": "20261204_scenarios_v2.json",
   "formula": "100 * share_with_exactly_one_after"
  },
  "scal_baseline_10_proc_s": {
@@ -2244,18 +2194,18 @@
   "source": "20261127_scalability_encoder_v2.json",
   "formula": "100 * (max - min) / min over repeats at 10%"
  },
- "scal_operative_rule_ratio_100_10": {
-  "value": 10.1,
+ "scal_context_rules_ratio_100_10": {
+  "value": 10.2,
   "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / at 10%"
  },
- "scal_operative_rule_100_proc_min": {
-  "value": 1.7,
+ "scal_context_rules_100_proc_min": {
+  "value": 2.0,
   "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / 60"
  },
- "scal_operative_rule_100_wall_min": {
-  "value": 1.8,
+ "scal_context_rules_100_wall_min": {
+  "value": 2.1,
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
@@ -2274,18 +2224,18 @@
   "source": "20261127_scalability_encoder_v2.json",
   "formula": "wall_seconds at 100% / 60"
  },
- "scal_context_rules_ratio_100_10": {
-  "value": 10.2,
+ "scal_operative_rule_ratio_100_10": {
+  "value": 10.1,
   "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / at 10%"
  },
- "scal_context_rules_100_proc_min": {
-  "value": 2.0,
+ "scal_operative_rule_100_proc_min": {
+  "value": 1.7,
   "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / 60"
  },
- "scal_context_rules_100_wall_min": {
-  "value": 2.1,
+ "scal_operative_rule_100_wall_min": {
+  "value": 1.8,
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },

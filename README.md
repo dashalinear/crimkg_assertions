@@ -145,7 +145,9 @@ python -m crimkg_assertions.experiments.predict --corpus $env:CRIMKG_CORPUS --ke
 python -m crimkg_assertions.methods.llm --corpus $env:CRIMKG_CORPUS --key annotation/private/gold_v1/key.csv --backend server --model <model name> --out data/predictions/gold_v1/llm.csv --timing results/<date>_llm_timing_v1.json
 python -m crimkg_assertions.experiments.evaluate --gold-dir annotation/private/gold_v1 --predictions data/predictions/gold_v1 --second annotation/private/gold_v1_second/annotation.csv --out results/<date>_evaluation_v1.json
 python -m crimkg_assertions.experiments.resolve_corpus --corpus $env:CRIMKG_CORPUS --table data/assertion_table_v1.csv --out results/<date>_status_distribution_v1.json
-python -m crimkg_assertions.experiments.scenarios --corpus $env:CRIMKG_CORPUS --table data/assertion_table_v1.csv --out results/<date>_scenarios_v1.json
+# official statistics: download the XLS forms of 2010-2016 from cdep.ru by hand first (pip install -e .[statistics])
+python scripts/build_official_statistics.py data/official_forms
+python -m crimkg_assertions.experiments.scenarios --corpus $env:CRIMKG_CORPUS --table data/assertion_table_v1.csv --out results/<date>_scenarios_v2.json
 python -m crimkg_assertions.experiments.scalability --corpus $env:CRIMKG_CORPUS --out results/<date>_scalability_v1.json
 ```
 
@@ -164,7 +166,7 @@ python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --databas
 |---|---|
 | `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |
 | `results/20261127_status_distribution_v1.json` | statuses predicted by each method over the corpus; penalties per decision before and after |
-| `results/20261127_scenarios_v1.json` | domain scenarios before and after, with official statistics |
+| `results/20261204_scenarios_v2.json` | domain scenarios before and after, with official statistics |
 | `results/20261127_scalability_v1.json` | time and memory on 10, 25, 50 and 100% of the corpus |
 | `results/20261127_*_manifest.json` | sampling frames and strata of the pilot, the gold standard and the second annotator |
 | `results/20261127_thesis_numbers_v1.json` | every number of the thesis text with its source file and formula; the table that links each sentence of the text to its number is built locally by `scripts/check_numbers.py` |
