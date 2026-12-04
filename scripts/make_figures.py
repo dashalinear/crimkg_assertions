@@ -123,7 +123,7 @@ def figure_scalability() -> Path | None:
 
 
 def figure_scenario1() -> Path | None:
-    data = load("20261127_scenarios_v1.json")
+    data = load("20261204_scenarios_v2.json")
     if not data:
         return None
     s1 = data["scenario_1_penalties_158_2"]
@@ -134,7 +134,7 @@ def figure_scenario1() -> Path | None:
             ("fine", "Fine"), ("restriction_of_freedom", "Restriction\nof freedom")]
     series = [("Graph before resolution", s1["before_all_assertions"]["shares"]),
               ("Graph after resolution", s1["after_imposed_final_or_upheld"]["shares"]),
-              ("Official statistics, 2025", s1["official_form_10_3_2025_shares"])]
+              ("Official statistics, 2010–2016", s1["official_form_10_3_shares"])]
     fig, ax = plt.subplots(figsize=(6.5, 3.4), dpi=300)
     width = 0.26
     for i, (label, shares) in enumerate(series):

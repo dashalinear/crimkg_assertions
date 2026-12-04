@@ -5,7 +5,9 @@ is: every extracted assertion counts. "After" counts only the assertions with th
 predicted by the contextual rules. The answers are compared with the official judicial
 statistics of the Judicial Department at the Supreme Court of the Russian Federation by
 shares, not by absolute numbers, because the corpus is a set of published decisions, not a
-census, and covers other years and regions than the national forms.
+census, and covers other regions than the national forms. The official shares are averaged over
+the years 2010-2016 with the year composition of the corpus as weights, so that both sides refer
+to the same years.
 
 1. Penalties for Art. 158(2) of the Criminal Code in the scenario regions: distribution of
    penalty types; distance to the national distribution of form No. 10.3.
@@ -32,7 +34,7 @@ from pathlib import Path
 from crimkg_assertions.io_utils import code_revision, console_utf8, read_csv, utc_now, write_json
 
 ROOT = Path(__file__).resolve().parents[3]
-OFFICIAL = ROOT / "references" / "official_statistics" / "cdep_2022_2025_v1.csv"
+OFFICIAL = ROOT / "references" / "official_statistics" / "cdep_2010_2016_v1.csv"
 SCENARIO_REGIONS = ("23 Краснодарский край", "24 Красноярский край", "78 город Санкт-Петербург")
 IMPOSED = "IMPOSED"
 
@@ -61,6 +63,17 @@ def total_variation(p: dict, q: dict) -> float | None:
     return 0.5 * sum(abs(p[k] - q[k]) for k in p)
 
 
+def year_weights(docs, years) -> dict[int, float]:
+    """Share of each official year among the given decisions (other years are left out)."""
+    counts = Counter(d["year"] for d in docs if d["year"] in years)
+    total = sum(counts.values())
+    return {y: counts[y] / total for y in sorted(counts)} if total else {}
+
+
+def weighted(values: dict[int, float], weights: dict[int, float]) -> float | None:
+    return sum(w * values[y] for y, w in weights.items()) if weights else None
+
+
 def load_official() -> dict:
     out: dict = defaultdict(dict)
     for row in read_csv(OFFICIAL):
@@ -68,7 +81,7 @@ def load_official() -> dict:
     return out
 
 
-def scenario_penalties(rows: list[dict], official: dict) -> dict:
+def scenario_penalties(rows: list[dict], docs: list[dict], official: dict) -> dict:
     cell = [r for r in rows if r["kind"] == "PENALTY" and "158-2" in r["articles"].split(";")
             and r["region"] in SCENARIO_REGIONS]
     variants = {
@@ -81,10 +94,15 @@ def scenario_penalties(rows: list[dict], official: dict) -> dict:
             or r["context_rules"] == "UPHELD"
         ],
     }
-    year = 2025
-    ref_counts = Counter({k: official.get((k, "158-2"), {}).get(year, 0) for k in CATEGORIES})
-    reference = shares(ref_counts)
-    out = {"official_form_10_3_2025_shares": reference, "official_counts": dict(ref_counts)}
+    by_year = {
+        year: shares(Counter({k: official[(k, "158-2")][year] for k in CATEGORIES}))
+        for year in sorted(official[("imprisonment", "158-2")])
+    }
+    cell_docs = {r["doc_id"] for r in cell}
+    weights = year_weights([d for d in docs if d["doc_id"] in cell_docs], set(by_year))
+    reference = {k: weighted({y: s[k] for y, s in by_year.items()}, weights) for k in CATEGORIES}
+    out = {"official_form_10_3_shares": reference, "official_shares_by_year": by_year,
+           "year_weights": weights}
     for name, subset in variants.items():
         counts = Counter(category(r) for r in subset)
         s = shares(counts)
@@ -106,20 +124,21 @@ def scenario_appeal(docs: list[dict], official: dict) -> dict:
     appeal = [d for d in docs if d["instance"] == "APPELLATE" and d["reviewed"] == "VERDICT"]
     counts = Counter(d["review_outcome"] for d in appeal)
     n = len(appeal)
-    ref = {}
-    for year in (2022, 2023, 2024, 2025):
-        appeals = official[("appeals_against_convictions", "all")][year]
-        reversed_ = official[("convictions_reversed", "all")][year]
-        modified = official[("convictions_modified", "all")][year]
-        ref[year] = {
-            "reversed_share": reversed_ / appeals,
-            "modified_share": modified / appeals,
-            "remainder_share_author_derivation": 1 - (reversed_ + modified) / appeals,
-        }
+    appeals = official[("appeals_against_convictions", "all")]
+    reversed_, modified = (official[(k, "all")] for k in
+                           ("convictions_reversed", "convictions_modified"))
+    weights = year_weights(appeal, set(appeals))
+    ref = {
+        "by_year": {y: {"reversed_share": reversed_[y] / n_, "modified_share": modified[y] / n_}
+                    for y, n_ in sorted(appeals.items())},
+        "year_weights": weights,
+        "reversed_share": weighted({y: reversed_[y] / appeals[y] for y in appeals}, weights),
+        "modified_share": weighted({y: modified[y] / appeals[y] for y in appeals}, weights),
+    }
     return {
         "note": "the graph before resolution stores no review outcome and cannot answer; "
-        "unit: appellate decisions on verdicts (graph) vs persons (form No. 6); the "
-        "remainder share is the author's derivation, not an official indicator",
+        "unit: appellate decisions on verdicts (graph) vs persons (form No. 6); "
+        "official shares of 2013-2016 weighted by the years of the graph decisions",
         "appellate_decisions_on_verdicts": n,
         "counts": dict(counts),
         "shares": {k: v / n for k, v in sorted(counts.items())} if n else {},
@@ -137,15 +156,25 @@ def scenario_acquittals(rows: list[dict], docs: list[dict], official: dict) -> d
                 "share": c["ACQUITTAL"] / den if den else None}
 
     first = [r for r in outcomes if r["instance"] == "FIRST"]
-    ref = {}
-    for year in (2022, 2023, 2024, 2025):
-        acq = official[("acquitted", "all")][year]
-        conv = official[("convicted_total", "all")][year]
-        ref[year] = {"acquitted": acq, "convicted": conv, "share": acq / (acq + conv)}
+    acq, conv, acq_p, conv_p = (official[(k, "all")] for k in (
+        "acquitted", "convicted_total", "acquitted_private_prosecution",
+        "convicted_private_prosecution"))
+    first_docs = {r["doc_id"] for r in first}
+    weights = year_weights([d for d in docs if d["doc_id"] in first_docs], set(acq))
+    all_cases = {y: acq[y] / (acq[y] + conv[y]) for y in acq}
+    public = {y: (acq[y] - acq_p[y]) / (acq[y] - acq_p[y] + conv[y] - conv_p[y]) for y in acq}
+    ref = {
+        "year_weights": weights,
+        "share_all_cases": weighted(all_cases, weights),
+        "share_without_private_prosecution": weighted(public, weights),
+        "by_year": {y: {"all_cases": all_cases[y], "without_private_prosecution": public[y]}
+                    for y in sorted(acq)},
+    }
     first_verdicts = sum(1 for d in docs if d["instance"] == "FIRST" and d["type"] == "VERDICT")
     return {
         "note": "share = acquittals / (acquittals + convictions); official denominator: "
-        "persons convicted + persons acquitted (form No. 10.1)",
+        "persons convicted + persons acquitted (form No. 10.1); private prosecution is tried by "
+        "justices of the peace, whose verdicts are not in the corpus",
         "before_all_documents": share(outcomes),
         "before_first_instance_documents": share(first),
         "after_first_instance_imposed": share([r for r in first if r["context_rules"] == IMPOSED]),
@@ -191,7 +220,8 @@ def document_table(corpus: Path) -> list[dict]:
     for doc in iter_documents(corpus):
         s = st.analyze(doc.text, doc.court)
         out.append({"doc_id": doc.doc_id, "instance": s.instance, "type": s.decision_type,
-                    "review_outcome": s.review_outcome, "reviewed": s.reviewed_decision})
+                    "review_outcome": s.review_outcome, "reviewed": s.reviewed_decision,
+                    "year": doc.year})
     return out
 
 
@@ -210,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
         "code_revision": code_revision(),
         "method_after": "context_rules (no gold standard used)",
         "official_source": OFFICIAL.relative_to(ROOT).as_posix(),
-        "scenario_1_penalties_158_2": scenario_penalties(rows, official),
+        "scenario_1_penalties_158_2": scenario_penalties(rows, docs, official),
         "scenario_2_appellate_review": scenario_appeal(docs, official),
         "scenario_3_acquittals": scenario_acquittals(rows, docs, official),
         "scenario_4_final_penalty": scenario_final_penalty(rows),

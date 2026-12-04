@@ -251,8 +251,17 @@ def main() -> int:
         for k in ("without", "asks", "criminal_record", "provides", "previous_verdict"):
             put(f"rule_{k}", rules.get(k, 0), f, f"context_rules_fired.{k}")
 
+    # -- years of the corpus ---------------------------------------------------------------
+    f = "20261203_decision_years_v1.json"
+    dy = load(f)
+    if dy:
+        put("years_2010_2016_pct", round(100 * dy["share_2010_2016"], 1), f,
+            "100 * share_2010_2016")
+        put("cassation_second_instance", dy["cassation_second_instance"], f,
+            "cassation_second_instance")
+
     # -- scenarios -------------------------------------------------------------------------
-    f = f"{DATE}_scenarios_v1.json"
+    f = "20261204_scenarios_v2.json"  # official figures of the same years as the corpus
     sc = load(f)
     if sc:
         s1 = sc["scenario_1_penalties_158_2"]
@@ -266,16 +275,15 @@ def main() -> int:
             for k, x in v["shares"].items():
                 put(f"s1_{variant}_{k}_pct", None if x is None else round(100 * x, 1), f,
                     f"100 * {variant}.shares.{k}")
-        for k, x in s1["official_form_10_3_2025_shares"].items():
+        for k, x in s1["official_form_10_3_shares"].items():
             put(f"s1_official_{k}_pct", round(100 * x, 1), f, f"100 * official shares.{k}")
         s2 = sc["scenario_2_appellate_review"]
         put("s2_docs", s2["appellate_decisions_on_verdicts"], f, "appellate_decisions_on_verdicts")
         for k, x in s2["shares"].items():
             put(f"s2_{k.lower()}_pct", round(100 * x, 1), f, f"100 * shares.{k}")
-        for year, v in s2["official_form_6"].items():
-            for k, x in v.items():
-                put(f"s2_official_{year}_{k}_pct", round(100 * x, 1), f,
-                    f"100 * official_form_6.{year}.{k}")
+        for k in ("reversed", "modified"):
+            put(f"s2_official_{k}_pct", round(100 * s2["official_form_6"][f"{k}_share"], 1), f,
+                f"100 * official_form_6.{k}_share")
         s3 = sc["scenario_3_acquittals"]
         for variant in ("before_all_documents", "before_first_instance_documents",
                         "after_first_instance_imposed"):
@@ -284,9 +292,17 @@ def main() -> int:
             put(f"s3_{variant}_conv", v["conviction"], f, f"{variant}.conviction")
             put(f"s3_{variant}_pct", None if v["share"] is None else round(100 * v["share"], 2),
                 f, f"100 * {variant}.share")
-        for year, v in s3["official_form_10_1"].items():
-            put(f"s3_official_{year}_pct", round(100 * v["share"], 3), f,
-                f"100 * official_form_10_1.{year}.share")
+        official = s3["official_form_10_1"]
+        public = official["share_without_private_prosecution"]
+        put("s3_official_all_pct", round(100 * official["share_all_cases"], 2), f,
+            "100 * official_form_10_1.share_all_cases")
+        put("s3_official_public_pct", round(100 * public, 2), f,
+            "100 * official_form_10_1.share_without_private_prosecution")
+        for name, variant in (("before_first", "before_first_instance_documents"),
+                              ("after", "after_first_instance_imposed"),
+                              ("before_all", "before_all_documents")):
+            put(f"s3_{name}_ratio", round(s3[variant]["share"] / public, 1), f,
+                f"{variant}.share / share_without_private_prosecution")
         s4 = sc["scenario_4_final_penalty"]
         put("s4_docs", s4["appellate_decisions_that_modify_with_penalty_assertions"], f,
             "appellate_decisions_that_modify_with_penalty_assertions")
@@ -299,18 +315,6 @@ def main() -> int:
         after = s4["final_penalties_per_decision_after"]
         put("s4_after_2_or_more", after.get("2", 0) + after.get("3+", 0), f,
             "final_penalties_per_decision_after: 2 + 3+")
-        put("s3_before_first_ratio_2025",
-            round(s3["before_first_instance_documents"]["share"]
-                  / s3["official_form_10_1"]["2025"]["share"], 1), f,
-            "before_first_instance share / official 2025 share")
-        put("s3_after_ratio_2025",
-            round(s3["after_first_instance_imposed"]["share"]
-                  / s3["official_form_10_1"]["2025"]["share"], 1), f,
-            "after share / official 2025 share")
-        put("s3_before_all_ratio_2025",
-            round(s3["before_all_documents"]["share"]
-                  / s3["official_form_10_1"]["2025"]["share"]), f,
-            "before_all share / official 2025 share")
         put("s4_one_before_pct", round(100 * s4["share_with_exactly_one_before"], 1), f,
             "100 * share_with_exactly_one_before")
         put("s4_one_after_pct", round(100 * s4["share_with_exactly_one_after"], 1), f,
