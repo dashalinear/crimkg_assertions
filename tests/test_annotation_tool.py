@@ -63,3 +63,12 @@ def test_page_with_the_first_rows_of_one_pool(tmp_path):
     assert out.name == "annotate_dev_2.html"
     rows = _payload(out.read_text(encoding="utf-8"))["rows"]
     assert [r["sample_id"] for r in rows] == ["G1", "G3"]
+
+
+def test_keys_follow_the_order_of_the_page():
+    from crimkg_assertions.annotation import keys
+
+    assert keys.KEYS["1"] == "EXTRACTION_ERROR" and keys.KEYS["9"] == "UPHELD"
+    assert keys.KEYS["0"] == "IMPOSED" and keys.KEYS["U"] == "UNCLEAR"
+    rows = keys.convert([{"s": "G1", "k": "2", "c": " без "}, {"s": "G2", "k": "u", "c": ""}])
+    assert [r["status"] for r in rows] == ["NEGATED", "UNCLEAR"] and rows[0]["comment"] == "без"
