@@ -40,3 +40,18 @@ def test_agreement_without_overlap():
     assert res.n == 0
     assert res.kappa is None
     assert res.note
+
+
+def test_agreement_report_with_intervals():
+    from crimkg_assertions.experiments.agreement_report import report
+
+    first = {"a": "IMPOSED", "b": "NEGATED", "c": "UPHELD", "d": "IMPOSED"}
+    second = {"a": "IMPOSED", "b": "NEGATED", "c": "MODIFIED_OR_REVERSED", "d": "IMPOSED",
+              "e": "NEGATED"}
+    docs = {"a": "1", "b": "2", "c": "3", "d": "4", "e": "5"}
+    out = report(first, second, docs, n=50)
+    assert out["n"] == 4
+    assert out["binary_imposed"]["kappa"] == 1.0
+    assert out["status"]["observed"] == 0.75
+    assert out["coarse"]["observed"] == 1.0
+    assert out["disagreements"] == {"UPHELD | MODIFIED_OR_REVERSED": 1}
