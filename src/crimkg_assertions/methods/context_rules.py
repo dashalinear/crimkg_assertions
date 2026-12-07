@@ -237,6 +237,18 @@ class ContextRules:
                 return Status.MODIFIED_OR_REVERSED
         return Status.UPHELD
 
+    def final_flags(
+        self, text: str, structure: Structure, assertions: Sequence[Assertion],
+        statuses: Sequence[str],
+    ) -> list[bool | None]:
+        """Final-penalty flags for statuses predicted by another method.
+
+        The aggregation detector does not depend on how the statuses were obtained, so the
+        same flags can be computed for the statuses of the encoder.
+        """
+        resolved = [(str(s), "") for s in statuses]
+        return self._final_flags(text, normalise(text), structure, assertions, resolved)
+
     def _final_flags(
         self,
         text: str,

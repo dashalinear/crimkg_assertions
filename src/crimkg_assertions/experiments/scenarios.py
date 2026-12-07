@@ -212,6 +212,16 @@ def scenario_final_penalty(rows: list[dict]) -> dict:
     }
 
 
+def with_predictions(rows: list[dict], predictions: list[dict]) -> list[dict]:
+    """Rows with the statuses and final flags of another method in place of the rules'."""
+    by_id = {p["assertion_id"]: p for p in predictions}
+    missing = [r["assertion_id"] for r in rows if r["assertion_id"] not in by_id]
+    if missing:
+        raise ValueError(f"{len(missing)} assertions have no prediction")
+    return [{**r, "context_rules": by_id[r["assertion_id"]]["encoder"],
+             "final": by_id[r["assertion_id"]]["encoder_final"]} for r in rows]
+
+
 def document_table(corpus: Path) -> list[dict]:
     from crimkg_assertions import structure as st
     from crimkg_assertions.corpus import iter_documents
@@ -231,14 +241,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--corpus", required=True, type=Path)
     parser.add_argument("--table", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--predictions", type=Path,
+                        help="private encoder predictions (encoder_corpus); replace the statuses "
+                        "of the contextual rules, as a robustness check")
     args = parser.parse_args(argv)
     rows = read_csv(args.table)
+    method_after = "context_rules (no gold standard used)"
+    if args.predictions is not None:
+        rows = with_predictions(rows, read_csv(args.predictions))
+        method_after = f"encoder statuses from {args.predictions.name} (no gold standard used)"
     docs = document_table(args.corpus)
     official = load_official()
     report = {
         "created_at": utc_now(),
         "code_revision": code_revision(),
-        "method_after": "context_rules (no gold standard used)",
+        "method_after": method_after,
         "official_source": OFFICIAL.relative_to(ROOT).as_posix(),
         "scenario_1_penalties_158_2": scenario_penalties(rows, docs, official),
         "scenario_2_appellate_review": scenario_appeal(docs, official),

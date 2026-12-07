@@ -89,6 +89,29 @@ def test_final_penalty_is_the_aggregated_one():
     assert imposed[-1][0].startswith("лишение свободы на 2")
 
 
+def test_final_flags_for_statuses_of_another_method():
+    structure = analyze(VERDICT, "Энский районный суд")
+    assertions = extract_assertions("doc", VERDICT)
+    rules = ContextRules()
+    own = rules.predict(VERDICT, structure, assertions)
+    flags = rules.final_flags(VERDICT, structure, assertions, [p.status for p in own])
+    assert flags == [p.final for p in own]
+    none_imposed = rules.final_flags(VERDICT, structure, assertions,
+                                     [Status.UPHELD] * len(assertions))
+    assert none_imposed == [None] * len(assertions)
+
+
+def test_scenario_rows_take_statuses_of_another_method():
+    from crimkg_assertions.experiments.scenarios import with_predictions
+
+    rows = [{"assertion_id": "a", "context_rules": "IMPOSED", "final": "True"}]
+    got = with_predictions(rows, [{"assertion_id": "a", "encoder": "UPHELD",
+                                   "encoder_final": ""}])
+    assert got == [{"assertion_id": "a", "context_rules": "UPHELD", "final": ""}]
+    with pytest.raises(ValueError):
+        with_predictions(rows, [])
+
+
 def test_single_imposed_penalty_is_final():
     text = "ПРИГОВОР суд установил: вина доказана. приговорил: назначить штраф 5000 рублей."
     (_, _, prediction), = resolve(text, "Энский районный суд")
