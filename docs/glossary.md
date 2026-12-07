@@ -118,6 +118,7 @@ Full definitions, marker phrases and the decision tree: [typology.md](typology.m
 | development split / test split | Parts of the gold standard used for building methods and for the final evaluation; split by Case node, so that the assertions of one court decision never appear in both. |
 | held-out regions | Court regions excluded from development and used only to measure transferability. |
 | inter-annotator agreement | Agreement between two annotators on the same assertions, measured with Cohen's kappa. |
+| intra-annotator agreement | Agreement between two annotations of the same assertions by one annotator, made at an interval and without access to the first labels; measured with Cohen's kappa. |
 | adjudication | Resolution of disagreements between annotators into one final label. |
 | precision / recall / F1 | Share of predicted assertions of a status that are correct / share of true assertions of a status that are found / harmonic mean of the two. |
 | macro-F1 | Unweighted mean of F1 over statuses. |

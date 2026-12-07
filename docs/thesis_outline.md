@@ -14,7 +14,7 @@ graph built from a corpus of court decisions by determining their contextual sta
 |---|---|---|
 | T1 | Analyse approaches to fact extraction from court decisions and to assertion status detection | 1 |
 | T2 | Develop a typology of assertion statuses and annotation guidelines that account for the instance level and the structure of the decision | 2 |
-| T3 | Build an annotated gold standard and measure inter-annotator agreement | 2 |
+| T3 | Build an annotated gold standard and measure the agreement of its annotation | 2 |
 | T4 | Implement structural, contextual-rule, trainable and local-LLM methods | 3 |
 | T5 | Compare the methods by quality, transferability to new regions and scalability | 4 |
 | T6 | Apply the best method to the graph and measure the effect with internal metrics and domain scenarios | 5 |
@@ -88,7 +88,7 @@ Conclusions of Chapter 1
 2.5 Sampling design
     *Content:* strata by type of decision, assertion type and scenario
 2.6 Development and test splits and held-out regions
-2.7 Inter-annotator agreement and adjudication
+2.7 Agreement of repeated annotation
 2.8 Descriptive statistics of the gold standard
 Conclusions of Chapter 2
 
