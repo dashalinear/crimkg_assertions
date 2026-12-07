@@ -114,3 +114,24 @@ def test_duration_quantiles():
     q = llm.duration_quantiles([5.0, 1.0, 3.0, 2.0, 4.0])
     assert q == {"min": 1.0, "median": 3.0, "p90": 5.0, "max": 5.0}
     assert llm.duration_quantiles([]) is None
+
+
+def test_epochs_are_selected_at_checkpoints_of_one_run(monkeypatch):
+    calls = []
+
+    def fake_train(inputs, labels, config, epochs, schedule_epochs=None, on_epoch=None):
+        calls.append((epochs, schedule_epochs))
+        for e in range(1, epochs + 1):
+            on_epoch(e, None, e)  # the "model" is the epoch number
+        return None, None, []
+
+    def fake_predict(tok, model, inputs, max_length=512):
+        return ["IMPOSED" if model >= 20 else "NEGATED" for _ in inputs]
+
+    monkeypatch.setattr(encoder, "train", fake_train)
+    monkeypatch.setattr(encoder, "predict_labels", fake_predict)
+    config = encoder.EncoderConfig(epochs_grid=(12, 20, 30), folds=2)
+    out = encoder.select_epochs(["a", "b", "c", "d"], ["IMPOSED"] * 4, ["g1", "g2", "g3", "g4"],
+                                config)
+    assert all(c == (30, 30) for c in calls) and len(calls) <= 2
+    assert out["selected_epochs"] == 20 and out["schedule_epochs"] == 30

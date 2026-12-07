@@ -12,6 +12,9 @@ minutes. The model is loaded from the local Hugging Face cache only (no network 
 Training uses the development pool of the gold standard only. The number of epochs is
 selected by k-fold cross-validation over case groups inside the development pool; the
 final model is trained on the whole development pool with the selected number of epochs.
+Every fold is trained once for the largest number of epochs of the grid and evaluated at
+each number of the grid (checkpoints), with the learning-rate schedule of the largest number;
+the final model follows the same schedule and stops at the selected number.
 
 Usage:
     python -m crimkg_assertions.methods.encoder --corpus <corpus.jsonl> \
@@ -49,7 +52,7 @@ class EncoderConfig:
     right: int = 300
     max_length: int = 512
     use_structure_prefix: bool = True
-    epochs_grid: tuple[int, ...] = (3, 5, 8, 12)
+    epochs_grid: tuple[int, ...] = (12, 20, 30, 40)
     learning_rate: float = 5e-5
     batch_size: int = 16
     weight_decay: float = 0.01
@@ -128,9 +131,14 @@ def load_model(path_or_name: str, labels: Sequence[str]):
 
 
 def train(
-    inputs: Sequence[str], labels: Sequence[str], config: EncoderConfig, epochs: int
+    inputs: Sequence[str], labels: Sequence[str], config: EncoderConfig, epochs: int,
+    schedule_epochs: int | None = None, on_epoch=None,
 ):
-    """Fine-tune a fresh model and return (tokenizer, model, training log)."""
+    """Fine-tune a fresh model and return (tokenizer, model, training log).
+
+    The learning rate decays linearly over `schedule_epochs` (default: `epochs`); training
+    stops after `epochs`. `on_epoch(epoch, tokenizer, model)` is called after every epoch.
+    """
     import torch
     from torch.utils.data import DataLoader
 
@@ -154,7 +162,7 @@ def train(
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay
     )
-    total = max(1, epochs * len(loader))
+    total = max(1, (schedule_epochs or epochs) * len(loader))
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: 1 - step / total)
     log = []
     model.train()
@@ -171,6 +179,10 @@ def train(
             running += float(loss.detach()) * len(target)
         log.append({"epoch": epoch + 1, "loss": running / len(dataset),
                     "seconds": time.perf_counter() - t0})
+        if on_epoch is not None:
+            model.eval()
+            on_epoch(epoch + 1, tokenizer, model)
+            model.train()
     model.eval()
     return tokenizer, model, log
 
@@ -203,20 +215,25 @@ def select_epochs(inputs, labels, groups, config: EncoderConfig) -> dict:
     from crimkg_assertions.evaluation.metrics import macro_f1
 
     fold = folds_by_group(groups, config.folds, config.seed)
-    scores = {}
-    for epochs in config.epochs_grid:
-        gold_all, pred_all = [], []
-        for f in range(config.folds):
-            tr = [i for i, x in enumerate(fold) if x != f]
-            te = [i for i, x in enumerate(fold) if x == f]
-            if not te or not tr:
-                continue
-            tok, model, _ = train([inputs[i] for i in tr], [labels[i] for i in tr], config, epochs)
-            pred_all += predict_labels(tok, model, [inputs[i] for i in te], config.max_length)
-            gold_all += [labels[i] for i in te]
-        scores[epochs] = macro_f1(gold_all, pred_all)
+    grid, last = set(config.epochs_grid), max(config.epochs_grid)
+    gold_all: list[str] = []
+    pred_all: dict[int, list[str]] = {e: [] for e in sorted(grid)}
+    for f in range(config.folds):
+        tr = [i for i, x in enumerate(fold) if x != f]
+        te = [i for i, x in enumerate(fold) if x == f]
+        if not te or not tr:
+            continue
+        test_inputs = [inputs[i] for i in te]
+
+        def checkpoint(epoch, tok, model, test_inputs=test_inputs):
+            if epoch in grid:
+                pred_all[epoch] += predict_labels(tok, model, test_inputs, config.max_length)
+
+        train([inputs[i] for i in tr], [labels[i] for i in tr], config, last, last, checkpoint)
+        gold_all += [labels[i] for i in te]
+    scores = {e: macro_f1(gold_all, p) for e, p in pred_all.items()}
     best = max(scores, key=lambda e: (scores[e] or 0, -e))
-    return {"cv_macro_f1": scores, "selected_epochs": best}
+    return {"cv_macro_f1": scores, "selected_epochs": best, "schedule_epochs": last}
 
 
 class EncoderMethod:
@@ -290,7 +307,8 @@ def main(argv: list[str] | None = None) -> int:
         {"cv_macro_f1": None, "selected_epochs": args.epochs}
         if args.epochs else select_epochs(inputs, labels, groups, config)
     )
-    tokenizer, model, log = train(inputs, labels, config, selection["selected_epochs"])
+    tokenizer, model, log = train(inputs, labels, config, selection["selected_epochs"],
+                                  selection.get("schedule_epochs"))
     args.out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(args.out)
     tokenizer.save_pretrained(args.out)
