@@ -158,3 +158,32 @@ def test_coarse_groups_follow_the_typology():
     assert evaluate.coarse("UPHELD") == evaluate.coarse("MODIFIED_OR_REVERSED") == "REVIEWED"
     assert evaluate.coarse("NEGATED") == "NOT_A_FACT"
     assert evaluate.coarse("NOT_MAIN") == "NOT_MAIN"
+
+
+def test_scenario_errors_on_gold():
+    from crimkg_assertions.experiments.scenarios_gold import SCENARIOS, errors, evaluate
+
+    s3 = next(s for s in SCENARIOS if s.name == "scenario_3_acquittals")
+    rows = [
+        {"doc_id": "a", "kind": "OUTCOME", "value_type": "CONVICTION", "h_instance": "FIRST",
+         "design_weight": "1"},
+        {"doc_id": "b", "kind": "OUTCOME", "value_type": "ACQUITTAL", "h_instance": "APPELLATE",
+         "design_weight": "1"},
+        {"doc_id": "c", "kind": "OUTCOME", "value_type": "CONVICTION", "h_instance": "FIRST",
+         "design_weight": "2"},
+    ]
+    gold = ["IMPOSED", "UPHELD", "IMPOSED"]
+    g, b, a, eb, ea = errors(s3, rows, gold, ["IMPOSED", "IMPOSED", "IMPOSED"])
+    # gold: no acquittal among first-instance imposed outcomes; before: 1 of 4 by weight
+    assert (g, b, a) == (0.0, 0.25, 0.0)
+    assert (eb, ea) == (0.25, 0.0)
+    result = evaluate(s3, rows, gold, ["IMPOSED", "IMPOSED", "IMPOSED"], n=50)
+    assert result["decrease"]["estimate"] == 0.25
+
+    s4 = next(s for s in SCENARIOS if s.name == "scenario_4_final_penalty")
+    pen = [{"doc_id": "d", "kind": "PENALTY", "value_type": "FINE", "conditional": "False",
+            "design_weight": "1"} for _ in range(4)]
+    g, b, a, eb, ea = errors(s4, pen, ["IMPOSED", "UPHELD", "UPHELD", "NEGATED"],
+                             ["IMPOSED", "IMPOSED", "UPHELD", "NEGATED"])
+    assert (g, b, a) == (0.25, 1.0, 0.5)
+    assert (eb, ea) == (0.75, 0.25)

@@ -186,6 +186,29 @@ def gold_evaluation(put) -> None:
         put("encoder_corpus_assertions", ec["assertions"], f, "assertions")
         put("encoder_corpus_min", round(ec["seconds"] / 60, 1), f, "seconds / 60")
 
+    f = "20261208_scenarios_gold_v1.json"  # H5: scenario answers on the gold standard
+    sg = load(f)
+    if sg:
+        short_sc = {"scenario_1_penalties_158_2": "s1", "scenario_3_acquittals": "s3",
+                    "scenario_4_final_penalty": "s4"}
+        for name, s in short_sc.items():
+            block = sg["scenarios"][name]
+            put(f"h5_{s}_n", block["assertions"], f, f"{name}.assertions")
+            put(f"h5_{s}_docs", block["documents"], f, f"{name}.documents")
+            put(f"h5_{s}_gold_imposed", block["gold_imposed"], f, f"{name}.gold_imposed")
+            for m in ("context_rules", "encoder"):
+                e, k = block[m], f"h5_{s}_{short(m)}"
+                for part in ("gold_answer", "before_answer", "after_answer"):
+                    if isinstance(e[part], float):
+                        put(f"{k}_{part.split('_')[0]}", r3(e[part]), f, f"{name}.{m}.{part}")
+                put(f"{k}_err_before", r3(e["error_before"]), f, f"{name}.{m}.error_before")
+                put(f"{k}_err_after", r3(e["error_after"]), f, f"{name}.{m}.error_after")
+                d = e["decrease"]
+                put(f"{k}_dec", r3(d["estimate"]), f, f"{name}.{m}.decrease.estimate")
+                put(f"{k}_dec_lo", r3(d["ci_low"]), f, f"{name}.{m}.decrease.ci_low")
+                put(f"{k}_dec_hi", r3(d["ci_high"]), f, f"{name}.{m}.decrease.ci_high")
+        put("h5_assertions", sg["assertions"], f, "assertions")
+
     f = "20261207_scenarios_encoder_v1.json"
     se = load(f)
     if se:

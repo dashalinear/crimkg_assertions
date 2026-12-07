@@ -2194,21 +2194,6 @@
   "source": "20261127_scalability_encoder_v2.json",
   "formula": "100 * (max - min) / min over repeats at 10%"
  },
- "scal_baseline_ratio_100_10": {
-  "value": 10.6,
-  "source": "20261127_scalability_v1.json",
-  "formula": "processing_seconds at 100% / at 10%"
- },
- "scal_baseline_100_proc_min": {
-  "value": 1.4,
-  "source": "20261127_scalability_v1.json",
-  "formula": "processing_seconds at 100% / 60"
- },
- "scal_baseline_100_wall_min": {
-  "value": 1.5,
-  "source": "20261127_scalability_v1.json",
-  "formula": "wall_seconds at 100% / 60"
- },
  "scal_encoder_ratio_100_10": {
   "value": 7.7,
   "source": "20261127_scalability_encoder_v2.json",
@@ -2222,6 +2207,21 @@
  "scal_encoder_100_wall_min": {
   "value": 13.0,
   "source": "20261127_scalability_encoder_v2.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_operative_rule_ratio_100_10": {
+  "value": 10.1,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_operative_rule_100_proc_min": {
+  "value": 1.7,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_operative_rule_100_wall_min": {
+  "value": 1.8,
+  "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
  "scal_context_rules_ratio_100_10": {
@@ -2239,18 +2239,18 @@
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
- "scal_operative_rule_ratio_100_10": {
-  "value": 10.1,
+ "scal_baseline_ratio_100_10": {
+  "value": 10.6,
   "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / at 10%"
  },
- "scal_operative_rule_100_proc_min": {
-  "value": 1.7,
+ "scal_baseline_100_proc_min": {
+  "value": 1.4,
   "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / 60"
  },
- "scal_operative_rule_100_wall_min": {
-  "value": 1.8,
+ "scal_baseline_100_wall_min": {
+  "value": 1.5,
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
@@ -17108,6 +17108,266 @@
   "value": 11.8,
   "source": "20261207_encoder_corpus_v1.json",
   "formula": "seconds / 60"
+ },
+ "h5_s1_n": {
+  "value": 86,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.assertions"
+ },
+ "h5_s1_docs": {
+  "value": 76,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.documents"
+ },
+ "h5_s1_gold_imposed": {
+  "value": 19,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.gold_imposed"
+ },
+ "h5_s1_rules_err_before": {
+  "value": 0.594,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.context_rules.error_before"
+ },
+ "h5_s1_rules_err_after": {
+  "value": 0.016,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.context_rules.error_after"
+ },
+ "h5_s1_rules_dec": {
+  "value": 0.579,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.context_rules.decrease.estimate"
+ },
+ "h5_s1_rules_dec_lo": {
+  "value": 0.366,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.context_rules.decrease.ci_low"
+ },
+ "h5_s1_rules_dec_hi": {
+  "value": 0.696,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.context_rules.decrease.ci_high"
+ },
+ "h5_s1_encoder_err_before": {
+  "value": 0.594,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.encoder.error_before"
+ },
+ "h5_s1_encoder_err_after": {
+  "value": 0.085,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.encoder.error_after"
+ },
+ "h5_s1_encoder_dec": {
+  "value": 0.509,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.encoder.decrease.estimate"
+ },
+ "h5_s1_encoder_dec_lo": {
+  "value": 0.322,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.encoder.decrease.ci_low"
+ },
+ "h5_s1_encoder_dec_hi": {
+  "value": 0.685,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_1_penalties_158_2.encoder.decrease.ci_high"
+ },
+ "h5_s3_n": {
+  "value": 100,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.assertions"
+ },
+ "h5_s3_docs": {
+  "value": 100,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.documents"
+ },
+ "h5_s3_gold_imposed": {
+  "value": 35,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.gold_imposed"
+ },
+ "h5_s3_rules_gold": {
+  "value": 0.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.gold_answer"
+ },
+ "h5_s3_rules_before": {
+  "value": 0.248,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.before_answer"
+ },
+ "h5_s3_rules_after": {
+  "value": 0.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.after_answer"
+ },
+ "h5_s3_rules_err_before": {
+  "value": 0.248,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.error_before"
+ },
+ "h5_s3_rules_err_after": {
+  "value": 0.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.error_after"
+ },
+ "h5_s3_rules_dec": {
+  "value": 0.248,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.decrease.estimate"
+ },
+ "h5_s3_rules_dec_lo": {
+  "value": 0.141,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.decrease.ci_low"
+ },
+ "h5_s3_rules_dec_hi": {
+  "value": 0.362,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.context_rules.decrease.ci_high"
+ },
+ "h5_s3_encoder_gold": {
+  "value": 0.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.gold_answer"
+ },
+ "h5_s3_encoder_before": {
+  "value": 0.248,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.before_answer"
+ },
+ "h5_s3_encoder_after": {
+  "value": 0.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.after_answer"
+ },
+ "h5_s3_encoder_err_before": {
+  "value": 0.248,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.error_before"
+ },
+ "h5_s3_encoder_err_after": {
+  "value": 0.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.error_after"
+ },
+ "h5_s3_encoder_dec": {
+  "value": 0.248,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.decrease.estimate"
+ },
+ "h5_s3_encoder_dec_lo": {
+  "value": 0.141,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.decrease.ci_low"
+ },
+ "h5_s3_encoder_dec_hi": {
+  "value": 0.362,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_3_acquittals.encoder.decrease.ci_high"
+ },
+ "h5_s4_n": {
+  "value": 72,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.assertions"
+ },
+ "h5_s4_docs": {
+  "value": 66,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.documents"
+ },
+ "h5_s4_gold_imposed": {
+  "value": 14,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.gold_imposed"
+ },
+ "h5_s4_rules_gold": {
+  "value": 0.172,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.gold_answer"
+ },
+ "h5_s4_rules_before": {
+  "value": 1.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.before_answer"
+ },
+ "h5_s4_rules_after": {
+  "value": 0.181,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.after_answer"
+ },
+ "h5_s4_rules_err_before": {
+  "value": 0.828,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.error_before"
+ },
+ "h5_s4_rules_err_after": {
+  "value": 0.009,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.error_after"
+ },
+ "h5_s4_rules_dec": {
+  "value": 0.819,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.decrease.estimate"
+ },
+ "h5_s4_rules_dec_lo": {
+  "value": 0.681,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.decrease.ci_low"
+ },
+ "h5_s4_rules_dec_hi": {
+  "value": 0.899,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.context_rules.decrease.ci_high"
+ },
+ "h5_s4_encoder_gold": {
+  "value": 0.172,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.gold_answer"
+ },
+ "h5_s4_encoder_before": {
+  "value": 1.0,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.before_answer"
+ },
+ "h5_s4_encoder_after": {
+  "value": 0.188,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.after_answer"
+ },
+ "h5_s4_encoder_err_before": {
+  "value": 0.828,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.error_before"
+ },
+ "h5_s4_encoder_err_after": {
+  "value": 0.015,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.error_after"
+ },
+ "h5_s4_encoder_dec": {
+  "value": 0.812,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.decrease.estimate"
+ },
+ "h5_s4_encoder_dec_lo": {
+  "value": 0.672,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.decrease.ci_low"
+ },
+ "h5_s4_encoder_dec_hi": {
+  "value": 0.896,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "scenario_4_final_penalty.encoder.decrease.ci_high"
+ },
+ "h5_assertions": {
+  "value": 400,
+  "source": "20261208_scenarios_gold_v1.json",
+  "formula": "assertions"
  },
  "s1_encoder_after_imposed_final_tv": {
   "value": 0.463,

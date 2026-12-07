@@ -1,0 +1,187 @@
+{
+  "created_at": "2026-12-07T20:33:14.440102+00:00",
+  "code_version": "0.0.1",
+  "code_revision": "b4230a9",
+  "pools": [
+    "test",
+    "heldout"
+  ],
+  "assertions": 400,
+  "note": "design-weighted answers; decrease = error before - error after, paired cluster bootstrap over documents",
+  "scenarios": {
+    "scenario_1_penalties_158_2": {
+      "assertions": 86,
+      "documents": 76,
+      "gold_imposed": 19,
+      "context_rules": {
+        "gold_answer": {
+          "imprisonment": 0.46889043313466167,
+          "conditional_imprisonment": 0.004643642514023359,
+          "correctional_labor": 0.47604923419906137,
+          "compulsory_labor": 0.0,
+          "fine": 0.05041669015225361,
+          "restriction_of_freedom": 0.0
+        },
+        "before_answer": {
+          "imprisonment": 0.2087054134028457,
+          "conditional_imprisonment": 0.0007184464520289443,
+          "correctional_labor": 0.14591976141698987,
+          "compulsory_labor": 0.06328668011254965,
+          "fine": 0.05591458769997964,
+          "restriction_of_freedom": 0.5254551109156061
+        },
+        "after_answer": {
+          "imprisonment": 0.46694420387843066,
+          "conditional_imprisonment": 0.005966543598158531,
+          "correctional_labor": 0.4623096363148325,
+          "compulsory_labor": 0.0,
+          "fine": 0.06477961620857833,
+          "restriction_of_freedom": 0.0
+        },
+        "error_before": 0.5942396885758818,
+        "error_after": 0.015685827140459872,
+        "decrease": {
+          "estimate": 0.578553861435422,
+          "ci_low": 0.3664026283369191,
+          "ci_high": 0.6964817189022057,
+          "resamples": 2000,
+          "skipped": 0,
+          "excludes_zero": true
+        }
+      },
+      "encoder": {
+        "gold_answer": {
+          "imprisonment": 0.46889043313466167,
+          "conditional_imprisonment": 0.004643642514023359,
+          "correctional_labor": 0.47604923419906137,
+          "compulsory_labor": 0.0,
+          "fine": 0.05041669015225361,
+          "restriction_of_freedom": 0.0
+        },
+        "before_answer": {
+          "imprisonment": 0.2087054134028457,
+          "conditional_imprisonment": 0.0007184464520289443,
+          "correctional_labor": 0.14591976141698987,
+          "compulsory_labor": 0.06328668011254965,
+          "fine": 0.05591458769997964,
+          "restriction_of_freedom": 0.5254551109156061
+        },
+        "after_answer": {
+          "imprisonment": 0.5445735314040107,
+          "conditional_imprisonment": 0.0054471131594874605,
+          "correctional_labor": 0.39083926970492383,
+          "compulsory_labor": 0.0,
+          "fine": 0.05914008573157813,
+          "restriction_of_freedom": 0.0
+        },
+        "error_before": 0.5942396885758818,
+        "error_after": 0.08520996449413758,
+        "decrease": {
+          "estimate": 0.5090297240817443,
+          "ci_low": 0.32232796922960955,
+          "ci_high": 0.6850325430479502,
+          "resamples": 2000,
+          "skipped": 0,
+          "excludes_zero": true
+        }
+      }
+    },
+    "scenario_3_acquittals": {
+      "assertions": 100,
+      "documents": 100,
+      "gold_imposed": 35,
+      "context_rules": {
+        "gold_answer": 0.0,
+        "before_answer": 0.24819510686470012,
+        "after_answer": 0.0,
+        "error_before": 0.24819510686470012,
+        "error_after": 0.0,
+        "decrease": {
+          "estimate": 0.24819510686470012,
+          "ci_low": 0.14139584716972525,
+          "ci_high": 0.3617206033903671,
+          "resamples": 2000,
+          "skipped": 0,
+          "excludes_zero": true
+        }
+      },
+      "encoder": {
+        "gold_answer": 0.0,
+        "before_answer": 0.24819510686470012,
+        "after_answer": 0.0,
+        "error_before": 0.24819510686470012,
+        "error_after": 0.0,
+        "decrease": {
+          "estimate": 0.24819510686470012,
+          "ci_low": 0.14139584716972525,
+          "ci_high": 0.3617206033903671,
+          "resamples": 2000,
+          "skipped": 0,
+          "excludes_zero": true
+        }
+      }
+    },
+    "scenario_4_final_penalty": {
+      "assertions": 72,
+      "documents": 66,
+      "gold_imposed": 14,
+      "context_rules": {
+        "gold_answer": 0.17237101166711888,
+        "before_answer": 1.0,
+        "after_answer": 0.1810886837377488,
+        "error_before": 0.8276289883328811,
+        "error_after": 0.008717672070629928,
+        "decrease": {
+          "estimate": 0.8189113162622512,
+          "ci_low": 0.6810253199545935,
+          "ci_high": 0.8986880101281608,
+          "resamples": 2000,
+          "skipped": 0,
+          "excludes_zero": true
+        }
+      },
+      "encoder": {
+        "gold_answer": 0.17237101166711888,
+        "before_answer": 1.0,
+        "after_answer": 0.18785738479278025,
+        "error_before": 0.8276289883328811,
+        "error_after": 0.015486373125661368,
+        "decrease": {
+          "estimate": 0.8121426152072198,
+          "ci_low": 0.6715454948059046,
+          "ci_high": 0.8961467571037773,
+          "resamples": 2000,
+          "skipped": 0,
+          "excludes_zero": true
+        }
+      }
+    },
+    "scenario_2_appellate_review": {
+      "testable": false,
+      "note": "the answer comes from the review outcome detected by the structural heuristics; the review outcome is not annotated in the gold standard"
+    }
+  },
+  "h5": {
+    "context_rules": {
+      "scenarios_with_decrease": [
+        "scenario_1_penalties_158_2",
+        "scenario_3_acquittals",
+        "scenario_4_final_penalty"
+      ],
+      "testable": 3,
+      "required": 3,
+      "confirmed": true
+    },
+    "encoder": {
+      "scenarios_with_decrease": [
+        "scenario_1_penalties_158_2",
+        "scenario_3_acquittals",
+        "scenario_4_final_penalty"
+      ],
+      "testable": 3,
+      "required": 3,
+      "confirmed": true
+    }
+  },
+  "command": "python -m crimkg_assertions.experiments.scenarios_gold --gold-dir <gold> --predictions <private predictions> --out results/20261208_scenarios_gold_v1.json"
+}
