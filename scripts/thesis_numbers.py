@@ -30,6 +30,179 @@ def pct(a: float, b: float) -> float:
     return round(100 * a / b, 1)
 
 
+#: Short names of the methods in the keys of the gold-standard evaluation.
+SHORT = {
+    "baseline": "baseline", "operative_rule": "operative", "context_rules": "rules",
+    "encoder": "encoder", "encoder[no_structure_prefix]": "encoder_noprefix", "llm": "llm",
+}
+SETS = {"test": "test", "heldout": "heldout", "heldout:26": "heldout26",
+        "test+heldout:first": "first", "test+heldout:review": "review"}
+
+
+def short(name: str) -> str:
+    if name in SHORT:
+        return SHORT[name]
+    if name.startswith("context_rules["):
+        return "rules_" + name[len("context_rules["):-1].removeprefix("no_")
+    return name
+
+
+def r3(x):
+    return None if x is None else round(x, 3)
+
+
+def gold_evaluation(put) -> None:
+    """Numbers of Chapters 4 and 5 that depend on the gold standard."""
+    f = "20261207_evaluation_gold_v1_v4.json"  # main evaluation; classifier v2
+    ev = load(f)
+    if ev:
+        for set_name, s in SETS.items():
+            block = ev["sets"][set_name]
+            put(f"ev_{s}_n", block["n"], f, f"sets.{set_name}.n")
+            put(f"ev_{s}_docs", block["documents"], f, f"sets.{set_name}.documents")
+            for name, m in block["methods"].items():
+                k = f"ev_{s}_{short(name)}"
+                b, ci = m["imposed_binary"], m.get("ci", {})
+                for metric, value in (("p", b["precision"]), ("r", b["recall"]),
+                                      ("f1", b["f1"])):
+                    put(f"{k}_{metric}", r3(value), f, f"sets.{set_name}.{name}.{metric}")
+                for metric, cik in (("p", "imposed_precision"), ("r", "imposed_recall"),
+                                    ("f1", "imposed_f1"), ("macro", "macro_f1")):
+                    if cik in ci:
+                        put(f"{k}_{metric}_lo", r3(ci[cik]["ci_low"]), f, f"ci.{cik}.ci_low")
+                        put(f"{k}_{metric}_hi", r3(ci[cik]["ci_high"]), f, f"ci.{cik}.ci_high")
+                if "macro_f1" in m:
+                    put(f"{k}_macro", r3(m["macro_f1"]), f, f"sets.{set_name}.{name}.macro_f1")
+                if "coarse" in m:
+                    put(f"{k}_coarse", r3(m["coarse"]["macro_f1"]), f, "coarse.macro_f1")
+                if m.get("weighted_imposed_precision") is not None:
+                    put(f"{k}_wp", r3(m["weighted_imposed_precision"]), f,
+                        "weighted_imposed_precision (4.4)")
+                for cls, pc in m.get("per_class", {}).items():
+                    if set_name == "test":
+                        put(f"{k}_cls_{cls.lower()}_f1", r3(pc["f1"]), f, f"per_class.{cls}.f1")
+                    put(f"ev_{s}_support_{cls.lower()}", pc["support"], f,
+                        f"sets.{set_name}.per_class.{cls}.support")
+            for ref in ("baseline", "operative_rule"):
+                for name, d in block.get(f"difference_vs_{ref}", {}).items():
+                    k = f"diff_{s}_{short(name)}_vs_{SHORT[ref]}"
+                    for metric, dk in (("p", "imposed_precision"), ("r", "imposed_recall"),
+                                       ("f1", "imposed_f1")):
+                        x = d[dk]
+                        put(f"{k}_{metric}", r3(x["estimate"]), f, f"difference.{dk}.estimate")
+                        put(f"{k}_{metric}_lo", r3(x["ci_low"]), f, f"difference.{dk}.ci_low")
+                        put(f"{k}_{metric}_hi", r3(x["ci_high"]), f, f"difference.{dk}.ci_high")
+        for name, t in ev["transfer"].items():
+            x = t["test_minus_heldout"]
+            k = f"drop_{short(name)}"
+            put(k, r3(x["estimate"]), f, f"transfer.{name}.estimate (test minus held-out)")
+            put(f"{k}_lo", r3(x["ci_low"]), f, f"transfer.{name}.ci_low")
+            put(f"{k}_hi", r3(x["ci_high"]), f, f"transfer.{name}.ci_high")
+        for name, e in ev["errors_test"].items():
+            put(f"errors_{short(name)}", e["errors"], f, f"errors_test.{name}.errors")
+            for pair, n in e["confusions"].items():
+                gold, pred = (x.strip().lower() for x in pair.split("->"))
+                put(f"conf_{short(name)}_{gold}_{pred}", n, f, f"confusions.{pair}")
+            for part, n in e["by_part"].items():
+                put(f"errors_{short(name)}_part_{part.lower()}", n, f, f"by_part.{part}")
+            for rule, n in e.get("by_rule", {}).items():
+                put(f"errors_{short(name)}_rule_{rule.replace(':', '_')}", n, f, f"by_rule.{rule}")
+
+    f = "20261206_evaluation_gold_v1_v3.json"  # classifier v1, frozen before the test pools
+    ev = load(f)
+    if ev:
+        for set_name, s in SETS.items():
+            m = ev["sets"][set_name]["methods"]
+            for name in ("encoder", "encoder[no_structure_prefix]"):
+                k = f"v1_{s}_{short(name)}"
+                put(f"{k}_f1", r3(m[name]["imposed_binary"]["f1"]), f, f"{set_name}.{name}.f1")
+                put(f"{k}_p", r3(m[name]["imposed_binary"]["precision"]), f, "precision")
+                put(f"{k}_r", r3(m[name]["imposed_binary"]["recall"]), f, "recall")
+                put(f"{k}_macro", r3(m[name]["macro_f1"]), f, f"{set_name}.{name}.macro_f1")
+        d = ev["sets"]["test+heldout:review"]["difference_vs_operative_rule"]["encoder"]
+        x = d["imposed_f1"]
+        put("v1_diff_review_encoder_vs_operative_f1", r3(x["estimate"]), f, "estimate")
+        put("v1_diff_review_encoder_vs_operative_f1_lo", r3(x["ci_low"]), f, "ci_low")
+        put("v1_diff_review_encoder_vs_operative_f1_hi", r3(x["ci_high"]), f, "ci_high")
+        put("v1_drop_encoder", r3(ev["transfer"]["encoder"]["test_minus_heldout"]["estimate"]), f,
+            "transfer.encoder.estimate")
+        put("v1_errors_encoder", ev["errors_test"]["encoder"]["errors"], f, "errors_test")
+
+    f = "20261207_method_selection_v2.json"
+    sel = load(f)
+    if sel:
+        for set_name, s in (("test", "test"), ("test+heldout:review", "review")):
+            for name, d in sel["sets"][set_name]["difference_vs_context_rules"].items():
+                for metric, x in d.items():
+                    k = f"sel_{s}_{short(name)}_vs_rules_{metric.replace('imposed_', '')}"
+                    put(k, r3(x["estimate"]), f, f"{set_name}.{name}.{metric}.estimate")
+                    put(f"{k}_lo", r3(x["ci_low"]), f, "ci_low")
+                    put(f"{k}_hi", r3(x["ci_high"]), f, "ci_high")
+        for block in sel["ablation_test"].values():
+            for name, d in block.items():
+                for metric in ("macro_f1", "imposed_f1"):
+                    x = d[metric]
+                    k = f"abl_{short(name)}_{metric.replace('imposed_', '')}"
+                    put(k, r3(x["estimate"]), f, f"ablation.{name}.{metric}.estimate")
+                    put(f"{k}_lo", r3(x["ci_low"]), f, "ci_low")
+                    put(f"{k}_hi", r3(x["ci_high"]), f, "ci_high")
+
+    for f, k in (("20261206_encoder_training_v1.json", "train_v1"),
+                 ("20261207_encoder_training_v2.json", "train_v2"),
+                 ("20261207_encoder_training_noprefix_v2.json", "train_noprefix_v2")):
+        tr = load(f)
+        if tr:
+            put(f"{k}_epochs", tr["selected_epochs"], f, "selected_epochs")
+            put(f"{k}_examples", tr["training_examples"], f, "training_examples")
+            put(f"{k}_hours", round(tr["total_seconds"] / 3600, 1), f, "total_seconds / 3600")
+            for epochs, score in tr["cv_macro_f1"].items():
+                put(f"{k}_cv_{epochs}", r3(score), f, f"cv_macro_f1.{epochs}")
+
+    f = "20261206_llm_timing_gold_v1.json"
+    lt = load(f)
+    if lt:
+        put("llm_calls", lt["model_calls"], f, "model_calls")
+        put("llm_seconds_per_call", round(lt["seconds_per_call"], 1), f, "seconds_per_call")
+        q = lt["seconds_per_call_quantiles"]
+        put("llm_seconds_median", round(q["median"], 1), f, "quantiles.median")
+        put("llm_seconds_p90", round(q["p90"], 1), f, "quantiles.p90")
+        put("llm_inference_hours", round(lt["inference_seconds"] / 3600, 1), f,
+            "inference_seconds / 3600")
+        put("llm_unclear_answers", lt["unclear_answers"], f, "unclear_answers")
+        put("llm_server_peak_gib", round(lt["server"]["peak_bytes"] / 2**30, 1), f,
+            "server.peak_bytes / 2^30")
+        cs = load(f"{DATE}_corpus_stats_v1.json")
+        if cs:
+            rep = cs["baseline_reproduction"]["corpus"]
+            n = rep["penalty_assertions"] + rep["outcome_assertions"]
+            put("llm_corpus_hours", round(n * lt["seconds_per_call"] / 3600), f,
+                "assertions_total * seconds_per_call / 3600")
+            put("llm_corpus_days", round(n * lt["seconds_per_call"] / 86400, 1), f,
+                "assertions_total * seconds_per_call / 86400")
+
+    f = "20261207_encoder_corpus_v1.json"
+    ec = load(f)
+    if ec:
+        put("encoder_corpus_assertions", ec["assertions"], f, "assertions")
+        put("encoder_corpus_min", round(ec["seconds"] / 60, 1), f, "seconds / 60")
+
+    f = "20261207_scenarios_encoder_v1.json"
+    se = load(f)
+    if se:
+        s1 = se["scenario_1_penalties_158_2"]
+        for v in ("after_imposed_final", "after_imposed_final_or_upheld"):
+            put(f"s1_encoder_{v}_tv", r3(s1[v]["total_variation_to_official"]), f,
+                f"scenario_1.{v}.total_variation_to_official")
+            put(f"s1_encoder_{v}_n", s1[v]["assertions"], f, f"scenario_1.{v}.assertions")
+        s3 = se["scenario_3_acquittals"]["after_first_instance_imposed"]
+        put("s3_encoder_after_pct", round(100 * s3["share"], 2), f,
+            "100 * scenario_3.after_first_instance_imposed.share")
+        put("s3_encoder_after_acquittals", s3["acquittal"], f, "after.acquittal")
+        s4 = se["scenario_4_final_penalty"]
+        put("s4_encoder_one_after_pct", round(100 * s4["share_with_exactly_one_after"], 1), f,
+            "100 * share_with_exactly_one_after")
+
+
 def main() -> int:
     reg: dict[str, dict] = {}
 
@@ -379,6 +552,8 @@ def main() -> int:
         put("machine_logical_cpus", m["logical_cpus"], f, "machine.logical_cpus")
         put("machine_memory_gib", round(m["memory_bytes"] / 2**30, 1), f, "machine.memory_bytes")
         put("machine_physical_cpus", m["physical_cpus"], f, "machine.physical_cpus")
+
+    gold_evaluation(put)
 
     OUT.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(reg)} numbers -> {OUT.relative_to(ROOT)}")

@@ -103,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
             last = 0
             for match in COMMENT.finditer(para):
                 before = para[last : match.start()]
-                plain = COMMENT.sub("", before)
+                plain = COMMENT.sub("", before).replace("−", "-")  # typographic minus
                 for key in (k.strip() for k in match.group("keys").split(",") if k.strip()):
                     entry = registry.get(key)
                     if entry is None:

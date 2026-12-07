@@ -1,0 +1,77 @@
+{
+  "created_at": "2026-12-07T18:43:22.405296+00:00",
+  "code_version": "0.0.1",
+  "code_revision": "77f653f",
+  "note": "predicted statuses, not accuracy; no gold standard is used",
+  "model": "models/rubert_tiny2_v2",
+  "documents": 53760,
+  "assertions": 67813,
+  "status_by_group": {
+    "APPELLATE_ORDER": {
+      "EXECUTED_SENTENCE": 1246,
+      "EXTRACTION_ERROR": 4,
+      "IMPOSED": 811,
+      "MODIFIED_OR_REVERSED": 1242,
+      "NEGATED": 4450,
+      "PARTY_POSITION": 1679,
+      "PRIOR_CONVICTION": 2485,
+      "STATUTORY_NORM": 726,
+      "UPHELD": 3797
+    },
+    "APPELLATE_RULING": {
+      "EXECUTED_SENTENCE": 254,
+      "IMPOSED": 1233,
+      "MODIFIED_OR_REVERSED": 1013,
+      "NEGATED": 8491,
+      "PARTY_POSITION": 2241,
+      "PRIOR_CONVICTION": 1477,
+      "STATUTORY_NORM": 358,
+      "UPHELD": 4694
+    },
+    "CASSATION": {
+      "EXECUTED_SENTENCE": 465,
+      "IMPOSED": 647,
+      "MODIFIED_OR_REVERSED": 334,
+      "NEGATED": 2948,
+      "PARTY_POSITION": 608,
+      "PRIOR_CONVICTION": 1568,
+      "STATUTORY_NORM": 662,
+      "UPHELD": 1846
+    },
+    "FIRST_VERDICT": {
+      "EXECUTED_SENTENCE": 50,
+      "EXTRACTION_ERROR": 2,
+      "IMPOSED": 9491,
+      "MODIFIED_OR_REVERSED": 53,
+      "NEGATED": 9869,
+      "PARTY_POSITION": 73,
+      "PRIOR_CONVICTION": 903,
+      "STATUTORY_NORM": 90,
+      "UPHELD": 50
+    },
+    "OTHER": {
+      "EXECUTED_SENTENCE": 26,
+      "EXTRACTION_ERROR": 1,
+      "IMPOSED": 523,
+      "MODIFIED_OR_REVERSED": 64,
+      "NEGATED": 286,
+      "PARTY_POSITION": 546,
+      "PRIOR_CONVICTION": 108,
+      "STATUTORY_NORM": 334,
+      "UPHELD": 65
+    }
+  },
+  "status_total": {
+    "NEGATED": 26044,
+    "IMPOSED": 12705,
+    "UPHELD": 10452,
+    "PRIOR_CONVICTION": 6541,
+    "PARTY_POSITION": 5147,
+    "MODIFIED_OR_REVERSED": 2706,
+    "STATUTORY_NORM": 2170,
+    "EXECUTED_SENTENCE": 2041,
+    "EXTRACTION_ERROR": 7
+  },
+  "seconds": 706.9986148000025,
+  "command": "python -m crimkg_assertions.experiments.encoder_corpus --corpus <corpus.jsonl> --model models/rubert_tiny2_v2 --predictions <private file> --out results/20261207_encoder_corpus_v1.json"
+}

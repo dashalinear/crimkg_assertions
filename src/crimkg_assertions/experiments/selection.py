@@ -5,6 +5,9 @@ rule. The selection rule also needs the difference between the multi-class metho
 themselves: is the F1 of `IMPOSED` of the classifier significantly different from that of
 the contextual rules? This module computes the paired cluster bootstrap of that difference
 on the test pool of the main regions and on the review decisions of both test pools.
+For the ablation study (Section 4.4) it also computes, on the test pool, the difference of
+every ablated variant of the contextual rules from the full rules and of the classifier
+without the structural prefix from the full classifier.
 
 Usage:
     python -m crimkg_assertions.experiments.selection --gold-dir annotation/private/gold_v1 \
@@ -38,21 +41,31 @@ SETS = ("test", "test+heldout:review")
 METRICS = (imposed_precision, imposed_recall, imposed_f1, mt.macro_f1)
 
 
-def compare(rows: list[dict], predictions: dict[str, dict[str, dict]]) -> dict:
+def compare(rows: list[dict], predictions: dict[str, dict[str, dict]],
+            reference: str = REFERENCE, candidates=CANDIDATES) -> dict:
     gold = [r["final_status"] for r in rows]
     clusters = [r["doc_id"] for r in rows]
 
     def pred(name):
         return [predictions[name].get(r["assertion_id"], {}).get("status", UNCLEAR) for r in rows]
 
-    reference = pred(REFERENCE)
+    ref = pred(reference)
     return {
         name: {
             metric.__name__: paired_difference(
-                gold, pred(name), reference, clusters, metric, N_BOOT).as_dict()
+                gold, pred(name), ref, clusters, metric, N_BOOT).as_dict()
             for metric in METRICS
         }
-        for name in CANDIDATES if name in predictions
+        for name in candidates if name in predictions
+    }
+
+
+def ablations(rows: list[dict], predictions: dict[str, dict[str, dict]]) -> dict:
+    rules = [n for n in predictions if n.startswith(REFERENCE + "[")]
+    return {
+        "difference_vs_context_rules": compare(rows, predictions, REFERENCE, rules),
+        "difference_vs_encoder": compare(rows, predictions, "encoder",
+                                         ["encoder[no_structure_prefix]"]),
     }
 
 
@@ -77,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         "note": f"paired cluster bootstrap, candidate minus {REFERENCE}",
         "sets": {name: {"n": len(sets[name]), "difference_vs_" + REFERENCE:
                         compare(sets[name], predictions)} for name in SETS},
+        "ablation_test": ablations(sets["test"], predictions),
         "command": "python -m crimkg_assertions.experiments.selection --gold-dir <gold> "
         f"--predictions <private predictions> --out {args.out.as_posix()}",
     }
