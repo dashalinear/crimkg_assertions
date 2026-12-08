@@ -72,3 +72,36 @@ def test_keys_follow_the_order_of_the_page():
     assert keys.KEYS["0"] == "IMPOSED" and keys.KEYS["U"] == "UNCLEAR"
     rows = keys.convert([{"s": "G1", "k": "2", "c": " без "}, {"s": "G2", "k": "u", "c": ""}])
     assert [r["status"] for r in rows] == ["NEGATED", "UNCLEAR"] and rows[0]["comment"] == "без"
+
+
+def test_fields_only_page_locks_statuses_and_groups_documents(tmp_path):
+    folder = tmp_path / "private" / "s"
+    _sample(folder, [{"sample_id": f"G{i}", "kind": "PENALTY"} for i in range(5)])
+    with open(folder / "key.csv", "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["sample_id", "pool", "doc_id"])
+        writer.writerows([["G0", "dev", "d9"], ["G1", "test", "d2"], ["G2", "heldout", "d1"],
+                          ["G3", "test", "d1"], ["G4", "dev", "d0"]])
+    with open(folder / tool.LABELS, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["sample_id", "status"])
+        writer.writerows([f"G{i}", "IMPOSED" if i % 2 else "UPHELD"] for i in range(5))
+    out = tool.build(folder, pool=["test", "heldout"], fields_only=True)
+    assert out.name == "annotate_fields_3.html"
+    data = _payload(out.read_text(encoding="utf-8"))
+    assert [r["sample_id"] for r in data["rows"]] == ["G2", "G3", "G1"]  # by document
+    assert {k: v["status"] for k, v in data["prefilled"].items() if k in ("G1", "G2")} == {
+        "G1": "IMPOSED", "G2": "UPHELD"}
+    assert data["config"]["lockStatus"] is True
+    assert data["config"]["labelsFile"] == tool.FIELDS != tool.LABELS
+
+
+def test_fields_only_page_needs_every_status(tmp_path):
+    folder = tmp_path / "private" / "s"
+    _sample(folder, [{"sample_id": "G0", "kind": "PENALTY"}])
+    with open(folder / "key.csv", "w", encoding="utf-8", newline="") as f:
+        f.write("sample_id,pool,doc_id\nG0,test,d0\n")
+    with open(folder / tool.LABELS, "w", encoding="utf-8", newline="") as f:
+        f.write("sample_id,status\nG0,\n")
+    with pytest.raises(SystemExit):
+        tool.build(folder, fields_only=True)

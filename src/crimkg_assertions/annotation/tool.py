@@ -13,6 +13,11 @@ Usage:
     # open annotation/private/pilot_v2/annotate.html, export -> annotation_labels.csv
     python -m crimkg_assertions.evaluation.gold annotation/private/pilot_v2 \
         --labels-file annotation_labels.csv
+
+    # fill in the auxiliary fields of rows whose statuses are already annotated: the status is
+    # shown and locked, the export goes to annotation_fields.csv
+    python -m crimkg_assertions.annotation.tool annotation/private/gold_v1 \
+        --pool test heldout --fields-only
 """
 
 # ruff: noqa: E501  (the embedded HTML and JavaScript template keeps its own line layout)
@@ -22,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from collections.abc import Sequence
 from pathlib import Path
 
 from crimkg_assertions.io_utils import console_utf8, read_csv
@@ -35,6 +41,8 @@ from crimkg_assertions.typology import (
 
 OUTPUT = "annotate.html"
 LABELS = "annotation_labels.csv"
+#: Export of a fields-only page (auxiliary fields of rows with annotated statuses).
+FIELDS = "annotation_fields.csv"
 #: Answers of a training sample (see `training.py`); real samples have no such file.
 ANSWERS = "answers.json"
 SHOWN = ("sample_id", "kind", "extracted_value", "context_before", "evidence",
@@ -78,7 +86,7 @@ VALUE_HINTS = {
 
 
 def page(rows: list[dict], prefilled: dict[str, dict], signature: str,
-         answers: dict[str, dict] | None = None) -> str:
+         answers: dict[str, dict] | None = None, fields_only: bool = False) -> str:
     data = [{k: r.get(k, "") for k in SHOWN} for r in rows]
     config = {
         "signature": signature,
@@ -89,7 +97,8 @@ def page(rows: list[dict], prefilled: dict[str, dict], signature: str,
         "fields": {k: list(v) for k, v in ANNOTATION_FIELDS.items()},
         "captions": CAPTIONS,
         "hints": VALUE_HINTS,
-        "labelsFile": LABELS,
+        "labelsFile": FIELDS if fields_only else LABELS,
+        "lockStatus": fields_only,
     }
     payload = json.dumps({"rows": data, "prefilled": prefilled, "config": config,
                           "answers": answers or {}},
@@ -97,29 +106,55 @@ def page(rows: list[dict], prefilled: dict[str, dict], signature: str,
     return TEMPLATE.replace("/*DATA*/null", payload)
 
 
-def build(folder: Path, pool: str | None = None, limit: int | None = None) -> Path:
-    """Write the page; `pool` and `limit` give a page with the first rows of one pool."""
+def build(folder: Path, pool: str | Sequence[str] | None = None, limit: int | None = None,
+          fields_only: bool = False) -> Path:
+    """Write the page; `pool` and `limit` give a page with the first rows of some pools.
+
+    With `fields_only` the statuses are taken from the labels file and locked, the rows are
+    ordered by document and the page exports the auxiliary fields to `FIELDS`.
+    """
     rows = read_csv(folder / "annotation.csv")
-    if pool:
-        pools = {k["sample_id"]: k["pool"] for k in read_csv(folder / "key.csv")}
-        rows = [r for r in rows if pools[r["sample_id"]] == pool]
+    pools = [pool] if isinstance(pool, str) else list(pool or [])
+    key = read_csv(folder / "key.csv") if (pools or fields_only) else []
+    if pools:
+        pool_of = {k["sample_id"]: k["pool"] for k in key}
+        rows = [r for r in rows if pool_of[r["sample_id"]] in pools]
     rows = rows[:limit]
     columns = [*ANNOTATION_FIELDS, "comment"]
-    prefilled = {}
-    for source in (folder / "annotation.csv", folder / LABELS):
+    prefilled: dict[str, dict] = {}
+    sources = [folder / "annotation.csv", folder / LABELS]
+    if fields_only:
+        sources.append(folder / FIELDS)
+    for source in sources:
         if source.exists():
             for r in read_csv(source):
                 values = {c: (r.get(c) or "").strip() for c in columns}
                 if any(values.values()):
                     prefilled[r["sample_id"]] = values
+    if fields_only:
+        statuses = {r["sample_id"]: (r.get("status") or "").strip()
+                    for r in read_csv(folder / LABELS)}
+        missing = [r["sample_id"] for r in rows if not statuses.get(r["sample_id"])]
+        if missing:
+            raise SystemExit(f"no annotated status for {len(missing)} rows, e.g. {missing[0]}")
+        for r in rows:
+            prefilled.setdefault(r["sample_id"], {c: "" for c in columns})
+            prefilled[r["sample_id"]]["status"] = statuses[r["sample_id"]]
+        doc_of = {k["sample_id"]: k["doc_id"] for k in key}
+        rows.sort(key=lambda r: (doc_of.get(r["sample_id"], ""), r["sample_id"]))
     ids = "|".join(r["sample_id"] for r in rows)
-    signature = hashlib.sha256(f"{folder.resolve().name}|{ids}".encode()).hexdigest()[:16]
-    name = OUTPUT if not (pool or limit) else f"annotate_{pool or 'all'}_{len(rows)}.html"
+    mode = "fields|" if fields_only else ""
+    signature = hashlib.sha256(f"{mode}{folder.resolve().name}|{ids}".encode()).hexdigest()[:16]
+    label = "_".join(pools) or "all"
+    if fields_only:
+        name = f"annotate_fields_{len(rows)}.html"
+    else:
+        name = OUTPUT if not (pools or limit) else f"annotate_{label}_{len(rows)}.html"
     out = folder / name
     answers_file = folder / ANSWERS
     answers = (json.loads(answers_file.read_text(encoding="utf-8"))
                if answers_file.exists() else None)
-    out.write_text(page(rows, prefilled, signature, answers), encoding="utf-8")
+    out.write_text(page(rows, prefilled, signature, answers, fields_only), encoding="utf-8")
     return out
 
 
@@ -127,13 +162,16 @@ def main(argv: list[str] | None = None) -> int:
     console_utf8()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", type=Path, help="sample folder with annotation.csv")
-    parser.add_argument("--pool", choices=("dev", "test", "heldout"))
+    parser.add_argument("--pool", nargs="+", choices=("dev", "test", "heldout"))
     parser.add_argument("--limit", type=int, help="only the first N rows")
+    parser.add_argument("--fields-only", action="store_true",
+                        help="statuses are locked; fill in the auxiliary fields")
     args = parser.parse_args(argv)
     if "private" not in args.folder.resolve().parts:
         raise SystemExit("the page embeds court text: the folder must be under a private/ path")
-    out = build(args.folder, args.pool, args.limit)
-    print(f"written: {out} (open it in a browser; export saves {LABELS})")
+    out = build(args.folder, args.pool, args.limit, args.fields_only)
+    print(f"written: {out} (open it in a browser; export saves "
+          f"{FIELDS if args.fields_only else LABELS})")
     return 0
 
 
@@ -169,7 +207,18 @@ button { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border
          background: #fff; cursor: pointer; }
 button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 progress { width: 160px; }
+#gate { position: fixed; inset: 0; background: rgba(251,251,250,.97); display: none;
+        align-items: center; justify-content: center; z-index: 10; }
+#gate div { max-width: 560px; background: #fff; border: 1px solid var(--line);
+            border-radius: 8px; padding: 20px; }
+.status input:disabled + .key { opacity: .5; }
 </style></head><body>
+<div id="gate"><div>
+  <p><strong>Дозаполнение вспомогательных полей.</strong> На этой странице видны ваши статусы
+    эталона. Открывайте её только после того, как повторная разметка закончена и файл её меток
+    сохранён: иначе повторная разметка перестанет быть слепой.</p>
+  <p><button class="primary" id="gateOk">Повторная разметка закончена, продолжить</button></p>
+</div></div>
 <header>
   <button id="prev">&larr; Назад</button>
   <strong id="pos"></strong>
@@ -208,6 +257,19 @@ const COLS = [...Object.keys(C.fields), "comment"];
 let labels = {};
 try { labels = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { labels = {}; }
 for (const [id, v] of Object.entries(DATA.prefilled)) if (!labels[id]) labels[id] = v;
+function defaults(row, lab) {
+  if (!lab.status) return;
+  if (!(lab.status === "IMPOSED" && row.kind === "PENALTY") && !lab.final_penalty) lab.final_penalty = "NA";
+  if (lab.status === "EXTRACTION_ERROR" && !lab.value_correct) lab.value_correct = "NA";
+}
+if (C.lockStatus) {
+  document.title = "Дозаполнение полей";
+  for (const r of ROWS) { const lab = labels[r.sample_id] || (labels[r.sample_id] = {});
+    lab.status = DATA.prefilled[r.sample_id].status; defaults(r, lab); }
+  if (localStorage.getItem(STORE + "-gate") !== "ok") document.getElementById("gate").style.display = "flex";
+  document.getElementById("gateOk").onclick = () => { localStorage.setItem(STORE + "-gate", "ok");
+    document.getElementById("gate").style.display = "none"; };
+}
 let i = 0, first = {};
 try { first = JSON.parse(localStorage.getItem(STORE + "-first") || "{}"); } catch (e) { first = {}; }
 const $ = (id) => document.getElementById(id);
@@ -242,13 +304,16 @@ function render() {
   $("value").textContent = row.extracted_value;
   $("context").innerHTML = esc(row.context_before) + "<mark>" + esc(row.evidence) + "</mark>" + esc(row.context_after);
   $("full").href = row.full_text_file + "#span";
-  const st = $("status"); st.innerHTML = "<strong>Статус</strong> (первый ответ «да» сверху вниз)";
+  const st = $("status"); st.innerHTML = C.lockStatus
+    ? "<strong>Статус</strong> (из эталона, на этой странице не меняется)"
+    : "<strong>Статус</strong> (первый ответ «да» сверху вниз)";
+  const off = C.lockStatus ? "disabled" : "";
   C.order.forEach((s, k) => {
     const key = k < 9 ? String(k + 1) : "0";
-    st.insertAdjacentHTML("beforeend", `<label><input type="radio" name="status" value="${s}" ${lab.status===s?"checked":""}>
+    st.insertAdjacentHTML("beforeend", `<label><input type="radio" name="status" value="${s}" ${lab.status===s?"checked":""} ${off}>
       <span class="key">${key}</span><strong>${s}</strong> — ${C.names[s]}<div class="q">${C.questions[s]}</div></label>`);
   });
-  st.insertAdjacentHTML("beforeend", `<label><input type="radio" name="status" value="UNCLEAR" ${lab.status==="UNCLEAR"?"checked":""}>
+  st.insertAdjacentHTML("beforeend", `<label><input type="radio" name="status" value="UNCLEAR" ${lab.status==="UNCLEAR"?"checked":""} ${off}>
     <span class="key">U</span><strong>UNCLEAR</strong> — не могу решить (причину — в комментарий)</label>`);
   const aux = $("aux"); aux.innerHTML = "";
   for (const c of Object.keys(C.fields)) {
@@ -264,6 +329,7 @@ function render() {
   checks(); renderAnswer(false);
 }
 function setStatus(s) {
+  if (C.lockStatus) return;
   const lab = cur(), row = ROWS[i]; lab.status = s;
   if (s === "IMPOSED" && row.kind === "PENALTY") { if (lab.final_penalty === "NA") lab.final_penalty = ""; }
   else lab.final_penalty = "NA";
@@ -279,8 +345,12 @@ function changed(full) {
 function checks() {
   const w = rules(ROWS[i], cur());
   $("checks").innerHTML = cur().status ? (w.length ? w.map((x) => `<div class="warn">${esc(x)}</div>`).join("") : '<div class="ok">Строка заполнена по правилам.</div>') : "";
-  const done = ROWS.filter((r) => (labels[r.sample_id] || {}).status).length;
+  const done = ROWS.filter((r) => complete(r)).length;
   $("progress").value = done / ROWS.length; $("done").textContent = done + " / " + ROWS.length;
+}
+function complete(r) {
+  const lab = labels[r.sample_id] || {};
+  return C.lockStatus ? rules(r, lab).length === 0 : Boolean(lab.status);
 }
 function renderAnswer(show) {
   const id = ROWS[i].sample_id, key = (DATA.answers || {})[id], box = $("answer"), lab = cur();
@@ -303,7 +373,7 @@ function renderAnswer(show) {
 function go(k) { i = Math.max(0, Math.min(ROWS.length - 1, k)); render(); window.scrollTo(0, 0); }
 $("prev").onclick = () => go(i - 1);
 $("next").onclick = () => go(i + 1);
-$("nextEmpty").onclick = () => { for (let k = 1; k <= ROWS.length; k++) { const j = (i + k) % ROWS.length; if (!(labels[ROWS[j].sample_id] || {}).status) return go(j); } };
+$("nextEmpty").onclick = () => { for (let k = 1; k <= ROWS.length; k++) { const j = (i + k) % ROWS.length; if (!complete(ROWS[j])) return go(j); } };
 $("go").onclick = () => { const k = ROWS.findIndex((r) => r.sample_id.toLowerCase() === $("jump").value.trim().toLowerCase()); if (k >= 0) go(k); };
 $("comment").oninput = () => { cur().comment = $("comment").value; changed(); };
 document.addEventListener("keydown", (e) => {
@@ -326,6 +396,8 @@ $("import").onchange = async (e) => {
   const rows = parseCsv(text), head = rows.shift(); let n = 0;
   for (const r of rows) { const o = {}; head.forEach((h, k) => o[h] = r[k] || ""); if (!o.sample_id) continue;
     labels[o.sample_id] = Object.fromEntries(COLS.map((c) => [c, (o[c] || "").trim()])); n++; }
+  if (C.lockStatus) for (const r of ROWS) { const lab = labels[r.sample_id] || (labels[r.sample_id] = {});
+    lab.status = DATA.prefilled[r.sample_id].status; defaults(r, lab); }
   save(); render(); alert("Загружено строк: " + n);
 };
 function parseCsv(t) {
