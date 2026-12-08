@@ -34,6 +34,49 @@ def n(key: str) -> str:
     return f"{value:,}" if isinstance(value, int) else str(value)
 
 
+def v(key: str, digits: int = 3) -> str:
+    """A decimal from the registry with a fixed number of digits and a typographic minus."""
+    value = json.loads(NUMBERS.read_text(encoding="utf-8"))[key]["value"]
+    return f"{value:.{digits}f}".replace("-", "\u2212")
+
+
+def ci(key: str) -> str:
+    """Estimate with its 95% interval: keys `key`, `key_lo`, `key_hi`."""
+    return f"{v(key)} [{v(key + '_lo')}, {v(key + '_hi')}]"
+
+
+def table_slide(prs, title: str, header: list[str], rows: list[list[str]], notes: str,
+                footer: list[str] | None = None, widths: list[float] | None = None):
+    s = prs.slides.add_slide(prs.slide_layouts[5])
+    s.shapes.title.text = title
+    s.shapes.title.text_frame.paragraphs[0].font.size = Pt(30)
+    height = Cm(1.1) * (len(rows) + 1)
+    shape = s.shapes.add_table(len(rows) + 1, len(header), Cm(1.5), Cm(4.2), Cm(30.8), height)
+    for j, w in enumerate(widths or []):
+        shape.table.columns[j].width = Cm(w)
+    for j, text in enumerate(header):
+        cell = shape.table.cell(0, j)
+        cell.text = text
+        cell.text_frame.paragraphs[0].font.size = Pt(15)
+        cell.text_frame.paragraphs[0].font.bold = True
+    for i, row in enumerate(rows, start=1):
+        for j, text in enumerate(row):
+            cell = shape.table.cell(i, j)
+            cell.text = text
+            cell.text_frame.paragraphs[0].font.size = Pt(15)
+    if footer:
+        box = s.shapes.add_textbox(Cm(1.5), Cm(4.6) + height, Cm(30.8), Cm(4))
+        tf = box.text_frame
+        tf.word_wrap = True
+        for i, text in enumerate(footer):
+            par = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+            par.text = text
+            par.font.size = Pt(17)
+            par.font.color.rgb = PENDING if "PENDING" in text else INK
+    s.notes_slide.notes_text_frame.text = notes
+    return s
+
+
 def slide(prs, title: str, bullets: list[str], notes: str, image: str | None = None):
     s = prs.slides.add_slide(prs.slide_layouts[5])
     s.shapes.title.text = title
@@ -110,51 +153,93 @@ def nir_deck() -> None:
         "Grounded in CPC RF; inherits ConText (negation, experiencer, time), FactBank, PARC",
     ], "3:00–5:00. Explain the difference from clinical typologies: the review dimension "
         "and the execution stage.")
-    slide(prs, "Decision order and annotation", [
-        "Order: extraction error → negation → norm → other person → party → prior "
-        "conviction → executed sentence → modified or reversed → upheld → imposed",
-        "Guidelines in English and Russian with artificial examples",
-        "Extra columns: part of the decision, instance, review outcome, value correct, "
-        "final penalty",
-        f"Pilot: {n('pilot_selected')} assertions from {n('pilot_documents')} decisions, "
-        f"{n('pilot_strata')} strata",
-        f"Gold standard: {n('gold_selected')} (development {n('gold_dev_selected')} / test "
-        f"{n('gold_test_selected')} / held-out regions {n('gold_heldout_selected')}); "
-        f"second annotator {n('second_selected')}",
-    ], "5:00–6:30. Why the order: first what is not a fact about a person, then another "
-        "voice, then an earlier decision.")
-    slide(prs, "Methods implemented", [
-        "Baseline pipeline: all mentions are main",
-        "Operative-part rule: structure only",
-        f"Contextual rules: {n('lexicon_triggers')} triggers, scope, structural defaults",
-        f"rubert-tiny2 ({n('encoder_params_m')} M parameters), span markers",
-        "Local LLM, zero-shot, CPU only (model to be installed)",
-    ], "6:30–7:30.")
-    slide(prs, "Preliminary results without annotation", [
-        f"Penalties per decision: {n('ppd_baseline_mean')} (baseline) → "
-        f"{n('ppd_operative_rule_mean')} (operative rule) → {n('ppd_context_rules_mean')} "
-        f"(contextual rules) → {n('ppd_context_rules_final_mean')} (final penalty)",
-        f"Contextual rules mark {n('status_context_rules_imposed_pct')}% of assertions "
-        "as IMPOSED",
-        f"Art. 158(2): distance to the official distribution of penalties "
-        f"{n('s1_before_all_assertions_tv')} → {n('s1_after_imposed_final_or_upheld_tv')}",
+    slide(prs, "Gold standard and annotation", [
+        "Decision order: extraction error → negation → norm → other person → party → "
+        "prior conviction → executed sentence → modified or reversed → upheld → imposed",
+        "Guidelines in English and Russian with artificial examples (revision 5)",
+        f"Gold standard: {n('gold_selected')} assertions annotated by the author "
+        f"(development {n('gold_dev_selected')} / test {n('gold_test_selected')} / "
+        f"held-out regions {n('gold_heldout_selected')}), split by case group",
+        "Stratified sample with design weights: review decisions and scenario cells "
+        "oversampled",
+        "PENDING: Cohen's kappa of a repeated blind annotation of 150 assertions (December)",
+    ], "5:00–6:00. Why the order: first what is not a fact about a person, then another "
+        "voice, then an earlier decision. Be explicit that the agreement is not yet measured.")
+    slide(prs, "Five methods on a common interface", [
+        "Baseline pipeline: every mention is a decision",
+        "Operative-part rule: structure of the decision only",
+        f"Contextual rules: {n('lexicon_triggers')} triggers with scope + structural defaults",
+        f"rubert-tiny2 ({n('encoder_params_m')} M parameters): span markers, structural prefix, "
+        f"{n('train_v2_epochs')} epochs chosen by cross-validation",
+        "Local LLM: Qwen2.5-7B-Instruct, 4-bit, llama.cpp, zero-shot, CPU only",
+    ], "6:00–7:00. Gradient of reliance on data: no data, rules, 400 training examples, "
+        "no training at all.")
+    table_slide(prs, "Results on the test pool (200 assertions)", [
+        "Method", "Precision of IMPOSED [95% CI]", "Recall", "F1", "Macro-F1"], [
+        ["Baseline pipeline", ci("ev_test_baseline_p"), v("ev_test_baseline_r"),
+         v("ev_test_baseline_f1"), "—"],
+        ["Operative-part rule", ci("ev_test_operative_p"), v("ev_test_operative_r"),
+         v("ev_test_operative_f1"), "—"],
+        ["Contextual rules", ci("ev_test_rules_p"), v("ev_test_rules_r"),
+         v("ev_test_rules_f1"), v("ev_test_rules_macro")],
+        ["rubert-tiny2", ci("ev_test_encoder_p"), v("ev_test_encoder_r"),
+         v("ev_test_encoder_f1"), v("ev_test_encoder_macro")],
+        ["Local LLM", ci("ev_test_llm_p"), v("ev_test_llm_r"), v("ev_test_llm_f1"),
+         v("ev_test_llm_macro")],
+    ], "7:00–8:30. Rules: precision 0.97. rubert: best F1 through recall; the difference "
+        "to the rules in F1 is not significant, the rules are significantly more precise. "
+        "LLM: marks almost every penalty as imposed.", [
+        f"Rules − baseline, precision: {ci('diff_test_rules_vs_baseline_p')} (H1)",
+        f"rubert − rules: F1 {ci('sel_test_encoder_vs_rules_f1')}, precision "
+        f"{ci('sel_test_encoder_vs_rules_precision')}",
+    ])
+    slide(prs, "What makes the difference", [
+        f"Without structure of the decision: F1 of IMPOSED {v('abl_rules_structure_f1')}",
+        f"Without termination of trigger scope: {v('abl_rules_termination_f1')}; "
+        f"without negation triggers: {v('abl_rules_negated_triggers_f1')}",
+        f"Review decisions: rules {v('ev_review_rules_f1')}, operative rule "
+        f"{v('ev_review_operative_f1')}, rubert {v('ev_review_encoder_f1')}, LLM "
+        f"{v('ev_review_llm_f1')}",
+        f"Held-out regions: macro-F1 of the rules {v('ev_test_rules_macro')} → "
+        f"{v('ev_heldout_rules_macro')}, no drop (H3)",
+        f"Main error of the rules: imposed penalty read as a quotation of the law "
+        f"({n('conf_rules_imposed_statutory_norm')} of {n('errors_rules')} errors)",
+    ], "8:30–9:30. Structure is the key component; on appeals no learned method beats it.")
+    slide(prs, "Effect on the graph and scenarios", [
+        f"Share of correct main penalties in the graph (design-weighted): "
+        f"{v('ev_test_baseline_wp')} → {v('ev_test_rules_wp')}",
+        f"Penalties per decision: {n('ppd_baseline_mean')} → "
+        f"{n('ppd_context_rules_final_mean')} (final)",
+        f"Art. 158(2), distance to official distribution: {n('s1_before_all_assertions_tv')} → "
+        f"{n('s1_after_imposed_final_or_upheld_tv')}; to the gold answer: "
+        f"{v('h5_s1_rules_err_before')} → {v('h5_s1_rules_err_after')}",
         f"Acquittals: {n('s3_before_all_documents_pct')}% → "
-        f"{n('s3_after_first_instance_imposed_pct')}%",
-        "These are corpus aggregates, not accuracy: accuracy needs the gold standard",
-    ], "7:30–9:00. Be explicit that these numbers do not measure correctness.",
+        f"{n('s3_after_first_instance_imposed_pct')}% (official {n('s3_official_public_pct')}%)",
+        f"rubert instead of rules: distance {n('s1_encoder_after_imposed_final_or_upheld_tv')}, "
+        f"acquittals {n('s3_encoder_after_pct')}% — the answers do not depend on the method",
+    ], "9:30–10:30. Official statistics: 2010–2016, the years of the corpus.",
         "figure_5_1_scenario1.png")
-    slide(prs, "Pilot annotation", [
-        "PENDING: distribution of statuses in the pilot and share of UNCLEAR",
-        "PENDING: precision and recall of IMPOSED for the baseline and the operative-part "
-        "rule on the pilot",
-        "PENDING: changes of the typology after the pilot (version 1.0)",
-    ], "9:00–10:00. Fill after the pilot annotation.")
+    table_slide(prs, "Hypotheses", ["", "Test", "Result", "Verdict"], [
+        ["H1", "precision of IMPOSED, rules − baseline", ci("diff_test_rules_vs_baseline_p"),
+         "confirmed"],
+        ["H2", "F1 on review decisions, rubert − operative rule",
+         ci("diff_review_encoder_vs_operative_f1"), "not confirmed"],
+        ["H3", "drop of macro-F1 on held-out regions ≤ 0.05", v("drop_rules"), "confirmed"],
+        ["H4", "corpus on a laptop: rules, rubert < 1 h; LLM > 24 h",
+         f"{n('scal_context_rules_100_proc_min')} min, {n('scal_encoder_100_proc_min')} min; "
+         f"{n('llm_corpus_hours')} h", "confirmed"],
+        ["H5", "error of scenario answers vs gold, 3 of 4 scenarios",
+         "decrease in 3 of 3 testable", "confirmed"],
+    ], "10:30–11:30. H2: the encoder was first undertrained; after retraining it is equal "
+        "to the operative rule on appeals, not better. Scenario 2 is not testable without "
+        "annotated review outcomes.", widths=[2.0, 13.0, 10.3, 5.5])
     slide(prs, "Plan for semester 4", [
-        "February: gold standard, second annotator, Cohen's kappa",
-        "March: all methods on the test pool, held-out regions, scalability, scenarios",
-        "April: chapters 2–5, pre-defence 1",
+        "December: repeated blind annotation, Cohen's kappa",
+        "February: second annotator if available; review outcome and final penalty "
+        "in the gold standard (scenario 2)",
+        "March–April: revision of chapters 2–5, pre-defence 1",
         "May: preprint, full text, pre-defence 2",
-    ], "10:00–10:30. Thank the audience.")
+    ], "11:30–12:00. Thank the audience.")
     save(prs, OUT_NIR, "Research work, semester 3")
 
 
