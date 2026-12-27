@@ -11,10 +11,11 @@ Author: Daria Ryzhikova. Supervisor: Sergey V. Kovalchuk.
 
 | Part | Status |
 |---|---|
-| Typology of assertion statuses, annotation guidelines | done (version 0.2-pilot; fixed as 1.0 after the pilot) |
-| Sampling: pilot (150), gold standard (800), second annotator (150) | done; annotation in progress |
-| Methods: baseline, operative-part rule, contextual rules, rubert-tiny2 classifier, local LLM | done; the classifier is trained and the LLM is run once the gold standard is annotated |
-| Evaluation command (metrics, paired cluster bootstrap, ablation, transfer, error analysis) | done; results pending the gold standard |
+| Typology of assertion statuses, annotation guidelines | done |
+| Gold standard (800 assertions) | done |
+| Repeated annotation (150 assertions), agreement | done |
+| Methods: baseline, operative-part rule, contextual rules, rubert-tiny2 classifier, local LLM | done |
+| Evaluation on the gold standard | done, see [Results](#results) |
 | Corpus statistics, status distribution, scenarios, scalability | done (`results/`) |
 
 ## Problem
@@ -53,6 +54,44 @@ The ten statuses are defined in [docs/typology.md](docs/typology.md); terms are 
 | Local LLM | Open-weight model run locally without fine-tuning (zero-shot prompt) | `methods/llm.py` |
 
 All methods run on a CPU-only laptop (8 cores, 16 GB RAM).
+
+## Results
+
+Gold standard of 800 assertions annotated by the author: development 400, test 200, held-out regions 200. P, R and F1 refer to the status "imposed by this court"; macro-F1 is computed over five status groups. Confidence intervals and ablations are in [results/20261207_evaluation_gold_v1_v4.md](results/20261207_evaluation_gold_v1_v4.md).
+
+**Test**
+
+| Method | P | R | F1 | macro-F1 (5 groups) |
+|---|---|---|---|---|
+| Baseline pipeline | 0.255 | 1.000 | 0.406 | binary |
+| Operative-part rule | 0.740 | 0.725 | 0.733 | binary |
+| Contextual rules | 0.973 | 0.706 | 0.818 | 0.778 |
+| rubert-tiny2 classifier | 0.900 | 0.882 | 0.891 | 0.825 |
+| Local LLM (zero-shot) | 0.333 | 1.000 | 0.500 | 0.369 |
+
+**Held-out regions**
+
+| Method | P | R | F1 | macro-F1 (5 groups) |
+|---|---|---|---|---|
+| Baseline pipeline | 0.210 | 1.000 | 0.347 | binary |
+| Operative-part rule | 0.642 | 0.810 | 0.716 | binary |
+| Contextual rules | 0.943 | 0.786 | 0.857 | 0.785 |
+| rubert-tiny2 classifier | 0.875 | 0.833 | 0.854 | 0.834 |
+| Local LLM (zero-shot) | 0.300 | 1.000 | 0.462 | 0.357 |
+
+**Annotation agreement**
+
+150 assertions were annotated a second time by the same annotator without access to the first labels (intra-annotator agreement, [results/20261227_agreement_v1.json](results/20261227_agreement_v1.json)).
+
+| Labels | Cohen's kappa [95% CI] | Observed agreement |
+|---|---|---|
+| Individual statuses | 0.714 [0.636, 0.787] | 0.760 |
+| Status groups | 0.752 [0.676, 0.824] | 0.807 |
+| Imposed vs other | 0.841 [0.726, 0.937] | 0.947 |
+
+All 12 assertions marked UNCLEAR in the repeated pass had a different first label; 11 of them were judged from the text fragment without the full act.
+
+Note on the classifier: the number of epochs is selected by cross-validation on the development pool only. The grid of epochs was extended after the first evaluation on the test pool; the earlier reports are kept in `results/`.
 
 ## Repository layout
 
@@ -160,10 +199,12 @@ loaded into an isolated local instance with authentication disabled and access l
 python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --database casesv42test --out results/<date>_graph_metrics_v1.csv
 ```
 
-## Results available without the gold standard
+## Result files
 
 | File | Content |
 |---|---|
+| `results/20261207_evaluation_gold_v1_v4.md` | evaluation of all methods on the gold standard |
+| `results/20261208_scenarios_gold_v1.json` | scenario answers compared with the gold statuses |
 | `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |
 | `results/20261127_status_distribution_v1.json` | statuses predicted by each method over the corpus; penalties per decision before and after |
 | `results/20261204_scenarios_v2.json` | domain scenarios before and after, with official statistics |

@@ -162,9 +162,10 @@ def nir_deck() -> None:
         f"held-out regions {n('gold_heldout_selected')}), split by case group",
         "Stratified sample with design weights: review decisions and scenario cells "
         "oversampled",
-        "PENDING: Cohen's kappa of a repeated blind annotation of 150 assertions (December)",
+        "Repeated blind annotation of 150 assertions: Cohen's kappa 0.71 (statuses), "
+        "0.84 (imposed vs other)",
     ], "5:00–6:00. Why the order: first what is not a fact about a person, then another "
-        "voice, then an earlier decision. Be explicit that the agreement is not yet measured.")
+        "voice, then an earlier decision. Say that this is intra-annotator agreement.")
     slide(prs, "Five methods on a common interface", [
         "Baseline pipeline: every mention is a decision",
         "Operative-part rule: structure of the decision only",
@@ -234,7 +235,6 @@ def nir_deck() -> None:
         "to the operative rule on appeals, not better. Scenario 2 is not testable without "
         "annotated review outcomes.", widths=[2.0, 13.0, 10.3, 5.5])
     slide(prs, "Plan for semester 4", [
-        "December: repeated blind annotation, Cohen's kappa",
         "February: second annotator if available; review outcome and final penalty "
         "in the gold standard (scenario 2)",
         "March–April: revision of chapters 2–5, pre-defence 1",
@@ -292,7 +292,7 @@ def main() -> int:
         f"{n('gold_strata')} strata",
         f"Development {n('gold_dev_selected')} / test {n('gold_test_selected')} / "
         f"held-out regions {n('gold_heldout_selected')}; split by case group",
-        f"Second annotator: {n('second_selected')} assertions; Cohen's kappa — PENDING",
+        f"Second annotator: {n('second_selected')} assertions; Cohen's kappa 0.71 (same annotator)",
         f"Pilot: {n('pilot_selected')} assertions",
     ], "5:30–6:30.")
     slide(prs, "Methods", [
@@ -328,7 +328,7 @@ def main() -> int:
         "PENDING: comparison with the gold standard (H5)",
     ], "11:30–13:00.", "figure_5_1_scenario1.png")
     slide(prs, "Statements for defence", [
-        "1. A typology of ten statuses grounded in criminal procedure (kappa PENDING)",
+        "1. A typology of ten statuses grounded in criminal procedure (intra-annotator kappa 0.71)",
         "2. Most assertions of the graph do not express the decision of the issuing court",
         "3. Contextual resolution increases precision of main assertions (PENDING)",
         "4. Rules and a compact encoder scale to the corpus on a laptop",

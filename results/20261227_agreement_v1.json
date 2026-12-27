@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-12-27T12:01:28.594904+00:00",
+  "code_version": "0.0.1",
+  "code_revision": "23b0c92",
+  "kind": "intra",
+  "note": "intra = the same annotator repeated without access to the first labels",
+  "n": 150,
+  "documents": 149,
+  "status": {
+    "kappa": 0.7143763884481117,
+    "observed": 0.76,
+    "expected": 0.15973333333333334,
+    "ci": {
+      "estimate": 0.7143763884481117,
+      "ci_low": 0.6356557726639757,
+      "ci_high": 0.7865763618948562,
+      "resamples": 2000,
+      "skipped": 0,
+      "excludes_zero": true
+    }
+  },
+  "coarse": {
+    "kappa": 0.7515989036089539,
+    "observed": 0.8066666666666666,
+    "expected": 0.22168888888888888,
+    "ci": {
+      "estimate": 0.7515989036089539,
+      "ci_low": 0.6763094060987574,
+      "ci_high": 0.8235463643660758,
+      "resamples": 2000,
+      "skipped": 0,
+      "excludes_zero": true
+    }
+  },
+  "binary_imposed": {
+    "kappa": 0.8414795244385733,
+    "observed": 0.9466666666666667,
+    "expected": 0.6635555555555556,
+    "ci": {
+      "estimate": 0.8414795244385733,
+      "ci_low": 0.7260573611924963,
+      "ci_high": 0.936642384878307,
+      "resamples": 2000,
+      "skipped": 0,
+      "excludes_zero": true
+    }
+  },
+  "disagreements": {
+    "UPHELD | UNCLEAR": 6,
+    "PRIOR_CONVICTION | EXECUTED_SENTENCE": 5,
+    "MODIFIED_OR_REVERSED | UNCLEAR": 4,
+    "UPHELD | IMPOSED": 4,
+    "UPHELD | PARTY_POSITION": 2,
+    "MODIFIED_OR_REVERSED | IMPOSED": 2,
+    "MODIFIED_OR_REVERSED | PARTY_POSITION": 1,
+    "UPHELD | MODIFIED_OR_REVERSED": 1,
+    "EXECUTED_SENTENCE | PARTY_POSITION": 1,
+    "UPHELD | STATUTORY_NORM": 1,
+    "MODIFIED_OR_REVERSED | PRIOR_CONVICTION": 1,
+    "PRIOR_CONVICTION | IMPOSED": 1,
+    "NEGATED | STATUTORY_NORM": 1,
+    "STATUTORY_NORM | EXECUTED_SENTENCE": 1,
+    "PRIOR_CONVICTION | UNCLEAR": 1,
+    "EXECUTED_SENTENCE | UNCLEAR": 1,
+    "UPHELD | OTHER_PERSON": 1,
+    "MODIFIED_OR_REVERSED | STATUTORY_NORM": 1,
+    "IMPOSED | STATUTORY_NORM": 1
+  },
+  "command": "python -m crimkg_assertions.experiments.agreement_report --gold-dir <gold> --second <private labels> --kind intra --out results/20261227_agreement_v1.json"
+}
