@@ -103,7 +103,19 @@ def new_presentation():
     return prs
 
 
+def fit_titles(prs) -> None:
+    """Place titles across the wide slide; the default layouts are made for 4:3."""
+    for i, s in enumerate(prs.slides):
+        shape = s.shapes.title
+        shape.left, shape.width = Cm(1.5), Cm(30.8)
+        shape.top, shape.height = (Cm(4.5), Cm(4.5)) if i == 0 else (Cm(0.8), Cm(2.6))
+        if i == 0:
+            sub = s.placeholders[1]
+            sub.left, sub.width, sub.top, sub.height = Cm(1.5), Cm(30.8), Cm(10.0), Cm(4.0)
+
+
 def save(prs, out: Path, title: str) -> None:
+    fit_titles(prs)
     prs.core_properties.author = "Daria Ryzhikova"
     prs.core_properties.last_modified_by = "Daria Ryzhikova"
     prs.core_properties.title = title
@@ -162,8 +174,9 @@ def nir_deck() -> None:
         f"held-out regions {n('gold_heldout_selected')}), split by case group",
         "Stratified sample with design weights: review decisions and scenario cells "
         "oversampled",
-        "Repeated blind annotation of 150 assertions: Cohen's kappa 0.71 (statuses), "
-        "0.84 (imposed vs other)",
+        f"Repeated annotation of {n('agree_n')} assertions by the same annotator without access "
+        f"to the first labels: Cohen's kappa {v('agree_status_kappa')} (statuses), "
+        f"{v('agree_binary_kappa')} (imposed vs other)",
     ], "5:00–6:00. Why the order: first what is not a fact about a person, then another "
         "voice, then an earlier decision. Say that this is intra-annotator agreement.")
     slide(prs, "Five methods on a common interface", [
@@ -193,9 +206,12 @@ def nir_deck() -> None:
         f"Rules − baseline, precision: {ci('diff_test_rules_vs_baseline_p')} (H1)",
         f"rubert − rules: F1 {ci('sel_test_encoder_vs_rules_f1')}, precision "
         f"{ci('sel_test_encoder_vs_rules_precision')}",
+        f"rubert: epoch grid extended after the first test evaluation "
+        f"(F1 {v('v1_test_encoder_f1')} → {v('ev_test_encoder_f1')}), less independent estimate",
     ])
     slide(prs, "What makes the difference", [
-        f"Without structure of the decision: F1 of IMPOSED {v('abl_rules_structure_f1')}",
+        f"Without structure of the decision, F1 of IMPOSED changes by "
+        f"{v('abl_rules_structure_f1')}",
         f"Without termination of trigger scope: {v('abl_rules_termination_f1')}; "
         f"without negation triggers: {v('abl_rules_negated_triggers_f1')}",
         f"Review decisions: rules {v('ev_review_rules_f1')}, operative rule "
@@ -217,7 +233,7 @@ def nir_deck() -> None:
         f"Acquittals: {n('s3_before_all_documents_pct')}% → "
         f"{n('s3_after_first_instance_imposed_pct')}% (official {n('s3_official_public_pct')}%)",
         f"rubert instead of rules: distance {n('s1_encoder_after_imposed_final_or_upheld_tv')}, "
-        f"acquittals {n('s3_encoder_after_pct')}% — the answers do not depend on the method",
+        f"acquittals {n('s3_encoder_after_pct')}% — the answers are nearly the same",
     ], "9:30–10:30. Official statistics: 2010–2016, the years of the corpus.",
         "figure_5_1_scenario1.png")
     table_slide(prs, "Hypotheses", ["", "Test", "Result", "Verdict"], [
@@ -292,7 +308,8 @@ def main() -> int:
         f"{n('gold_strata')} strata",
         f"Development {n('gold_dev_selected')} / test {n('gold_test_selected')} / "
         f"held-out regions {n('gold_heldout_selected')}; split by case group",
-        f"Second annotator: {n('second_selected')} assertions; Cohen's kappa 0.71 (same annotator)",
+        f"Repeated annotation of {n('agree_n')} assertions by the same annotator: "
+        f"Cohen's kappa {v('agree_status_kappa')}",
         f"Pilot: {n('pilot_selected')} assertions",
     ], "5:30–6:30.")
     slide(prs, "Methods", [
@@ -328,7 +345,8 @@ def main() -> int:
         "PENDING: comparison with the gold standard (H5)",
     ], "11:30–13:00.", "figure_5_1_scenario1.png")
     slide(prs, "Statements for defence", [
-        "1. A typology of ten statuses grounded in criminal procedure (intra-annotator kappa 0.71)",
+        "1. A typology of ten statuses grounded in criminal procedure (intra-annotator "
+        f"kappa {v('agree_status_kappa')})",
         "2. Most assertions of the graph do not express the decision of the issuing court",
         "3. Contextual resolution increases precision of main assertions (PENDING)",
         "4. Rules and a compact encoder scale to the corpus on a laptop",
