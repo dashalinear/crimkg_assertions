@@ -2194,21 +2194,6 @@
   "source": "20261127_scalability_encoder_v2.json",
   "formula": "100 * (max - min) / min over repeats at 10%"
  },
- "scal_encoder_ratio_100_10": {
-  "value": 7.7,
-  "source": "20261127_scalability_encoder_v2.json",
-  "formula": "processing_seconds at 100% / at 10%"
- },
- "scal_encoder_100_proc_min": {
-  "value": 12.8,
-  "source": "20261127_scalability_encoder_v2.json",
-  "formula": "processing_seconds at 100% / 60"
- },
- "scal_encoder_100_wall_min": {
-  "value": 13.0,
-  "source": "20261127_scalability_encoder_v2.json",
-  "formula": "wall_seconds at 100% / 60"
- },
  "scal_operative_rule_ratio_100_10": {
   "value": 10.1,
   "source": "20261127_scalability_v1.json",
@@ -2224,19 +2209,19 @@
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
- "scal_context_rules_ratio_100_10": {
-  "value": 10.2,
-  "source": "20261127_scalability_v1.json",
+ "scal_encoder_ratio_100_10": {
+  "value": 7.7,
+  "source": "20261127_scalability_encoder_v2.json",
   "formula": "processing_seconds at 100% / at 10%"
  },
- "scal_context_rules_100_proc_min": {
-  "value": 2.0,
-  "source": "20261127_scalability_v1.json",
+ "scal_encoder_100_proc_min": {
+  "value": 12.8,
+  "source": "20261127_scalability_encoder_v2.json",
   "formula": "processing_seconds at 100% / 60"
  },
- "scal_context_rules_100_wall_min": {
-  "value": 2.1,
-  "source": "20261127_scalability_v1.json",
+ "scal_encoder_100_wall_min": {
+  "value": 13.0,
+  "source": "20261127_scalability_encoder_v2.json",
   "formula": "wall_seconds at 100% / 60"
  },
  "scal_baseline_ratio_100_10": {
@@ -2251,6 +2236,21 @@
  },
  "scal_baseline_100_wall_min": {
   "value": 1.5,
+  "source": "20261127_scalability_v1.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_context_rules_ratio_100_10": {
+  "value": 10.2,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_context_rules_100_proc_min": {
+  "value": 2.0,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_context_rules_100_wall_min": {
+  "value": 2.1,
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
@@ -17403,5 +17403,75 @@
   "value": 22.7,
   "source": "20261207_scenarios_encoder_v1.json",
   "formula": "100 * share_with_exactly_one_after"
+ },
+ "agree_status_kappa": {
+  "value": 0.714,
+  "source": "20261227_agreement_v1.json",
+  "formula": "status.kappa"
+ },
+ "agree_status_kappa_lo": {
+  "value": 0.636,
+  "source": "20261227_agreement_v1.json",
+  "formula": "status.ci.ci_low"
+ },
+ "agree_status_kappa_hi": {
+  "value": 0.787,
+  "source": "20261227_agreement_v1.json",
+  "formula": "status.ci.ci_high"
+ },
+ "agree_status_observed": {
+  "value": 0.76,
+  "source": "20261227_agreement_v1.json",
+  "formula": "status.observed"
+ },
+ "agree_coarse_kappa": {
+  "value": 0.752,
+  "source": "20261227_agreement_v1.json",
+  "formula": "coarse.kappa"
+ },
+ "agree_coarse_kappa_lo": {
+  "value": 0.676,
+  "source": "20261227_agreement_v1.json",
+  "formula": "coarse.ci.ci_low"
+ },
+ "agree_coarse_kappa_hi": {
+  "value": 0.824,
+  "source": "20261227_agreement_v1.json",
+  "formula": "coarse.ci.ci_high"
+ },
+ "agree_coarse_observed": {
+  "value": 0.807,
+  "source": "20261227_agreement_v1.json",
+  "formula": "coarse.observed"
+ },
+ "agree_binary_kappa": {
+  "value": 0.841,
+  "source": "20261227_agreement_v1.json",
+  "formula": "binary_imposed.kappa"
+ },
+ "agree_binary_kappa_lo": {
+  "value": 0.726,
+  "source": "20261227_agreement_v1.json",
+  "formula": "binary_imposed.ci.ci_low"
+ },
+ "agree_binary_kappa_hi": {
+  "value": 0.937,
+  "source": "20261227_agreement_v1.json",
+  "formula": "binary_imposed.ci.ci_high"
+ },
+ "agree_binary_observed": {
+  "value": 0.947,
+  "source": "20261227_agreement_v1.json",
+  "formula": "binary_imposed.observed"
+ },
+ "agree_n": {
+  "value": 150,
+  "source": "20261227_agreement_v1.json",
+  "formula": "n"
+ },
+ "agree_unclear": {
+  "value": 12,
+  "source": "20261227_agreement_v1.json",
+  "formula": "sum of disagreements with UNCLEAR in the repeated pass"
  }
 }

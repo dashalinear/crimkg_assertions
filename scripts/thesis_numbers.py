@@ -225,6 +225,21 @@ def gold_evaluation(put) -> None:
         put("s4_encoder_one_after_pct", round(100 * s4["share_with_exactly_one_after"], 1), f,
             "100 * share_with_exactly_one_after")
 
+    f = "20261227_agreement_v1.json"
+    ag = load(f)
+    if ag:
+        for block, k in (("status", "status"), ("coarse", "coarse"),
+                         ("binary_imposed", "binary")):
+            a = ag[block]
+            put(f"agree_{k}_kappa", r3(a["kappa"]), f, f"{block}.kappa")
+            put(f"agree_{k}_kappa_lo", r3(a["ci"]["ci_low"]), f, f"{block}.ci.ci_low")
+            put(f"agree_{k}_kappa_hi", r3(a["ci"]["ci_high"]), f, f"{block}.ci.ci_high")
+            put(f"agree_{k}_observed", r3(a["observed"]), f, f"{block}.observed")
+        put("agree_n", ag["n"], f, "n")
+        put("agree_unclear", sum(v for pair, v in ag["disagreements"].items()
+                                 if pair.endswith("| UNCLEAR")), f,
+            "sum of disagreements with UNCLEAR in the repeated pass")
+
 
 def main() -> int:
     reg: dict[str, dict] = {}
