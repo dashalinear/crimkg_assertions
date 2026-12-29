@@ -102,7 +102,7 @@ src/crimkg_assertions/
   corpus.py, assertions.py  Streaming corpus reader; assertions of one decision
   typology.py               Statuses, decision order, annotation schema
   methods/                  Status resolution methods
-  annotation/               Sampling, development/test/held-out pools, second annotator
+  annotation/               Sampling, development/test/held-out pools, repeated annotation
   evaluation/               Metrics, cluster bootstrap, agreement, gold-standard handling
   experiments/              Prediction, evaluation, corpus resolution, scenarios, scalability
   graph/                    Read-only Neo4j access and internal graph metrics
@@ -121,8 +121,9 @@ tests/                      Unit tests on synthetic texts
 
 The corpus consists of Russian court decisions and contains personal data. **Court texts,
 extracted spans, graph dumps, annotation files with text fragments, model answers and
-trained models are not part of this repository and will not be published.** Processing of
-the texts is performed locally only; the local LLM accepts only a loopback endpoint.
+trained models are not part of this repository and will not be published.** All methods
+and experiments in this repository process the texts on the local computer; the local LLM
+accepts only a loopback endpoint.
 
 What the repository does contain:
 
@@ -179,10 +180,14 @@ python scripts/make_sampling_configs.py
 python -m crimkg_assertions.annotation.sample --corpus $env:CRIMKG_CORPUS --config configs/pilot_v2.json --out-dir annotation/private/pilot_v2 --manifest-copy results/<date>_pilot_v2_manifest.json
 python -m crimkg_assertions.annotation.sample --corpus $env:CRIMKG_CORPUS --config configs/gold_v1.json --out-dir annotation/private/gold_v1 --exclude-key-csv annotation/private/pilot_v2/key.csv --manifest-copy results/<date>_gold_v1_manifest.json
 python -m crimkg_assertions.annotation.second --gold-dir annotation/private/gold_v1 --config configs/gold_v1.json --out-dir annotation/private/gold_v1_second
-python -m crimkg_assertions.methods.encoder --corpus $env:CRIMKG_CORPUS --gold-dir annotation/private/gold_v1 --out models/rubert_tiny2_v1 --report results/<date>_encoder_training_v1.json
+python -m crimkg_assertions.methods.encoder --corpus $env:CRIMKG_CORPUS --gold-dir annotation/private/gold_v1 --labels-file annotation_labels.csv --out models/rubert_tiny2_v1 --report results/<date>_encoder_training_v1.json
 python -m crimkg_assertions.experiments.predict --corpus $env:CRIMKG_CORPUS --key annotation/private/gold_v1/key.csv --out-dir data/predictions/gold_v1 --encoder models/rubert_tiny2_v1
 python -m crimkg_assertions.methods.llm --corpus $env:CRIMKG_CORPUS --key annotation/private/gold_v1/key.csv --backend server --model <model name> --out data/predictions/gold_v1/llm.csv --timing results/<date>_llm_timing_v1.json
-python -m crimkg_assertions.experiments.evaluate --gold-dir annotation/private/gold_v1 --predictions data/predictions/gold_v1 --second annotation/private/gold_v1_second/annotation.csv --out results/<date>_evaluation_v1.json
+python -m crimkg_assertions.experiments.evaluate --gold-dir annotation/private/gold_v1 --labels-file annotation_labels.csv --predictions data/predictions/gold_v1 --out results/<date>_evaluation_v1.json
+python -m crimkg_assertions.experiments.agreement_report --gold-dir annotation/private/gold_v1 --second annotation/private/gold_v1_second/annotation_labels.csv --kind intra --out results/<date>_agreement_v1.json
+python -m crimkg_assertions.experiments.selection --gold-dir annotation/private/gold_v1 --labels-file annotation_labels.csv --predictions data/predictions/gold_v1 --out results/<date>_method_selection_v1.json
+python -m crimkg_assertions.experiments.scenarios_gold --gold-dir annotation/private/gold_v1 --labels-file annotation_labels.csv --predictions data/predictions/gold_v1 --out results/<date>_scenarios_gold_v1.json
+python -m crimkg_assertions.experiments.encoder_corpus --corpus $env:CRIMKG_CORPUS --model models/rubert_tiny2_v1 --predictions data/predictions/encoder_corpus.csv --out results/<date>_encoder_corpus_v1.json
 python -m crimkg_assertions.experiments.resolve_corpus --corpus $env:CRIMKG_CORPUS --table data/assertion_table_v1.csv --out results/<date>_status_distribution_v1.json
 # official statistics: download the XLS forms of 2010-2016 from cdep.ru by hand first (pip install -e .[statistics])
 python scripts/build_official_statistics.py data/official_forms
@@ -204,12 +209,14 @@ python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --databas
 | File | Content |
 |---|---|
 | `results/20261207_evaluation_gold_v1_v4.md` | evaluation of all methods on the gold standard |
+| `results/20261227_agreement_v1.json` | agreement of the repeated annotation by the same annotator |
+| `results/20261207_method_selection_v2.json` | paired comparison of the methods and of the ablated variants |
 | `results/20261208_scenarios_gold_v1.json` | scenario answers compared with the gold statuses |
 | `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |
 | `results/20261127_status_distribution_v1.json` | statuses predicted by each method over the corpus; penalties per decision before and after |
 | `results/20261204_scenarios_v2.json` | domain scenarios before and after, with official statistics |
 | `results/20261127_scalability_v1.json` | time and memory on 10, 25, 50 and 100% of the corpus |
-| `results/20261127_*_manifest.json` | sampling frames and strata of the pilot, the gold standard and the second annotator |
+| `results/20261127_*_manifest.json` | sampling frames and strata of the pilot, the gold standard and the subsample for the repeated annotation |
 | `results/20261127_thesis_numbers_v1.json` | every number of the thesis text with its source file and formula; the table that links each sentence of the text to its number is built locally by `scripts/check_numbers.py` |
 | `references/summary.json` | counts of verified sources and their VAK and Scopus/WoS status |
 
