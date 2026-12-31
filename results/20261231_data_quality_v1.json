@@ -1,0 +1,242 @@
+{
+  "created_at": "2026-12-31T10:40:01.740303+00:00",
+  "sources": [
+    "data_quality_indicators_v4_2.csv",
+    "20261230_refinement_v1.json",
+    "20261127_status_distribution_v1.json"
+  ],
+  "graph": {
+    "coverage.usable_text_share": {
+      "value": 0.5150017243361306,
+      "support": 53760.0,
+      "denominator": 104388.0
+    },
+    "coverage.empty_text_cases_unresolved_source_share": {
+      "value": 0.4849982756638694,
+      "support": 50628.0,
+      "denominator": 104388.0
+    },
+    "coverage.usable_cases_identical_to_source_text_share": {
+      "value": 0.9999069940476191,
+      "support": 53755.0,
+      "denominator": 53760.0
+    },
+    "coverage.cases_with_provision_share": {
+      "value": 0.96171875,
+      "support": 51702.0,
+      "denominator": 53760.0
+    },
+    "coverage.cases_with_location_share": {
+      "value": 0.8460193452380952,
+      "support": 45482.0,
+      "denominator": 53760.0
+    },
+    "coverage.cases_with_outcome_share": {
+      "value": 0.21605282738095238,
+      "support": 11615.0,
+      "denominator": 53760.0
+    },
+    "coverage.cases_with_sentence_share": {
+      "value": 0.35638020833333334,
+      "support": 19159.0,
+      "denominator": 53760.0
+    },
+    "coverage.cases_with_participation_share": {
+      "value": 0.9833314174042993,
+      "support": 102648.0,
+      "denominator": 104388.0
+    },
+    "coverage.corpus_docs_with_provision_share": {
+      "value": 0.96171875,
+      "support": 51702.0,
+      "denominator": 53760.0
+    },
+    "coverage.corpus_docs_with_location_share": {
+      "value": 0.8460193452380952,
+      "support": 45482.0,
+      "denominator": 53760.0
+    },
+    "coverage.corpus_docs_with_outcome_share": {
+      "value": 0.21605282738095238,
+      "support": 11615.0,
+      "denominator": 53760.0
+    },
+    "coverage.corpus_docs_with_sentence_share": {
+      "value": 0.35638020833333334,
+      "support": 19159.0,
+      "denominator": 53760.0
+    },
+    "coverage.corpus_docs_with_participation_share": {
+      "value": 0.9999813988095239,
+      "support": 53759.0,
+      "denominator": 53760.0
+    },
+    "coverage.corpus_docs_with_derived_year_share": {
+      "value": 1.0,
+      "support": 53760.0,
+      "denominator": 53760.0
+    },
+    "provenance.evidence_exact_match_share.MENTIONS_PROVISION": {
+      "value": 1.0,
+      "support": 441697.0,
+      "denominator": 441697.0
+    },
+    "provenance.evidence_problem_share.MENTIONS_PROVISION": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 441697.0
+    },
+    "provenance.evidence_exact_match_share.HAS_LOCATION": {
+      "value": 0.9721604426002767,
+      "support": 87859.0,
+      "denominator": 90375.0
+    },
+    "provenance.evidence_problem_share.HAS_LOCATION": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 90375.0
+    },
+    "provenance.evidence_exact_match_share.PARTICIPATION": {
+      "value": 0.0022074866796953896,
+      "support": 776.0,
+      "denominator": 351531.0
+    },
+    "provenance.evidence_problem_share.PARTICIPATION": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 351531.0
+    },
+    "provenance.evidence_exact_match_share.CASE_OUTCOME": {
+      "value": 1.0,
+      "support": 11615.0,
+      "denominator": 11615.0
+    },
+    "provenance.evidence_problem_share.CASE_OUTCOME": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 11615.0
+    },
+    "provenance.evidence_exact_match_share.SENTENCE": {
+      "value": 1.0,
+      "support": 56198.0,
+      "denominator": 56198.0
+    },
+    "provenance.evidence_problem_share.SENTENCE": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 56198.0
+    },
+    "provenance.evidence_problem_share.ALL_KINDS": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 951416.0
+    },
+    "offsets.text_len_property_matches_raw_text_share": {
+      "value": 1.0,
+      "support": 53760.0,
+      "denominator": 53760.0
+    },
+    "integrity.duplicate_case_id_groups": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 104388.0
+    },
+    "integrity.duplicate_doc_ids_in_corpus": {
+      "value": 0.0,
+      "support": 0.0,
+      "denominator": 53760.0
+    },
+    "integrity.provision_mentions_with_act_conflict_share": {
+      "value": 0.00013810372268772484,
+      "support": 61.0,
+      "denominator": 441697.0
+    },
+    "entity_resolution.persons_with_multiple_participations_share": {
+      "value": 0.360867497384191,
+      "support": 18969.0,
+      "denominator": 52565.0
+    },
+    "entity_resolution.persons_with_multiple_roles_share": {
+      "value": 0.13252163987444116,
+      "support": 6966.0,
+      "denominator": 52565.0
+    },
+    "location.distinct_canonical_strings_in_corpus": {
+      "value": 3745.0,
+      "support": 3745.0,
+      "denominator": 3745.0
+    },
+    "gold100.technical_compatibility_share": {
+      "value": 1.0,
+      "support": 100.0,
+      "denominator": 100.0
+    }
+  },
+  "rules_note": "shares of values as read by the rules, not accuracy",
+  "rules": {
+    "stage.participations_not_first_instance_share": {
+      "value": 0.8452263730744576,
+      "support": 255801,
+      "denominator": 302642
+    },
+    "location.part_of_institution_name_share": {
+      "value": 0.7586611341632089,
+      "support": 68564,
+      "denominator": 90375
+    },
+    "location.unknown_context_share": {
+      "value": 0.09192807745504841,
+      "support": 8308,
+      "denominator": 90375
+    },
+    "provision.act_conflict_share": {
+      "value": 0.00545622904389208,
+      "support": 2410,
+      "denominator": 441697
+    },
+    "provision.implausible_article_share": {
+      "value": 0.0026126507537972865,
+      "support": 1154,
+      "denominator": 441697
+    },
+    "provision.point_missing_share": {
+      "value": 0.023224065366076744,
+      "support": 10258,
+      "denominator": 441697
+    },
+    "penalty.imprisonment_term_changed_share": {
+      "value": 0.3665439672801636,
+      "support": 4481,
+      "denominator": 12225
+    },
+    "penalty.conditional_flag_changed_share": {
+      "value": 0.05387668183138128,
+      "support": 2783,
+      "denominator": 51655
+    },
+    "penalty.additional_share": {
+      "value": 0.09914943592298658,
+      "support": 5572,
+      "denominator": 56198
+    },
+    "assertion.imposed_share": {
+      "value": 0.15269933493577928,
+      "support": 10355,
+      "denominator": 67813
+    }
+  },
+  "manual_checks": {
+    "triples": {
+      "status": "BLOCKED_HUMAN_REVIEW"
+    },
+    "extraction": {
+      "status": "BLOCKED_HUMAN_REVIEW"
+    },
+    "retrieval": {
+      "status": "BLOCKED_HUMAN_REVIEW"
+    },
+    "refinement-check": {
+      "status": "BLOCKED_HUMAN_REVIEW"
+    }
+  }
+}

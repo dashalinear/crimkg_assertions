@@ -105,6 +105,7 @@ src/crimkg_assertions/
   annotation/               Sampling, development/test/held-out pools, repeated annotation
   evaluation/               Metrics, cluster bootstrap, agreement, gold-standard handling
   refine/                   Rules that re-read penalties, stages, locations and provisions
+  review/                   Pages and metrics of the manual checks: triples, retrieval, entities
   experiments/              Prediction, evaluation, corpus resolution, scenarios, scalability
   graph/                    Read-only Neo4j access and internal graph metrics
   corpus_stats.py           Aggregate statistics of the corpus
@@ -198,6 +199,14 @@ python -m crimkg_assertions.experiments.gold_stats --gold-dir annotation/private
 # refinement of other graph values; <evidence.jsonl> is a graph export with offsets and without text
 python -m crimkg_assertions.experiments.refine_corpus --corpus $env:CRIMKG_CORPUS --evidence <evidence.jsonl> --out results/<date>_refinement_v1.json --sample annotation/private/refinement_v1
 python -m crimkg_assertions.refine.sample annotation/private/refinement_v1 --out results/<date>_refinement_check_v1.json
+# manual checks: `prepare` writes a local page into a private folder, `evaluate` reads the exported answers
+python -m crimkg_assertions.review.triples prepare --sample <triple_sample.csv> --corpus $env:CRIMKG_CORPUS --folder annotation/private/triples_v1
+python -m crimkg_assertions.review.triples evaluate --folder annotation/private/triples_v1 --out results/<date>_triple_precision_v1.json
+python -m crimkg_assertions.review.retrieval prepare --pool <qrels_template.csv> --queries <queries_test.csv> <queries_dev.csv> --corpus $env:CRIMKG_CORPUS --folder annotation/private/retrieval_v1
+python -m crimkg_assertions.review.retrieval evaluate --folder annotation/private/retrieval_v1 --runs <runs> --out results/<date>_retrieval_v1.json
+python -m crimkg_assertions.review.entities prepare --selection <gold100_selection.csv> --corpus $env:CRIMKG_CORPUS --folder annotation/private/gold100_v1
+python -m crimkg_assertions.review.entities evaluate --folder annotation/private/gold100_v1 --corpus $env:CRIMKG_CORPUS --predictions <predictions_gold100.jsonl> --out results/<date>_extraction_v1.json
+python -m crimkg_assertions.review.quality --indicators <data_quality_indicators.csv> --refinement results/20261230_refinement_v1.json --statuses results/20261127_status_distribution_v1.json --out results/<date>_data_quality_v1.json
 ```
 
 The graph is never queried in place. A stopped Neo4j Desktop database is dumped offline and
@@ -219,6 +228,7 @@ python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --databas
 | `results/20261208_scenarios_gold_v1.json` | scenario answers compared with the gold statuses |
 | `results/20261230_gold_stats_v1.json` | gold statuses by pool and instance level |
 | `results/20261230_refinement_v1.json` | counts of values changed by the refinement rules; these are rule outputs, their accuracy is not yet measured |
+| `results/20261231_data_quality_v1.json` | data quality indicators of the graph and shares of values changed by the rules; the manual checks are not done yet and are marked as such |
 | `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |
 | `results/20261127_status_distribution_v1.json` | statuses predicted by each method over the corpus; penalties per decision before and after |
 | `results/20261204_scenarios_v2.json` | domain scenarios before and after, with official statistics |
