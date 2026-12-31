@@ -23,6 +23,7 @@ from crimkg_assertions.io_utils import (
     console_utf8,
     read_csv,
     safe_div,
+    shuffle_key,
     utc_now,
     write_csv,
     write_json,
@@ -75,7 +76,7 @@ def write(rows: list[dict], folder: Path) -> int:
     folder.mkdir(parents=True, exist_ok=True)
     order = {t: i for i, t in enumerate(OPTIONS)}
     # the order inside a task does not show the stratum
-    rows = sorted(rows, key=lambda r: (order[r["task"]], r["priority"]))
+    rows = sorted(rows, key=lambda r: (order[r["task"]], shuffle_key(r["priority"])))
     for i, r in enumerate(rows, 1):
         r["check_id"] = f"R{i:03d}"
     write_csv(folder / "key.csv", ["check_id", "task", "stratum", "doc_id", "start", "end",

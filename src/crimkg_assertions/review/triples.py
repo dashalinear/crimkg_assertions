@@ -22,6 +22,7 @@ from crimkg_assertions.io_utils import (
     console_utf8,
     read_csv,
     safe_div,
+    shuffle_key,
     utc_now,
     write_csv,
     write_json,
@@ -63,8 +64,8 @@ Z = 1.959963984540054
 def prepare(sample: list[dict], documents: dict[str, dict], folder: Path) -> int:
     private_folder(folder)
     (folder / "docs").mkdir()
-    # hash order, so that relations are mixed and a partial check is still a random subset
-    rows = sorted(sample, key=lambda r: r["priority"])
+    # relations are mixed, so that a partial check is still a random subset
+    rows = sorted(sample, key=lambda r: shuffle_key(r["priority"]))
     page, key = [], []
     for i, r in enumerate(rows, 1):
         rid = f"T{i:04d}"

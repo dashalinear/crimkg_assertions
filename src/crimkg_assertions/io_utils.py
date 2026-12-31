@@ -27,6 +27,15 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def shuffle_key(priority: str) -> str:
+    """Display order that is independent of the sampling priority.
+
+    Records kept by the smallest priority have smaller values in larger strata, so sorting a
+    page by the priority itself would group the strata.
+    """
+    return sha256_text(f"order|{priority}")
+
+
 def sha256_file(path: Path, chunk: int = 1 << 20) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:

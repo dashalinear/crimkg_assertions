@@ -27,13 +27,15 @@ def test_triples_round_trip(tmp_path):
     folder = tmp_path / "private" / "t"
     rows = [_triple(1, "HEARS", 10), _triple(2, "HAS_SENTENCE", 30, "MATCH_CODEPOINTS", 74, 79)]
     assert triples.prepare(rows, {"d1": {"text": TEXT}}, folder) == 2
-    assert "<mark" in (folder / "docs" / "T0002.html").read_text(encoding="utf-8")
+    ids = {r["relation"]: r["id"] for r in read_csv(folder / "key.csv")}
+    shown = (folder / "docs" / f"{ids['HAS_SENTENCE']}.html").read_text(encoding="utf-8")
+    assert "<mark" in shown
     with pytest.raises(SystemExit):
         triples.prepare(rows, {"d1": {"text": TEXT}}, folder)
     key = read_csv(folder / "key.csv")
     answers = folder / triples.ANSWERS
-    answers.write_text("id,valid,stage,note\nT0001,YES,,\nT0002,NO,CONTEXT_RESOLUTION,\n",
-                       encoding="utf-8")
+    answers.write_text(f"id,valid,stage,note\n{ids['HEARS']},YES,,\n"
+                       f"{ids['HAS_SENTENCE']},NO,CONTEXT_RESOLUTION,\n", encoding="utf-8")
     result = triples.evaluate(key, read_answers(answers, key, triples.FIELDS))
     assert result["graph_precision_weighted"]["estimate"] == pytest.approx(0.25)
     assert result["errors_by_stage_weighted_share"] == {"CONTEXT_RESOLUTION": 1.0}
@@ -121,3 +123,12 @@ def test_quality_keeps_manual_indicators_apart():
     assert set(quality.graph_indicators(rows)) == {"coverage.x"}
     assert quality.manual_checks({"triples": None}) == {
         "triples": {"status": "BLOCKED_HUMAN_REVIEW"}}
+
+
+def test_page_order_mixes_strata_of_different_size(tmp_path):
+    # a relation with a large frame has the smallest priorities after sampling
+    rows = [{**_triple(i, "HEARS" if i < 50 else "HAS_TYPE", 10), "priority": f"{i:064x}"}
+            for i in range(100)]
+    triples.prepare(rows, {"d1": {"text": TEXT}}, tmp_path / "private" / "t")
+    key = read_csv(tmp_path / "private" / "t" / "key.csv")
+    assert 10 < sum(r["relation"] == "HEARS" for r in key[:50]) < 40
