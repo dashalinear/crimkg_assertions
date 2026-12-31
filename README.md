@@ -199,6 +199,8 @@ python -m crimkg_assertions.experiments.gold_stats --gold-dir annotation/private
 # refinement of other graph values; <evidence.jsonl> is a graph export with offsets and without text
 python -m crimkg_assertions.experiments.refine_corpus --corpus $env:CRIMKG_CORPUS --evidence <evidence.jsonl> --out results/<date>_refinement_v1.json --sample annotation/private/refinement_v1
 python -m crimkg_assertions.refine.sample annotation/private/refinement_v1 --out results/<date>_refinement_check_v1.json
+# rules accepted after the check, written as a local layer beside the graph
+python -m crimkg_assertions.experiments.apply_refinement --corpus $env:CRIMKG_CORPUS --evidence <evidence.jsonl> --layer build/refinement_layer_v1.csv --out results/<date>_refinement_applied_v1.json
 # manual checks: `prepare` writes a local page into a private folder, `evaluate` reads the exported answers
 python -m crimkg_assertions.review.triples prepare --sample <triple_sample.csv> --corpus $env:CRIMKG_CORPUS --folder annotation/private/triples_v2
 python -m crimkg_assertions.review.triples evaluate --folder annotation/private/triples_v2 --out results/<date>_triple_precision_v1.json
@@ -229,6 +231,7 @@ python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --databas
 | `results/20261230_gold_stats_v1.json` | gold statuses by pool and instance level |
 | `results/20261230_refinement_v1.json` | counts of values changed by the refinement rules; these are rule outputs, their accuracy is measured on a sample in the next file |
 | `results/20261231_refinement_check_v1.json` | manual check of 284 sampled records of the refinement rules, by stratum; the provisions were shown grouped by stratum, not mixed |
+| `results/20261231_refinement_applied_v1.json` | terms of imprisonment, provisions and locations before and after the accepted rules; the graph itself is not changed |
 | `results/20261231_data_quality_v1.json` | data quality indicators of the graph and shares of values changed by the rules; the manual checks are not done yet and are marked as such |
 | `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |
 | `results/20261127_status_distribution_v1.json` | statuses predicted by each method over the corpus; penalties per decision before and after |

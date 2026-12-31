@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-12-31T14:00:21.943045+00:00",
+  "code_version": "0.0.1",
+  "code_revision": "dd22a0c",
+  "note": "values after the accepted rules; the graph is not changed; not accuracy",
+  "applied": [
+    "imprisonment_term",
+    "provision_check",
+    "institution_names"
+  ],
+  "not_applied": [
+    "conditional_flag",
+    "stage",
+    "other_location_roles",
+    "additional_penalties"
+  ],
+  "imprisonment_terms": {
+    "assertions": 12225,
+    "replaced": 4481,
+    "not_read_kept_from_graph": 106,
+    "before": {
+      "values": 12225,
+      "mean_months": 47.21505112474438,
+      "median_months": 36.0,
+      "longer_than_30_years": 15
+    },
+    "after": {
+      "values": 12225,
+      "mean_months": 41.6039263803681,
+      "median_months": 30.0,
+      "longer_than_30_years": 15
+    },
+    "imposed_by_the_issuing_court": {
+      "assertions": 4579,
+      "replaced": 1830,
+      "before": {
+        "values": 4579,
+        "mean_months": 39.80257698187377,
+        "median_months": 36.0,
+        "longer_than_30_years": 2
+      },
+      "after": {
+        "values": 4579,
+        "mean_months": 32.538327145664994,
+        "median_months": 24.0,
+        "longer_than_30_years": 2
+      }
+    }
+  },
+  "provisions": {
+    "before": 441697,
+    "after": 438173,
+    "excluded_share": 0.007978319979533481,
+    "excluded_by_reason": {
+      "no_such_article": 1154,
+      "another_act_named": 2370
+    },
+    "documents_before": 51702,
+    "documents_after": 51698,
+    "distinct_before": 5471,
+    "distinct_after": 5113
+  },
+  "locations": {
+    "before": 90375,
+    "after": 21811,
+    "excluded_share": 0.7586611341632089,
+    "excluded_by_reason": {
+      "institution_name": 68564
+    },
+    "documents_before": 45482,
+    "documents_after": 16222
+  }
+}
