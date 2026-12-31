@@ -2209,19 +2209,19 @@
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
- "scal_context_rules_ratio_100_10": {
-  "value": 10.2,
-  "source": "20261127_scalability_v1.json",
+ "scal_encoder_ratio_100_10": {
+  "value": 7.7,
+  "source": "20261127_scalability_encoder_v2.json",
   "formula": "processing_seconds at 100% / at 10%"
  },
- "scal_context_rules_100_proc_min": {
-  "value": 2.0,
-  "source": "20261127_scalability_v1.json",
+ "scal_encoder_100_proc_min": {
+  "value": 12.8,
+  "source": "20261127_scalability_encoder_v2.json",
   "formula": "processing_seconds at 100% / 60"
  },
- "scal_context_rules_100_wall_min": {
-  "value": 2.1,
-  "source": "20261127_scalability_v1.json",
+ "scal_encoder_100_wall_min": {
+  "value": 13.0,
+  "source": "20261127_scalability_encoder_v2.json",
   "formula": "wall_seconds at 100% / 60"
  },
  "scal_operative_rule_ratio_100_10": {
@@ -2239,19 +2239,19 @@
   "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
- "scal_encoder_ratio_100_10": {
-  "value": 7.7,
-  "source": "20261127_scalability_encoder_v2.json",
+ "scal_context_rules_ratio_100_10": {
+  "value": 10.2,
+  "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / at 10%"
  },
- "scal_encoder_100_proc_min": {
-  "value": 12.8,
-  "source": "20261127_scalability_encoder_v2.json",
+ "scal_context_rules_100_proc_min": {
+  "value": 2.0,
+  "source": "20261127_scalability_v1.json",
   "formula": "processing_seconds at 100% / 60"
  },
- "scal_encoder_100_wall_min": {
-  "value": 13.0,
-  "source": "20261127_scalability_encoder_v2.json",
+ "scal_context_rules_100_wall_min": {
+  "value": 2.1,
+  "source": "20261127_scalability_v1.json",
   "formula": "wall_seconds at 100% / 60"
  },
  "scal_rules_minus_baseline_100_s": {
@@ -17603,5 +17603,370 @@
   "value": 0.0,
   "source": "20261230_gold_stats_v1.json",
   "formula": "100 * statuses.UNCLEAR.total / assertions"
+ },
+ "rcheck_sampled": {
+  "value": 284,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.*.sampled)"
+ },
+ "rcheck_unclear": {
+  "value": 3,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.*.unclear)"
+ },
+ "rcheck_stage_right": {
+  "value": 28,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.stage.strata)"
+ },
+ "rcheck_stage_n": {
+  "value": 51,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.stage.strata)"
+ },
+ "rcheck_stage_lo": {
+  "value": 0.414,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, sum(tasks.stage.strata)"
+ },
+ "rcheck_location_right": {
+  "value": 52,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.location.strata)"
+ },
+ "rcheck_location_n": {
+  "value": 72,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.location.strata)"
+ },
+ "rcheck_location_lo": {
+  "value": 0.61,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, sum(tasks.location.strata)"
+ },
+ "rcheck_penalty_right": {
+  "value": 45,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.penalty.strata)"
+ },
+ "rcheck_penalty_n": {
+  "value": 78,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.penalty.strata)"
+ },
+ "rcheck_penalty_lo": {
+  "value": 0.466,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, sum(tasks.penalty.strata)"
+ },
+ "rcheck_provision_right": {
+  "value": 72,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.provision.strata)"
+ },
+ "rcheck_provision_n": {
+  "value": 80,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "sum(tasks.provision.strata)"
+ },
+ "rcheck_provision_lo": {
+  "value": 0.815,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, sum(tasks.provision.strata)"
+ },
+ "rcheck_location_institution_right": {
+  "value": 12,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "location.strata.INSTITUTION"
+ },
+ "rcheck_location_institution_n": {
+  "value": 12,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "location.strata.INSTITUTION"
+ },
+ "rcheck_location_institution_lo": {
+  "value": 0.758,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, location.strata.INSTITUTION"
+ },
+ "rcheck_location_unknown_context_right": {
+  "value": 1,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "location.strata.UNKNOWN_CONTEXT"
+ },
+ "rcheck_location_unknown_context_n": {
+  "value": 12,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "location.strata.UNKNOWN_CONTEXT"
+ },
+ "rcheck_location_unknown_context_lo": {
+  "value": 0.015,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, location.strata.UNKNOWN_CONTEXT"
+ },
+ "rcheck_provision_flagged_right": {
+  "value": 40,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "provision.strata.flagged"
+ },
+ "rcheck_provision_flagged_n": {
+  "value": 40,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "provision.strata.flagged"
+ },
+ "rcheck_provision_flagged_lo": {
+  "value": 0.912,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, provision.strata.flagged"
+ },
+ "rcheck_provision_other_right": {
+  "value": 32,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "provision.strata.other"
+ },
+ "rcheck_provision_other_n": {
+  "value": 40,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "provision.strata.other"
+ },
+ "rcheck_provision_other_lo": {
+  "value": 0.652,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, provision.strata.other"
+ },
+ "rcheck_stage_common_right": {
+  "value": 28,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "stage.strata, common classes"
+ },
+ "rcheck_stage_common_n": {
+  "value": 28,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "stage.strata, common classes"
+ },
+ "rcheck_stage_common_lo": {
+  "value": 0.879,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, stage.strata, common classes"
+ },
+ "rcheck_stage_rare_right": {
+  "value": 0,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "stage.strata, rare classes"
+ },
+ "rcheck_stage_rare_n": {
+  "value": 23,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "stage.strata, rare classes"
+ },
+ "rcheck_stage_rare_lo": {
+  "value": 0.0,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, stage.strata, rare classes"
+ },
+ "rcheck_term_right": {
+  "value": 32,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, term"
+ },
+ "rcheck_term_n": {
+  "value": 32,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, term"
+ },
+ "rcheck_term_lo": {
+  "value": 0.893,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, penalty.types, term"
+ },
+ "rcheck_term_changed_right": {
+  "value": 26,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, term_changed"
+ },
+ "rcheck_term_changed_n": {
+  "value": 26,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, term_changed"
+ },
+ "rcheck_term_changed_lo": {
+  "value": 0.871,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, penalty.types, term_changed"
+ },
+ "rcheck_restriction_right": {
+  "value": 2,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, restriction"
+ },
+ "rcheck_restriction_n": {
+  "value": 30,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, restriction"
+ },
+ "rcheck_restriction_lo": {
+  "value": 0.018,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, penalty.types, restriction"
+ },
+ "rcheck_conditional_other_right": {
+  "value": 3,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, conditional_other"
+ },
+ "rcheck_conditional_other_n": {
+  "value": 15,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "penalty.types, conditional_other"
+ },
+ "rcheck_conditional_other_lo": {
+  "value": 0.07,
+  "source": "20261231_refinement_check_v2.json",
+  "formula": "Wilson 95% low, penalty.types, conditional_other"
+ },
+ "rapp_terms": {
+  "value": 12225,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "imprisonment_terms.assertions"
+ },
+ "rapp_terms_replaced": {
+  "value": 4481,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "imprisonment_terms.replaced"
+ },
+ "rapp_terms_replaced_pct": {
+  "value": 36.7,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "100 * replaced / assertions"
+ },
+ "rapp_terms_not_read": {
+  "value": 106,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "not_read_kept_from_graph"
+ },
+ "rapp_terms_over_30y": {
+  "value": 15,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "imprisonment_terms.after.longer_than_30_years"
+ },
+ "rapp_own_terms": {
+  "value": 4579,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "imposed_by_the_issuing_court.assertions"
+ },
+ "rapp_all_median_before": {
+  "value": 36,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "all.before.median_months"
+ },
+ "rapp_all_mean_before": {
+  "value": 47.2,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "all.before.mean_months"
+ },
+ "rapp_all_median_after": {
+  "value": 30,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "all.after.median_months"
+ },
+ "rapp_all_mean_after": {
+  "value": 41.6,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "all.after.mean_months"
+ },
+ "rapp_own_median_before": {
+  "value": 36,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "own.before.median_months"
+ },
+ "rapp_own_mean_before": {
+  "value": 39.8,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "own.before.mean_months"
+ },
+ "rapp_own_median_after": {
+  "value": 24,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "own.after.median_months"
+ },
+ "rapp_own_mean_after": {
+  "value": 32.5,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "own.after.mean_months"
+ },
+ "rapp_provisions_before": {
+  "value": 441697,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "provisions.before"
+ },
+ "rapp_provisions_after": {
+  "value": 438173,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "provisions.after"
+ },
+ "rapp_provisions_documents_before": {
+  "value": 51702,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "provisions.documents_before"
+ },
+ "rapp_provisions_documents_after": {
+  "value": 51698,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "provisions.documents_after"
+ },
+ "rapp_provisions_excluded_pct": {
+  "value": 0.8,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "100 * provisions.excluded_share"
+ },
+ "rapp_provisions_no_such_article": {
+  "value": 1154,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "provisions.excluded_by_reason.no_such_article"
+ },
+ "rapp_provisions_another_act_named": {
+  "value": 2370,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "provisions.excluded_by_reason.another_act_named"
+ },
+ "rapp_locations_before": {
+  "value": 90375,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "locations.before"
+ },
+ "rapp_locations_after": {
+  "value": 21811,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "locations.after"
+ },
+ "rapp_locations_documents_before": {
+  "value": 45482,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "locations.documents_before"
+ },
+ "rapp_locations_documents_after": {
+  "value": 16222,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "locations.documents_after"
+ },
+ "rapp_locations_excluded_pct": {
+  "value": 75.9,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "100 * locations.excluded_share"
+ },
+ "rapp_locations_institution_name": {
+  "value": 68564,
+  "source": "20261231_refinement_applied_v1.json",
+  "formula": "locations.excluded_by_reason.institution_name"
+ },
+ "refine_months_dropped": {
+  "value": 3206,
+  "source": "20261230_refinement_v1.json",
+  "formula": "tables.imprisonment_term_change.months_dropped"
+ },
+ "refine_months_read_as_years": {
+  "value": 1272,
+  "source": "20261230_refinement_v1.json",
+  "formula": "tables.imprisonment_term_change.months_read_as_years"
  }
 }

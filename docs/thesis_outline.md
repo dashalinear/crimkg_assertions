@@ -145,7 +145,10 @@ Conclusions of Chapter 4
     (4) final penalty according to an appellate decision
 5.4 Comparison of scenario answers with the gold standard
     *Content:* RQ4, H5
-5.5 Limitations
+5.5 Refinement of other graph values
+    *Content:* manual check of the refinement rules; accepted and rejected rules; terms,
+    provisions and locations before and after
+5.6 Limitations
     *Content:* decisions of different instances in one case are not linked; the gold
     standard is a sample; positional heuristics are not manual annotation
 Conclusions of Chapter 5

@@ -15,6 +15,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from crimkg_assertions.review.triples import wilson
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 DATE = "20261127"
@@ -252,6 +254,81 @@ def gold_evaluation(put) -> None:
             put(f"gold_status_{status.lower()}", cells["total"], f, f"statuses.{status}.total")
             put(f"gold_status_{status.lower()}_pct", pct(cells["total"], gs["assertions"]), f,
                 f"100 * statuses.{status}.total / assertions")
+
+    refinement_numbers(put)
+
+
+def refinement_numbers(put) -> None:
+    """Manual check of the refinement rules and the values before and after them."""
+    f = "20261231_refinement_check_v2.json"
+    check = load(f)
+    if check:
+        tasks = check["tasks"]
+        put("rcheck_sampled", sum(t["sampled"] for t in tasks.values()), f, "sum(tasks.*.sampled)")
+        put("rcheck_unclear", sum(t["unclear"] for t in tasks.values()), f, "sum(tasks.*.unclear)")
+
+        def share(key, right, n, formula):
+            put(f"rcheck_{key}_right", right, f, formula)
+            put(f"rcheck_{key}_n", n, f, formula)
+            put(f"rcheck_{key}_lo", r3(wilson(right, n)[0]), f, f"Wilson 95% low, {formula}")
+
+        for task, t in tasks.items():
+            strata = t["strata"].values()
+            share(task, sum(s["right"] for s in strata), sum(s["n"] for s in strata),
+                  f"sum(tasks.{task}.strata)")
+        for task, stratum in (("location", "INSTITUTION"), ("location", "UNKNOWN_CONTEXT"),
+                              ("provision", "flagged"), ("provision", "other")):
+            s = tasks[task]["strata"][stratum]
+            share(f"{task}_{stratum.lower()}", s["right"], s["n"], f"{task}.strata.{stratum}")
+        common = ("TRIAL", "APPEAL", "CASSATION", "FIRST_INSTANCE_OTHER")
+        for name, inside in (("common", True), ("rare", False)):
+            s = [v for k, v in tasks["stage"]["strata"].items() if (k in common) == inside]
+            share(f"stage_{name}", sum(x["right"] for x in s), sum(x["n"] for x in s),
+                  f"stage.strata, {name} classes")
+        types = tasks["penalty"]["types"]
+        for name, test in (
+            ("term", lambda k: k.startswith("IMPRISONMENT:")),
+            ("term_changed", lambda k: k.startswith("IMPRISONMENT:") and k.endswith(":changed")),
+            ("restriction", lambda k: k.startswith("RESTRICTION_OF_FREEDOM:")),
+            ("conditional_other", lambda k: ":conditional:" in k
+             and not k.startswith("IMPRISONMENT:")),
+        ):
+            s = [v for k, v in types.items() if test(k)]
+            share(name, sum(x["right"] for x in s), sum(x["n"] for x in s),
+                  f"penalty.types, {name}")
+
+    f = "20261231_refinement_applied_v1.json"
+    applied = load(f)
+    if applied:
+        t = applied["imprisonment_terms"]
+        put("rapp_terms", t["assertions"], f, "imprisonment_terms.assertions")
+        put("rapp_terms_replaced", t["replaced"], f, "imprisonment_terms.replaced")
+        put("rapp_terms_replaced_pct", pct(t["replaced"], t["assertions"]), f,
+            "100 * replaced / assertions")
+        put("rapp_terms_not_read", t["not_read_kept_from_graph"], f, "not_read_kept_from_graph")
+        put("rapp_terms_over_30y", t["after"]["longer_than_30_years"], f,
+            "imprisonment_terms.after.longer_than_30_years")
+        own = t["imposed_by_the_issuing_court"]
+        put("rapp_own_terms", own["assertions"], f, "imposed_by_the_issuing_court.assertions")
+        for name, block in (("all", t), ("own", own)):
+            for side in ("before", "after"):
+                put(f"rapp_{name}_median_{side}", int(block[side]["median_months"]), f,
+                    f"{name}.{side}.median_months")
+                put(f"rapp_{name}_mean_{side}", round(block[side]["mean_months"], 1), f,
+                    f"{name}.{side}.mean_months")
+        for name in ("provisions", "locations"):
+            for k in ("before", "after", "documents_before", "documents_after"):
+                put(f"rapp_{name}_{k}", applied[name][k], f, f"{name}.{k}")
+            put(f"rapp_{name}_excluded_pct", round(100 * applied[name]["excluded_share"], 1), f,
+                f"100 * {name}.excluded_share")
+            for k, v in applied[name]["excluded_by_reason"].items():
+                put(f"rapp_{name}_{k}", v, f, f"{name}.excluded_by_reason.{k}")
+    f = "20261230_refinement_v1.json"
+    counts = load(f)
+    if counts:
+        for k in ("months_dropped", "months_read_as_years"):
+            put(f"refine_{k}", counts["tables"]["imprisonment_term_change"][k], f,
+                f"tables.imprisonment_term_change.{k}")
 
 
 def main() -> int:
