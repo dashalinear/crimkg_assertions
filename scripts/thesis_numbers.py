@@ -239,6 +239,19 @@ def gold_evaluation(put) -> None:
         put("agree_unclear", sum(v for pair, v in ag["disagreements"].items()
                                  if pair.endswith("| UNCLEAR")), f,
             "sum of disagreements with UNCLEAR in the repeated pass")
+        for pair, k in (("UPHELD | UNCLEAR", "upheld_unclear"),
+                        ("PRIOR_CONVICTION | EXECUTED_SENTENCE", "prior_executed"),
+                        ("UPHELD | IMPOSED", "upheld_imposed")):
+            put(f"agree_dis_{k}", ag["disagreements"][pair], f, f"disagreements.{pair}")
+        put("agree_dis_total", sum(ag["disagreements"].values()), f, "sum(disagreements)")
+
+    f = "20261230_gold_stats_v1.json"
+    gs = load(f)
+    if gs:
+        for status, cells in gs["statuses"].items():
+            put(f"gold_status_{status.lower()}", cells["total"], f, f"statuses.{status}.total")
+            put(f"gold_status_{status.lower()}_pct", pct(cells["total"], gs["assertions"]), f,
+                f"100 * statuses.{status}.total / assertions")
 
 
 def main() -> int:

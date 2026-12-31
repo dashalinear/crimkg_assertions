@@ -1,0 +1,106 @@
+{
+  "created_at": "2026-12-30T13:02:10.857050+00:00",
+  "code_version": "0.0.1",
+  "code_revision": "d58d8c0",
+  "assertions": 800,
+  "instance_from_heuristic": 800,
+  "statuses": {
+    "IMPOSED": {
+      "dev": 93,
+      "test:first": 37,
+      "test:review": 14,
+      "heldout:first": 36,
+      "heldout:review": 6,
+      "total": 186
+    },
+    "UPHELD": {
+      "dev": 73,
+      "test:first": 0,
+      "test:review": 31,
+      "heldout:first": 0,
+      "heldout:review": 40,
+      "total": 144
+    },
+    "MODIFIED_OR_REVERSED": {
+      "dev": 20,
+      "test:first": 0,
+      "test:review": 8,
+      "heldout:first": 0,
+      "heldout:review": 12,
+      "total": 40
+    },
+    "EXECUTED_SENTENCE": {
+      "dev": 14,
+      "test:first": 0,
+      "test:review": 7,
+      "heldout:first": 0,
+      "heldout:review": 10,
+      "total": 31
+    },
+    "PRIOR_CONVICTION": {
+      "dev": 45,
+      "test:first": 4,
+      "test:review": 15,
+      "heldout:first": 3,
+      "heldout:review": 15,
+      "total": 82
+    },
+    "PARTY_POSITION": {
+      "dev": 37,
+      "test:first": 3,
+      "test:review": 18,
+      "heldout:first": 1,
+      "heldout:review": 12,
+      "total": 71
+    },
+    "STATUTORY_NORM": {
+      "dev": 15,
+      "test:first": 0,
+      "test:review": 8,
+      "heldout:first": 4,
+      "heldout:review": 8,
+      "total": 35
+    },
+    "OTHER_PERSON": {
+      "dev": 0,
+      "test:first": 0,
+      "test:review": 0,
+      "heldout:first": 0,
+      "heldout:review": 0,
+      "total": 0
+    },
+    "NEGATED": {
+      "dev": 101,
+      "test:first": 23,
+      "test:review": 31,
+      "heldout:first": 24,
+      "heldout:review": 27,
+      "total": 206
+    },
+    "EXTRACTION_ERROR": {
+      "dev": 2,
+      "test:first": 1,
+      "test:review": 0,
+      "heldout:first": 0,
+      "heldout:review": 2,
+      "total": 5
+    },
+    "UNCLEAR": {
+      "dev": 0,
+      "test:first": 0,
+      "test:review": 0,
+      "heldout:first": 0,
+      "heldout:review": 0,
+      "total": 0
+    }
+  },
+  "totals": {
+    "dev": 400,
+    "test:first": 68,
+    "test:review": 132,
+    "heldout:first": 68,
+    "heldout:review": 132,
+    "total": 800
+  },
+  "command": "python -m crimkg_assertions.experiments.gold_stats --gold-dir <gold> --labels-file <labels> --out results/20261230_gold_stats_v1.json"
+}

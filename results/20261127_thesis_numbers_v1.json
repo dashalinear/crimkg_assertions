@@ -2194,36 +2194,6 @@
   "source": "20261127_scalability_encoder_v2.json",
   "formula": "100 * (max - min) / min over repeats at 10%"
  },
- "scal_operative_rule_ratio_100_10": {
-  "value": 10.1,
-  "source": "20261127_scalability_v1.json",
-  "formula": "processing_seconds at 100% / at 10%"
- },
- "scal_operative_rule_100_proc_min": {
-  "value": 1.7,
-  "source": "20261127_scalability_v1.json",
-  "formula": "processing_seconds at 100% / 60"
- },
- "scal_operative_rule_100_wall_min": {
-  "value": 1.8,
-  "source": "20261127_scalability_v1.json",
-  "formula": "wall_seconds at 100% / 60"
- },
- "scal_encoder_ratio_100_10": {
-  "value": 7.7,
-  "source": "20261127_scalability_encoder_v2.json",
-  "formula": "processing_seconds at 100% / at 10%"
- },
- "scal_encoder_100_proc_min": {
-  "value": 12.8,
-  "source": "20261127_scalability_encoder_v2.json",
-  "formula": "processing_seconds at 100% / 60"
- },
- "scal_encoder_100_wall_min": {
-  "value": 13.0,
-  "source": "20261127_scalability_encoder_v2.json",
-  "formula": "wall_seconds at 100% / 60"
- },
  "scal_baseline_ratio_100_10": {
   "value": 10.6,
   "source": "20261127_scalability_v1.json",
@@ -2252,6 +2222,36 @@
  "scal_context_rules_100_wall_min": {
   "value": 2.1,
   "source": "20261127_scalability_v1.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_operative_rule_ratio_100_10": {
+  "value": 10.1,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_operative_rule_100_proc_min": {
+  "value": 1.7,
+  "source": "20261127_scalability_v1.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_operative_rule_100_wall_min": {
+  "value": 1.8,
+  "source": "20261127_scalability_v1.json",
+  "formula": "wall_seconds at 100% / 60"
+ },
+ "scal_encoder_ratio_100_10": {
+  "value": 7.7,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "processing_seconds at 100% / at 10%"
+ },
+ "scal_encoder_100_proc_min": {
+  "value": 12.8,
+  "source": "20261127_scalability_encoder_v2.json",
+  "formula": "processing_seconds at 100% / 60"
+ },
+ "scal_encoder_100_wall_min": {
+  "value": 13.0,
+  "source": "20261127_scalability_encoder_v2.json",
   "formula": "wall_seconds at 100% / 60"
  },
  "scal_rules_minus_baseline_100_s": {
@@ -17473,5 +17473,135 @@
   "value": 12,
   "source": "20261227_agreement_v1.json",
   "formula": "sum of disagreements with UNCLEAR in the repeated pass"
+ },
+ "agree_dis_upheld_unclear": {
+  "value": 6,
+  "source": "20261227_agreement_v1.json",
+  "formula": "disagreements.UPHELD | UNCLEAR"
+ },
+ "agree_dis_prior_executed": {
+  "value": 5,
+  "source": "20261227_agreement_v1.json",
+  "formula": "disagreements.PRIOR_CONVICTION | EXECUTED_SENTENCE"
+ },
+ "agree_dis_upheld_imposed": {
+  "value": 4,
+  "source": "20261227_agreement_v1.json",
+  "formula": "disagreements.UPHELD | IMPOSED"
+ },
+ "agree_dis_total": {
+  "value": 36,
+  "source": "20261227_agreement_v1.json",
+  "formula": "sum(disagreements)"
+ },
+ "gold_status_imposed": {
+  "value": 186,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.IMPOSED.total"
+ },
+ "gold_status_imposed_pct": {
+  "value": 23.2,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.IMPOSED.total / assertions"
+ },
+ "gold_status_upheld": {
+  "value": 144,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.UPHELD.total"
+ },
+ "gold_status_upheld_pct": {
+  "value": 18.0,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.UPHELD.total / assertions"
+ },
+ "gold_status_modified_or_reversed": {
+  "value": 40,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.MODIFIED_OR_REVERSED.total"
+ },
+ "gold_status_modified_or_reversed_pct": {
+  "value": 5.0,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.MODIFIED_OR_REVERSED.total / assertions"
+ },
+ "gold_status_executed_sentence": {
+  "value": 31,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.EXECUTED_SENTENCE.total"
+ },
+ "gold_status_executed_sentence_pct": {
+  "value": 3.9,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.EXECUTED_SENTENCE.total / assertions"
+ },
+ "gold_status_prior_conviction": {
+  "value": 82,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.PRIOR_CONVICTION.total"
+ },
+ "gold_status_prior_conviction_pct": {
+  "value": 10.2,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.PRIOR_CONVICTION.total / assertions"
+ },
+ "gold_status_party_position": {
+  "value": 71,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.PARTY_POSITION.total"
+ },
+ "gold_status_party_position_pct": {
+  "value": 8.9,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.PARTY_POSITION.total / assertions"
+ },
+ "gold_status_statutory_norm": {
+  "value": 35,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.STATUTORY_NORM.total"
+ },
+ "gold_status_statutory_norm_pct": {
+  "value": 4.4,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.STATUTORY_NORM.total / assertions"
+ },
+ "gold_status_other_person": {
+  "value": 0,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.OTHER_PERSON.total"
+ },
+ "gold_status_other_person_pct": {
+  "value": 0.0,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.OTHER_PERSON.total / assertions"
+ },
+ "gold_status_negated": {
+  "value": 206,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.NEGATED.total"
+ },
+ "gold_status_negated_pct": {
+  "value": 25.8,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.NEGATED.total / assertions"
+ },
+ "gold_status_extraction_error": {
+  "value": 5,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.EXTRACTION_ERROR.total"
+ },
+ "gold_status_extraction_error_pct": {
+  "value": 0.6,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.EXTRACTION_ERROR.total / assertions"
+ },
+ "gold_status_unclear": {
+  "value": 0,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "statuses.UNCLEAR.total"
+ },
+ "gold_status_unclear_pct": {
+  "value": 0.0,
+  "source": "20261230_gold_stats_v1.json",
+  "formula": "100 * statuses.UNCLEAR.total / assertions"
  }
 }
