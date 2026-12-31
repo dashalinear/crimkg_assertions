@@ -177,10 +177,13 @@ def test_evaluation_of_the_check_sample():
     key = [
         {"check_id": "R1", "task": "stage", "stratum": "TRIAL", "rule": "TRIAL"},
         {"check_id": "R2", "task": "provision", "stratum": "flagged", "rule": "CONFLICT"},
-        {"check_id": "R3", "task": "penalty", "stratum": "changed", "rule": "x"},
-        {"check_id": "R4", "task": "penalty", "stratum": "changed", "rule": "x"},
+        {"check_id": "R3", "task": "penalty", "stratum": "changed", "rule": "x",
+         "shown": "FINE; term not stated; not conditional; MAIN"},
+        {"check_id": "R4", "task": "penalty", "stratum": "changed", "rule": "x",
+         "shown": "FINE; term not stated; not conditional; MAIN"},
     ]
     result = sample.evaluate(key, {"R1": "APPEAL", "R2": "NO", "R3": "YES", "R4": "UNCLEAR"})
     assert result["stage"]["strata"]["TRIAL"]["share"] == 0
     assert result["provision"]["strata"]["flagged"]["share"] == 1
     assert result["penalty"]["checked"] == 1 and result["penalty"]["unclear"] == 1
+    assert result["penalty"]["types"] == {"FINE:not_conditional:changed": {"n": 1, "right": 1}}

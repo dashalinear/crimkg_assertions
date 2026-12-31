@@ -230,7 +230,7 @@ python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --databas
 | `results/20261208_scenarios_gold_v1.json` | scenario answers compared with the gold statuses |
 | `results/20261230_gold_stats_v1.json` | gold statuses by pool and instance level |
 | `results/20261230_refinement_v1.json` | counts of values changed by the refinement rules; these are rule outputs, their accuracy is measured on a sample in the next file |
-| `results/20261231_refinement_check_v1.json` | manual check of 284 sampled records of the refinement rules, by stratum; the provisions were shown grouped by stratum, not mixed |
+| `results/20261231_refinement_check_v2.json` | manual check of 284 sampled records of the refinement rules, by stratum; the provisions were shown grouped by stratum, not mixed |
 | `results/20261231_refinement_applied_v1.json` | terms of imprisonment, provisions and locations before and after the accepted rules; the graph itself is not changed |
 | `results/20261231_data_quality_v1.json` | data quality indicators of the graph and shares of values changed by the rules; the manual checks are not done yet and are marked as such |
 | `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |

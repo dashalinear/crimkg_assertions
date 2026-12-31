@@ -113,6 +113,14 @@ def evaluate(key: list[dict], labels: dict[str, str]) -> dict:
                            "share": safe_div(c["right"], sum(c.values()))}
                        for s, c in sorted(strata.items())},
         }
+        if task == "penalty":
+            kinds: dict[str, Counter] = defaultdict(Counter)
+            for r, x in done:
+                shown = [v.strip() for v in r["shown"].split(";")]
+                flag = "conditional" if "conditional" in shown else "not_conditional"
+                kinds[f"{shown[0]}:{flag}:{r['stratum']}"]["right" if x == "YES" else "wrong"] += 1
+            out[task]["types"] = {k: {"n": sum(c.values()), "right": c["right"]}
+                                  for k, c in sorted(kinds.items())}
     return out
 
 

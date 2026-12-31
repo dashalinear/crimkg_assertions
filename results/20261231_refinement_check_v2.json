@@ -1,0 +1,174 @@
+{
+  "created_at": "2026-12-31T14:06:01.882981+00:00",
+  "tasks": {
+    "stage": {
+      "sampled": 52,
+      "checked": 51,
+      "unclear": 1,
+      "strata": {
+        "APPEAL": {
+          "n": 7,
+          "right": 7,
+          "share": 1.0
+        },
+        "CASSATION": {
+          "n": 7,
+          "right": 7,
+          "share": 1.0
+        },
+        "EXECUTION": {
+          "n": 2,
+          "right": 0,
+          "share": 0.0
+        },
+        "FIRST_INSTANCE_OTHER": {
+          "n": 7,
+          "right": 7,
+          "share": 1.0
+        },
+        "PRETRIAL_CONTROL": {
+          "n": 7,
+          "right": 0,
+          "share": 0.0
+        },
+        "REVIEW_UNSPECIFIED": {
+          "n": 7,
+          "right": 0,
+          "share": 0.0
+        },
+        "TRIAL": {
+          "n": 7,
+          "right": 7,
+          "share": 1.0
+        },
+        "UNDETERMINED": {
+          "n": 7,
+          "right": 0,
+          "share": 0.0
+        }
+      }
+    },
+    "location": {
+      "sampled": 72,
+      "checked": 72,
+      "unclear": 0,
+      "strata": {
+        "BIRTHPLACE": {
+          "n": 12,
+          "right": 9,
+          "share": 0.75
+        },
+        "COURT_SEAT": {
+          "n": 12,
+          "right": 11,
+          "share": 0.9166666666666666
+        },
+        "EVENT_PLACE": {
+          "n": 12,
+          "right": 11,
+          "share": 0.9166666666666666
+        },
+        "INSTITUTION": {
+          "n": 12,
+          "right": 12,
+          "share": 1.0
+        },
+        "RESIDENCE": {
+          "n": 12,
+          "right": 8,
+          "share": 0.6666666666666666
+        },
+        "UNKNOWN_CONTEXT": {
+          "n": 12,
+          "right": 1,
+          "share": 0.08333333333333333
+        }
+      }
+    },
+    "penalty": {
+      "sampled": 80,
+      "checked": 78,
+      "unclear": 2,
+      "strata": {
+        "changed": {
+          "n": 39,
+          "right": 28,
+          "share": 0.717948717948718
+        },
+        "other": {
+          "n": 39,
+          "right": 17,
+          "share": 0.4358974358974359
+        }
+      },
+      "types": {
+        "COMPULSORY_LABOR:conditional:changed": {
+          "n": 3,
+          "right": 0
+        },
+        "COMPULSORY_LABOR:not_conditional:other": {
+          "n": 1,
+          "right": 1
+        },
+        "CORRECTIONAL_LABOR:conditional:changed": {
+          "n": 4,
+          "right": 2
+        },
+        "CORRECTIONAL_LABOR:conditional:other": {
+          "n": 1,
+          "right": 1
+        },
+        "CORRECTIONAL_LABOR:not_conditional:other": {
+          "n": 7,
+          "right": 7
+        },
+        "IMPRISONMENT:conditional:changed": {
+          "n": 5,
+          "right": 5
+        },
+        "IMPRISONMENT:not_conditional:changed": {
+          "n": 21,
+          "right": 21
+        },
+        "IMPRISONMENT:not_conditional:other": {
+          "n": 6,
+          "right": 6
+        },
+        "RESTRICTION_OF_FREEDOM:conditional:changed": {
+          "n": 4,
+          "right": 0
+        },
+        "RESTRICTION_OF_FREEDOM:conditional:other": {
+          "n": 3,
+          "right": 0
+        },
+        "RESTRICTION_OF_FREEDOM:not_conditional:changed": {
+          "n": 2,
+          "right": 0
+        },
+        "RESTRICTION_OF_FREEDOM:not_conditional:other": {
+          "n": 21,
+          "right": 2
+        }
+      }
+    },
+    "provision": {
+      "sampled": 80,
+      "checked": 80,
+      "unclear": 0,
+      "strata": {
+        "flagged": {
+          "n": 40,
+          "right": 40,
+          "share": 1.0
+        },
+        "other": {
+          "n": 40,
+          "right": 32,
+          "share": 0.8
+        }
+      }
+    }
+  },
+  "note": "shares within strata of the sample, not corpus estimates"
+}
