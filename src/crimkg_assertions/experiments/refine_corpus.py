@@ -84,6 +84,11 @@ def refine_document(doc_id: str, text: str, court: str, evidence: dict,
             new = v.duration.months if v.duration else None
             change = "same" if new == old else ("not_read" if new is None else "changed")
             c["imprisonment_term", change] += 1
+            if change == "changed" and new == old // 12:
+                c["imprisonment_term_change", "months_read_as_years"] += 1
+            elif change == "changed":
+                dropped = old < new < old + 12
+                c["imprisonment_term_change", "months_dropped" if dropped else "other"] += 1
         c["conditional", f"{a.conditional}->{v.conditional}"] += 1
         changed = a.conditional != v.conditional or (
             a.value_type == "IMPRISONMENT" and v.duration is not None and v.duration.months != old)
@@ -113,6 +118,8 @@ def refine_document(doc_id: str, text: str, court: str, evidence: dict,
         ok = provision.plausible(act, article)
         if not ok:
             c["provision_implausible_article", act] += 1
+            if provision.repair_article(act, article):
+                c["provision_article_repaired", act] += 1
         if verdict == provision.CONFLICT:
             named = provision.named_act(text, start, end)
             c["provision_act_conflict", f"{act}->{named}"] += 1

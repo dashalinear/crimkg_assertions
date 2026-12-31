@@ -3,6 +3,7 @@
 * `declared_act` finds the code named after a list of articles ("ст. 307, 308 и 309 УПК РФ"),
   which the extractor does not attach to the first article of the list;
 * `plausible` rejects article numbers that do not exist in the code;
+* `repair_article` restores a decimal point lost in the text ("ст. 38913" is Art. 389.13);
 * `points` reads all points of a reference ("п. «а», «в» ч. 2 ст. 158"), the extractor keeps
   one of them; `subpoint` reads the subpoint.
 """
@@ -62,6 +63,26 @@ def plausible(act: str, article: str) -> bool:
     limit = _LIMITS.get(act)
     head = article.split(".", 1)[0]
     return limit is None or (head.isdigit() and 1 <= int(head) <= limit)
+
+
+#: Articles with a decimal number: base article and the largest number after the point.
+_DECIMAL = {
+    "УПК РФ": {"25": 1, "125": 1, "226": 9, "317": 9, "389": 36, "401": 17, "412": 13, "446": 5},
+    "УК РФ": {"53": 1, "72": 1, "76": 2, "104": 3, "116": 1, "127": 2, "145": 1, "151": 1,
+              "158": 1, "159": 6, "171": 2, "174": 1, "185": 6, "205": 5, "222": 1, "223": 1,
+              "226": 1, "228": 4, "229": 1, "242": 2, "264": 1, "282": 3, "291": 2, "327": 1},
+}
+
+
+def repair_article(act: str, article: str) -> str | None:
+    """Article number with the lost decimal point restored; only for impossible numbers."""
+    if plausible(act, article) or not article.isdigit():
+        return None
+    for base, last in _DECIMAL.get(act, {}).items():
+        tail = article[len(base) :]
+        if article.startswith(base) and tail and tail[0] != "0" and int(tail) <= last:
+            return f"{base}.{tail}"
+    return None
 
 
 def named_act(text: str, start: int, end: int) -> str | None:

@@ -117,6 +117,15 @@ def test_plausible(act, article, ok):
     assert provision.plausible(act, article) is ok
 
 
+@pytest.mark.parametrize("act, article, expected", [
+    ("УПК РФ", "38913", "389.13"), ("УПК РФ", "3899", "389.9"), ("УК РФ", "2281", "228.1"),
+    ("УПК РФ", "38999", None), ("УК РФ", "1064", None), ("УК РФ", "228", None),
+    ("УПК РФ", "389.13", None),
+])
+def test_repair_article(act, article, expected):
+    assert provision.repair_article(act, article) == expected
+
+
 def test_points_and_subpoint():
     text = "по п. «а», «в» и «г» ч. 2 ст. 158 УК РФ"
     assert provision.points(text, *span(text, "ч. 2 ст. 158 УК РФ")) == ["а", "в", "г"]
