@@ -1,0 +1,126 @@
+{
+  "created_at": "2026-12-31T10:12:59.864800+00:00",
+  "code_version": "0.0.1",
+  "code_revision": "bb5494b",
+  "note": "counts of rule outputs, not accuracy; the rules are not validated yet",
+  "tables": {
+    "additional_mentions_not_in_graph": {
+      "DEPRIVATION_OF_RIGHT": 6732,
+      "RESTRICTION_OF_FREEDOM": 2375,
+      "DEPRIVATION_OF_RANK": 43
+    },
+    "conditional": {
+      "False->False": 44966,
+      "True->True": 3906,
+      "False->True": 2452,
+      "True->False": 331
+    },
+    "documents": {
+      "all": 53760
+    },
+    "documents_by_stage": {
+      "APPEAL": 32968,
+      "CASSATION": 9961,
+      "TRIAL": 8057,
+      "REVIEW_UNSPECIFIED": 1595,
+      "FIRST_INSTANCE_OTHER": 1147,
+      "UNDETERMINED": 22,
+      "PRETRIAL_CONTROL": 7,
+      "EXECUTION": 3
+    },
+    "imprisonment_term": {
+      "same": 7638,
+      "changed": 4481,
+      "not_read": 106
+    },
+    "imprisonment_term_change": {
+      "months_dropped": 3206,
+      "months_read_as_years": 1272,
+      "other": 3
+    },
+    "locations": {
+      "INSTITUTION": 68564,
+      "UNKNOWN_CONTEXT": 8308,
+      "COURT_SEAT": 7729,
+      "EVENT_PLACE": 3786,
+      "RESIDENCE": 1159,
+      "BIRTHPLACE": 829
+    },
+    "participations_by_stage": {
+      "APPEAL": 199995,
+      "CASSATION": 53996,
+      "TRIAL": 40842,
+      "FIRST_INSTANCE_OTHER": 5948,
+      "REVIEW_UNSPECIFIED": 1701,
+      "UNDETERMINED": 109,
+      "PRETRIAL_CONTROL": 35,
+      "EXECUTION": 16
+    },
+    "penalties": {
+      "RESTRICTION_OF_FREEDOM": 29981,
+      "IMPRISONMENT": 12225,
+      "CORRECTIONAL_LABOR": 6663,
+      "FINE": 4543,
+      "COMPULSORY_LABOR": 2786
+    },
+    "penalties_additional": {
+      "FINE": 3228,
+      "RESTRICTION_OF_FREEDOM": 2344
+    },
+    "penalties_with_duration": {
+      "IMPRISONMENT": 12172,
+      "CORRECTIONAL_LABOR": 3447,
+      "COMPULSORY_LABOR": 1683,
+      "RESTRICTION_OF_FREEDOM": 1602
+    },
+    "provision_act_check": {
+      "AGREES": 418030,
+      "NOT_DECLARED": 21257,
+      "CONFLICT": 2410
+    },
+    "provision_act_conflict": {
+      "УПК РФ->УК РФ": 640,
+      "УК РФ->УИК РФ": 468,
+      "УПК РФ->Constitution": 462,
+      "УПК РФ->Federal law": 172,
+      "УПК РФ->УИК РФ": 163,
+      "УК РФ->Federal law": 124,
+      "УК РФ->УПК РФ": 121,
+      "УК РФ->Constitution": 113,
+      "ГК РФ->Federal law": 22,
+      "УПК РФ->Convention": 21,
+      "УПК РФ->ГПК РФ": 21,
+      "КоАП РФ->Federal law": 19,
+      "УПК РФ->НК РФ": 10,
+      "ГК РФ->ГПК РФ": 9,
+      "УК РФ->НК РФ": 9,
+      "КоАП РФ->УИК РФ": 8,
+      "ГК РФ->Constitution": 7,
+      "ГК РФ->НК РФ": 6,
+      "УК РФ->ГПК РФ": 4,
+      "УК РФ->Convention": 4,
+      "УК РФ->КоАП РФ": 2,
+      "УК РФ->СК РФ": 2,
+      "КоАП РФ->Constitution": 1,
+      "УПК РФ->СК РФ": 1,
+      "УПК РФ->КоАП РФ": 1
+    },
+    "provision_article_repaired": {
+      "УПК РФ": 846,
+      "УК РФ": 134
+    },
+    "provision_implausible_article": {
+      "УПК РФ": 860,
+      "УК РФ": 243,
+      "КоАП РФ": 50,
+      "ГК РФ": 1
+    },
+    "provisions": {
+      "all": 441697,
+      "point_missing_in_graph": 10258,
+      "several_points": 8286,
+      "with_subpoint": 18
+    }
+  },
+  "command": "python -m crimkg_assertions.experiments.refine_corpus --corpus <corpus> --evidence <evidence> --out results/20261230_refinement_v1.json"
+}

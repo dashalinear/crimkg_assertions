@@ -104,6 +104,7 @@ src/crimkg_assertions/
   methods/                  Status resolution methods
   annotation/               Sampling, development/test/held-out pools, repeated annotation
   evaluation/               Metrics, cluster bootstrap, agreement, gold-standard handling
+  refine/                   Rules that re-read penalties, stages, locations and provisions
   experiments/              Prediction, evaluation, corpus resolution, scenarios, scalability
   graph/                    Read-only Neo4j access and internal graph metrics
   corpus_stats.py           Aggregate statistics of the corpus
@@ -193,6 +194,10 @@ python -m crimkg_assertions.experiments.resolve_corpus --corpus $env:CRIMKG_CORP
 python scripts/build_official_statistics.py data/official_forms
 python -m crimkg_assertions.experiments.scenarios --corpus $env:CRIMKG_CORPUS --table data/assertion_table_v1.csv --out results/<date>_scenarios_v2.json
 python -m crimkg_assertions.experiments.scalability --corpus $env:CRIMKG_CORPUS --out results/<date>_scalability_v1.json
+python -m crimkg_assertions.experiments.gold_stats --gold-dir annotation/private/gold_v1 --labels-file annotation_labels.csv --out results/<date>_gold_stats_v1.json
+# refinement of other graph values; <evidence.jsonl> is a graph export with offsets and without text
+python -m crimkg_assertions.experiments.refine_corpus --corpus $env:CRIMKG_CORPUS --evidence <evidence.jsonl> --out results/<date>_refinement_v1.json --sample annotation/private/refinement_v1
+python -m crimkg_assertions.refine.sample annotation/private/refinement_v1 --out results/<date>_refinement_check_v1.json
 ```
 
 The graph is never queried in place. A stopped Neo4j Desktop database is dumped offline and
@@ -212,6 +217,8 @@ python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --databas
 | `results/20261227_agreement_v1.json` | agreement of the repeated annotation by the same annotator |
 | `results/20261207_method_selection_v2.json` | paired comparison of the methods and of the ablated variants |
 | `results/20261208_scenarios_gold_v1.json` | scenario answers compared with the gold statuses |
+| `results/20261230_gold_stats_v1.json` | gold statuses by pool and instance level |
+| `results/20261230_refinement_v1.json` | counts of values changed by the refinement rules; these are rule outputs, their accuracy is not yet measured |
 | `results/20261127_corpus_stats_v1.json` | corpus composition; the baseline reproduces the graph exactly; positions of assertions by part and instance level |
 | `results/20261127_status_distribution_v1.json` | statuses predicted by each method over the corpus; penalties per decision before and after |
 | `results/20261204_scenarios_v2.json` | domain scenarios before and after, with official statistics |
