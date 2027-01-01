@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrimKG-RU: what did this court decide?</title>
+<meta name="description" content="Demonstration of contextual resolution of extracted assertions in a knowledge graph of Russian criminal court decisions.">
+<meta name="author" content="Daria Ryzhikova">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 4-8 4' stroke='%231d4f91' fill='none'/%3E%3Ccircle cx='4' cy='4' r='2.5' fill='%231d4f91'/%3E%3Ccircle cx='12' cy='8' r='2.5' fill='%231d4f91'/%3E%3Ccircle cx='4' cy='12' r='2.5' fill='%231d4f91'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="project">CrimKG-RU, a knowledge graph of Russian criminal court decisions</p>
+  <h1>What did this court decide?</h1>
+  <p class="lead">A court decision names many penalties: the one imposed, the one the prosecutor asked for, the one from an old conviction. The graph stores them all alike. Contextual resolution gives each of them a status, so that a query returns only what the court decided.</p>
+</header>
+
+<main>
+<section aria-labelledby="demo-title">
+  <h2 id="demo-title">Graph demonstration</h2>
+  <p class="note">The decisions below are artificial. They contain no real cases, courts or people. The statuses are produced by the rules evaluated in the thesis.</p>
+  <div class="controls">
+    <label for="case">Decision</label>
+    <select id="case"></select>
+    <div class="switch" role="group" aria-label="State of the graph">
+      <button type="button" id="before" aria-pressed="true">Before resolution</button>
+      <button type="button" id="after" aria-pressed="false">After resolution</button>
+    </div>
+  </div>
+  <p id="summary"></p>
+  <div id="answer" aria-live="polite"></div>
+  <div id="workspace">
+    <div id="text-pane">
+      <h3>Text of the decision</h3>
+      <div id="text" lang="ru"></div>
+    </div>
+    <div id="graph-pane">
+      <h3>Graph</h3>
+      <div id="graph" tabindex="0" role="region" aria-label="Graph, scrollable"></div>
+      <div id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="own-title">
+  <h2 id="own-title">Try your own text</h2>
+  <p>Edit the decision or paste another one in Russian. The analysis runs in this browser tab, and the text is not sent anywhere. The first run downloads a Python interpreter of about 10 MB.</p>
+  <label for="own">Text of a decision, in Russian</label>
+  <textarea id="own" rows="10" lang="ru" spellcheck="false"></textarea>
+  <div class="controls"><button type="button" id="run" class="primary">Analyse the text</button><span id="run-state" role="status"></span></div>
+</section>
+
+<section aria-labelledby="results-title">
+  <h2 id="results-title">Results on the corpus</h2>
+  <p id="corpus-line"></p>
+  <table class="figures">
+    <caption>Assertions kept as decisions of the court, test set annotated by the author</caption>
+    <thead><tr><th scope="col">Graph</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+    <tbody id="quality"></tbody>
+  </table>
+  <p id="quality-note" class="note"></p>
+
+  <h3>Penalties for theft, Art. 158(2) of the Criminal Code</h3>
+  <p>Share of each penalty type in three regions, compared with the national statistics of the Judicial Department for 2010–2016.</p>
+  <div id="legend"></div>
+  <div id="chart"></div>
+  <p id="chart-note" class="note"></p>
+  <details><summary>Show the numbers as a table</summary><div class="scroll"><table id="chart-table"></table></div></details>
+
+  <h3>Share of acquittals</h3>
+  <div class="scroll"><table id="acquittals"></table></div>
+</section>
+
+<section aria-labelledby="limits-title">
+  <h2 id="limits-title">What the method does not solve</h2>
+  <ul>
+    <li>The rules miss part of the decisions of the court. The last example of the demonstration shows such a case.</li>
+    <li>The answers move towards the official statistics but do not reach them. Published decisions are not a census of all cases.</li>
+    <li>Decisions of different courts on the same case are not linked in the graph.</li>
+    <li>All gold labels were set by one annotator.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Daria Ryzhikova, ITMO University, master's thesis, 2027. <a href="https://github.com/dashalinear/crimkg_assertions">Code and results on GitHub</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
