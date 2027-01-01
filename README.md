@@ -220,6 +220,18 @@ loaded into an isolated local instance with authentication disabled and access l
 python -m crimkg_assertions.graph.metrics --uri bolt://127.0.0.1:17687 --database casesv42test --out results/<date>_graph_metrics_v1.csv
 ```
 
+## Demonstration site
+
+`site/` is a static page that shows the graph of five artificial decisions before and after
+contextual resolution and runs the rules in the browser on a text entered by the visitor. It
+contains artificial texts and aggregate results only. The published version is at
+<https://dashalinear.github.io/crimkg_assertions/>.
+
+```
+python scripts/build_site.py                      # data.js and engine.js from the package and results/
+python -m http.server 8765 --directory site       # local copy at http://localhost:8765
+```
+
 ## Result files
 
 | File | Content |
