@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".py", ".md", ".txt", ".json", ".csv", ".toml", ".ps1", ".bib", ".tex",
-                 ".cfg", ".yml", ".yaml", ".gitignore", ""}
+                 ".cfg", ".yml", ".yaml", ".html", ".css", ".js", ".gitignore", ""}
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001F2FF️]")
 #: Generation signatures; further terms to flag (one per line) are read from a local,
 #: untracked file, so that the list itself is not part of the repository.
